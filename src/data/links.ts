@@ -8,6 +8,9 @@ export const STORE = {
 
 export const DISCORD = 'https://discord.gg/bPrEUFtjnp'
 
+// The Realm Crier, the players' newspaper: a static page in public/gazette (not a route), so a plain <a>.
+export const GAZETTE = '/gazette/'
+
 // Pages that exist. A menu entry is added here only when its page is live.
 export const SITE_NAV = [
   { to: '/adventures', label: 'Adventures' },

@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useHead } from '@unhead/vue'
 import { RouterLink } from 'vue-router'
-import { STORE } from '@/data/links'
+import { GAZETTE, STORE } from '@/data/links'
 import { adsSettled } from '@/data/ads'
 import { REVIEWS } from '@/data/reviews'
 import { usePageMeta } from '@/data/seo'
@@ -26,8 +26,8 @@ import '@/assets/fallback-fonts.css'
 // The store badges are the official ones, unaltered (Apple and Google forbid changing them);
 // the wooden sign around them is ours. Karen's carved signs will replace the CSS wood.
 
-// The Realm Crier (the players' newspaper) gets its link here once it is published.
-const GAZZETTA_URL = ''
+// The Realm Crier (the players' newspaper), published 2026-11-28.
+const GAZZETTA_URL = GAZETTE
 
 // Phones see their own store first; computers see both. The device is marked on <html> by a small
 // script in <head>, before the page is drawn: done by Vue after loading, phones saw both buttons

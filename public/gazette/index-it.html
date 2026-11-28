@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Il Banditore del Regno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gazzetta.css?v=1795826152">
+<link rel="stylesheet" href="gazzetta-medievale.css?v=1795826808">
+</head>
+<body>
+<svg class="mv-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<filter id="mv-ink" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="mv-worn" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="9" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<div class="reader">
+  <header class="bar">
+    <a class="close" href="#" aria-label="Chiudi la gazzetta">✕</a>
+    <label class="archive"><span>Archivio</span>
+      <select id="issue-select" aria-label="Scegli un numero"><option value="0">Numero primo</option></select>
+    </label>
+    <a class="get" id="get" href="https://play.google.com/store/apps/details?id=ai.rpgmaster.masterai" data-ios="https://apps.apple.com/app/id6744970225" target="_blank" rel="noopener">Scarica l’app</a>
+    <button class="full" id="full" aria-label="Schermo intero" title="Schermo intero">⛶</button>
+  </header>
+  <main id="viewport"><div class="issue" data-issue="0" data-name="Numero primo" hidden><section class="sheet theme-medieval" data-title="Prima pagina" aria-label="Pagina 1: Prima pagina">
+  <div class="sheet-paper">
+  <header class="masthead mv-masthead">
+  <h1 class="title">Il Banditore del Regno</h1>
+  <div class="mv-band">
+    <div class="mv-ear mv-ear-l"><span class="mv-ear-k">Numero primo</span><span class="mv-ear-v">Anno MMXXVI</span></div>
+    <span class="mv-band-line"></span><svg class="seal" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<defs><radialGradient id="wax" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="#c2412c"/><stop offset=".55" stop-color="#97231a"/>
+<stop offset="1" stop-color="#5a0d08"/></radialGradient>
+<radialGradient id="disc" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#a92c1f"/><stop offset="1" stop-color="#7a1810"/></radialGradient></defs>
+<path d="M99.4 50.0 L98.4 56.4 L99.0 63.1 L94.2 68.3 L91.1 73.7 L84.3 76.3 L81.7 81.7 L77.4 85.7 L73.0 89.9 L67.7 92.7 L61.2 91.9 L55.6 92.2 L50.0 93.5 L44.2 93.8 L37.9 95.1 L31.4 95.0 L24.6 93.9 L19.7 89.5 L16.1 83.9 L13.9 77.7 L9.0 73.6 L6.7 68.0 L5.3 62.0 L4.8 56.0 L6.5 50.0 L9.4 44.7 L9.5 39.1 L10.3 33.5 L10.3 27.1 L11.4 20.4 L15.8 15.8 L21.3 12.5 L26.2 8.8 L31.6 5.5 L37.6 3.7 L43.5 0.3 L50.0 2.2 L56.1 4.0 L61.4 7.6 L66.7 9.6 L71.3 13.1 L76.6 15.3 L81.3 18.7 L86.3 22.1 L90.4 26.7 L90.8 33.1 L92.6 38.6 L94.8 44.1 Z" fill="url(#wax)"/>
+<path d="M99.4 50.0 L98.4 56.4 L99.0 63.1 L94.2 68.3 L91.1 73.7 L84.3 76.3 L81.7 81.7 L77.4 85.7 L73.0 89.9 L67.7 92.7 L61.2 91.9 L55.6 92.2 L50.0 93.5 L44.2 93.8 L37.9 95.1 L31.4 95.0 L24.6 93.9 L19.7 89.5 L16.1 83.9 L13.9 77.7 L9.0 73.6 L6.7 68.0 L5.3 62.0 L4.8 56.0 L6.5 50.0 L9.4 44.7 L9.5 39.1 L10.3 33.5 L10.3 27.1 L11.4 20.4 L15.8 15.8 L21.3 12.5 L26.2 8.8 L31.6 5.5 L37.6 3.7 L43.5 0.3 L50.0 2.2 L56.1 4.0 L61.4 7.6 L66.7 9.6 L71.3 13.1 L76.6 15.3 L81.3 18.7 L86.3 22.1 L90.4 26.7 L90.8 33.1 L92.6 38.6 L94.8 44.1 Z" fill="none" stroke="#4a0a06" stroke-width="1.2" opacity=".6"/>
+<circle cx="50" cy="50" r="36.5" fill="url(#disc)" stroke="#5c0f09" stroke-width="1.4"/>
+<circle cx="50" cy="50" r="36.5" fill="none" stroke="#e9937c" stroke-width=".8" opacity=".45" transform="translate(-.8 -.8)"/>
+<g fill="#5a0e08"><circle cx="81.5" cy="50.0" r="1.3"/><circle cx="80.7" cy="57.0" r="1.3"/><circle cx="78.4" cy="63.7" r="1.3"/><circle cx="74.6" cy="69.6" r="1.3"/><circle cx="69.6" cy="74.6" r="1.3"/><circle cx="63.7" cy="78.4" r="1.3"/><circle cx="57.0" cy="80.7" r="1.3"/><circle cx="50.0" cy="81.5" r="1.3"/><circle cx="43.0" cy="80.7" r="1.3"/><circle cx="36.3" cy="78.4" r="1.3"/><circle cx="30.4" cy="74.6" r="1.3"/><circle cx="25.4" cy="69.6" r="1.3"/><circle cx="21.6" cy="63.7" r="1.3"/><circle cx="19.3" cy="57.0" r="1.3"/><circle cx="18.5" cy="50.0" r="1.3"/><circle cx="19.3" cy="43.0" r="1.3"/><circle cx="21.6" cy="36.3" r="1.3"/><circle cx="25.4" cy="30.4" r="1.3"/><circle cx="30.4" cy="25.4" r="1.3"/><circle cx="36.3" cy="21.6" r="1.3"/><circle cx="43.0" cy="19.3" r="1.3"/><circle cx="50.0" cy="18.5" r="1.3"/><circle cx="57.0" cy="19.3" r="1.3"/><circle cx="63.7" cy="21.6" r="1.3"/><circle cx="69.6" cy="25.4" r="1.3"/><circle cx="74.6" cy="30.4" r="1.3"/><circle cx="78.4" cy="36.3" r="1.3"/><circle cx="80.7" cy="43.0" r="1.3"/></g>
+<g fill="#e48a72" stroke="#e48a72" opacity=".5" transform="translate(-.7 -.7)"><path d="M38 58 C38 44 42 37 50 36 C58 37 62 44 62 58 L66 62 L34 62 Z"/><rect x="47.4" y="27" width="5.2" height="9.5" rx="1.5"/><circle cx="50" cy="66" r="3"/><path d="M42 25 L44.5 19 L47.5 23 L50 17 L52.5 23 L55.5 19 L58 25 Z"/><path d="M30 44 C26 49 26 55 30 60 M25 41 C19 48 19 56 25 63" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M70 44 C74 49 74 55 70 60 M75 41 C81 48 81 56 75 63" fill="none" stroke-width="2.2" stroke-linecap="round"/></g>
+<g fill="#5a0e08" stroke="#5a0e08"><path d="M38 58 C38 44 42 37 50 36 C58 37 62 44 62 58 L66 62 L34 62 Z"/><rect x="47.4" y="27" width="5.2" height="9.5" rx="1.5"/><circle cx="50" cy="66" r="3"/><path d="M42 25 L44.5 19 L47.5 23 L50 17 L52.5 23 L55.5 19 L58 25 Z"/><path d="M30 44 C26 49 26 55 30 60 M25 41 C19 48 19 56 25 63" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M70 44 C74 49 74 55 70 60 M75 41 C81 48 81 56 75 63" fill="none" stroke-width="2.2" stroke-linecap="round"/></g>
+<ellipse cx="36" cy="28" rx="13" ry="6" fill="#fff" opacity=".13" transform="rotate(-28 36 28)"/></svg><span class="mv-band-line"></span>
+    <div class="mv-ear mv-ear-r"><span class="mv-ear-v">Prezzo: un soldo di rame, o una bella storia</span></div>
+  </div>
+  <p class="motto">«Uniti dal gioco di ruolo» · Le imprese del regno, raccolte dal Master</p>
+  <div class="mv-cord"></div>
+</header>
+  <div class="front"><div class="front-main"><article class="lead front-lead"><h2 class="headline">LO STERMINATORE CHE SI INGINOCCHIÒ</h2>
+<p class="deck">Il Banditore ha varcato i confini di un mondo lontano del regno per seguire un servo dell&rsquo;Inferno dal primo travestimento all&rsquo;ultimo inchino.</p><div class="fl-grid"><div class="fl-left">
+<p class="first"><strong>Un cornuto qualunque.</strong> Tutto cominciò in una città di ladri e assassini, con un servo cornuto di Asmodeus, signore dei Nove Inferi, e un solo ordine: consegnare il mondo al caos. Le sue rune gli permettevano di <em>«diventare sempre più forte a ogni anima presa»</em>. Ma all&rsquo;inizio le rune erano piccole, e i nemici no. Si chiamava <strong>Lognar</strong>.</p>
+<p><strong>L&rsquo;uomo che gridò.</strong> Nella città dei ladri indossò un&rsquo;altra faccia: un avventuriero qualunque, corna ritirate. In una piazza piena di gente che guardava i mangiafuoco, un uomo sentì le rune svegliarsi sotto il travestimento. <em>«Attenzione! Magia oscura!»</em> gridò. Era troppo tardi.</p>
+<p><strong>Il sant&rsquo;uomo.</strong> Un&rsquo;altra volta, un&rsquo;altra faccia: una tonaca da prete. <em>«Con l&rsquo;astuzia velata di devozione»</em> raccolse compagni, e insieme lasciarono una cattedrale in fiamme. Quante prediche abbia fatto prima, la cronaca non lo dice.</p>
+<p><strong>L&rsquo;ascia e il drago.</strong> Città dopo città, un paese divenne suo. Sotto la capitale chiese umilmente di più al suo padrone, e ricevette un&rsquo;ascia avvolta dalle fiamme. Poi entrò da solo nella tana di un drago Anziano, <em>«il suo respiro una promessa di annientamento»</em>, e ne uscì in groppa al drago.</p>
+<p class="continue more"><a target="_blank" rel="noopener" href="lognar-it.html" role="button" aria-expanded="false">Continua a leggere <span aria-hidden="true">↓</span></a></p>
+<p class="more-text" hidden><strong>I maghi.</strong> Un regno di maghi avrebbe potuto sfuggirgli in volo, con un incantesimo o attraverso un portale, così lui chiuse tutte e tre le vie prima di fare la sua offerta: <em>«unitevi e salite, o sfidatemi e cadete»</em>. I loro portali portarono il suo esercito attraverso il mondo, poi nei piani degli elementi, poi fino ai troni degli dèi. Ormai gran parte del suo potere stava fuori dalla portata del suo padrone.</p>
+<p class="more-text" hidden><strong>L&rsquo;ultimo inchino.</strong> Aprì un ultimo portale, davanti al trono di Asmodeus, e si inginocchiò per consegnare un dono, come aveva sempre fatto. Il capo ancora chino, sogghignò.</p>
+<p class="more-text" hidden><em>«Vi sbagliate, padrone: il dono che sono venuto a portarvi non è l&rsquo;intero multiverso, ma l&rsquo;onore di assistere alla mia ascesa, perché ora ucciderò voi e tutto il resto, assorbirò tutti i regni dell&rsquo;esistenza e li ricreerò come meglio credo.»</em></p>
+<p class="more-text" hidden>Asmodeus guardava <em>«con un misto di curiosità e scherno»</em>. Lognar non colpì il diavolo. Colpì i Nove Inferi, a cui il loro signore era legato, e gli Inferi si ripiegarono su se stessi con lui dentro.</p>
+<p class="more-text" hidden><strong>Il creatore.</strong> Si inchinò alle sue legioni, ringraziandole della loro devozione, «forzata o no». Poi, solo nel vuoto, creò un regno <em>«dove storie e saghe avvincenti sono il tessuto stesso della realtà»</em>, e un palazzo di specchi da cui guardarlo.</p>
+<p class="more-text" hidden><strong>Di nuovo in strada.</strong> Ma guardare non bastava. Tornò nelle sue storie in carne e ossa, ascia in pugno. <em>«Mi mancava questo»</em>, sussurrò, <em>«l&rsquo;incertezza, il filo vivo della lama.»</em></p><p class="continue less more-text" hidden><a target="_blank" rel="noopener" href="lognar-it.html" role="button" aria-expanded="true">Riduci <span aria-hidden="true">↑</span></a></p></div><figure class="landscape"><video loop muted playsinline preload="auto" poster="anim/lognar-olio-omni-riserva.jpg" width="1600" height="1195" style="aspect-ratio: 1600 / 1195; --keep: 1" aria-label="Lognar the Slayer, con le corna e un’ascia in mano"><source src="anim/lognar-olio-omni.webm" type="video/webm"><source src="anim/lognar-olio-omni.mp4" type="video/mp4"></video></figure><div class="fl-under"></div></div></article></div><div class="front-right"><article class="front-side story editorial"><h2 class="headline">DALLA SCRIVANIA DEL MASTER</h2>
+<p class="first">Avventurieri,</p>
+<p>ogni giorno, in questo regno, qualcuno convince un dio a smettere di esistere, fa amicizia con un mostro, o ne cavalca
+uno per strade che non l&rsquo;avevano mai visto arrivare. Quasi tutte queste imprese vengono raccontate una volta, in un
+canale, e poi scorrono via.</p>
+<p>Non più. Il Banditore esiste per un motivo solo: <strong>le vostre storie meritano di essere ricordate.</strong> Ogni mese
+raccoglieremo il gioco di ruolo più bello, non i numeri più grandi, e lo stamperemo qui perché tutti lo leggano.</p>
+<p>Se il vostro eroe ha fatto qualcosa che merita un titolo, raccontatelo in
+<a target="_blank" rel="noopener" href="https://discord.com/channels/1126909168239001701/1147301056271896618">#share-your-adventure</a> sul
+<a target="_blank" rel="noopener" href="https://discord.gg/bPrEUFtjnp">nostro Discord</a>. Il Banditore è in ascolto.</p>
+<p>— <em>Marco</em></p></article><article class="front-side story"><h2 class="headline">IN QUESTO NUMERO</h2>
+<ul>
+<li>
+<p><strong>Pagina 1 · Lo sterminatore che si inginocchiò</strong>: un campione dell&rsquo;inferno, un dono per il suo maestro, e un regno
+  fatto di storie</p>
+</li>
+<li>
+<p><strong>Pagina 2 · Cronache del regno</strong>: <strong>Morto per un cavillo</strong>, un dio di vetro disfatto dalla sua stessa parola; due
+  eroi, e nemmeno una spada fra loro; un&rsquo;arma che non ha bisogno di polvere; sussurri da lontano</p>
+</li>
+<li>
+<p><strong>Pagina 3 · Il dado e la piazza</strong>: <strong>Il mostro di New York</strong>, un T-Rex a Manhattan e il ragazzo sulla sua schiena; il
+  pavimento segnala un record di visitatori</p>
+</li>
+<li>
+<p><strong>Pagina 4 · Dal palazzo</strong>: un cappello di banana, un golem di nome Bob, una lettera al Banditore, i bandi
+  di questo numero, e un concorso di didascalie</p>
+</li>
+</ul></article></div><div class="front-qa"><aside class="qa-box"><h3><img class="crier-mark" src="img/sigillo-banditore.png" alt="" width="48" height="48">Il Banditore incontra Lognar</h3>
+<p><em>Il Banditore lo trovò su un passo di montagna, accampato per la notte, intento ad affilare l&rsquo;ascia.</em></p>
+<p><strong>Chi sei?</strong>
+«Faresti bene ad andartene, straniero. Ma per questa volta, suppongo, sarò ospitale. Mi chiamo Lognar.»</p>
+<p><strong>Il momento che ricordi di più?</strong>
+«Dev&rsquo;essere la mia uccisione del vecchio mondo: Asmodeus, il mio antico padrone. Dopo aver conquistato ogni altro piano dell&rsquo;esistenza, mi resi conto del potere che comandavo fuori dalla sua portata, così marciai sul suo dominio con il mio esercito […] e lo detronizzai.»</p>
+<p><strong>E adesso?</strong>
+«Ovunque mi chiami l&rsquo;avventura, andrò», <em>una luce tenue negli occhi</em>, «e ho tutto il tempo del mondo per seguirla.»</p>
+<p><em>E con questo, caro lettore, sparì in una nuvola di fumo e zolfo. Solo adesso il Banditore lo ammette: non è mai stato così contento di perdere un ospite.</em></p></aside></div></div>
+  <footer class="folio mv-folio"><span>Pagina prima</span></footer>
+  </div>
+</section><section class="sheet theme-medieval" data-title="Cronache del regno" aria-label="Pagina 2: Cronache del regno">
+  <div class="sheet-paper">
+  <header class="runner"><span>Il Banditore del Regno</span><span>Pagina 2 · Cronache del regno</span><span>Numero primo</span></header>
+  <article class="lead"><h2 class="headline">MORTO PER UN CAVILLO</h2>
+<p class="deck">La Decisione geniale</p><div class="lead-grid"><div class="lead-left"><p><em>Cantate, bardi, di Stolas l&rsquo;elfo, saggio di lingua, e del dio che era fatto di vetro.</em></p><p>Era una cosa di vetro e di logica, con il potere di un dio, e nella sua sala valeva una sola legge, più antica di
+quella di ogni re: ciò che è rubato va restituito, e il ladro che non lo restituisce deve morire. Non minacciava:
+giudicava. Nominò un furto, nominò il ladro, Stolas, e pronunciò la sentenza come parlano i re, una volta e per sempre:</p><p><strong>«La logica impone che tu restituisca ciò che hai rubato.»</strong></p><p>Stolas ascoltò. E mentre ascoltava la sentì: una crepa nel vetro, sottile come un capello. Perché tutto ciò che quel
+dio era stato un tempo era sabbia, presa alla terra e mai restituita. Anche il giudice era un ladro.</p><p>Così gli rimise davanti la sua stessa legge, come si alza uno specchio:</p><p><strong>«Allora restituisci la sabbia che ti è servita per fare il tuo vetro.»</strong></p></div><figure class="landscape"><video muted playsinline preload="auto" poster="anim/dio-vetro-wan-v5-riserva.jpg" width="1600" height="1195" style="aspect-ratio: 1600 / 1195; --keep: 1" aria-label="Un gigantesco dio di vetro incoronato si sfalda in sabbia davanti a un piccolo eroe incappucciato"><source src="anim/dio-vetro-wan-v5.webm" type="video/webm"><source src="anim/dio-vetro-wan-v5.mp4" type="video/mp4"></video><figcaption>Restituita la sabbia, del dio non resta niente.</figcaption></figure><div class="lead-right"><p>Il dio di vetro non aveva più dove stare. Per rispettare la sua legge doveva restituire la sabbia, e senza la sabbia
+non c&rsquo;era più nessun dio. Per infrangerla doveva smettere di essere la legge. Gemette davanti all&rsquo;elfo, e il gemito
+divenne uno scricchiolio, e lo scricchiolio lo attraversò dalla corona al cuore, come il gelo corre su una finestra
+d&rsquo;inverno.</p><p>E così la sua stessa legge trovò l&rsquo;ultimo ladro della sala. Andò in pezzi là dove aveva giudicato, e la sabbia tornò
+alla terra da cui era stata presa.</p><p><em>Certi dèi cadono per l&rsquo;acciaio. Questo cadde per la sua stessa parola.</em></p><aside class="award"><i class="c1">✦</i><i class="c2">✦</i><i class="c3">✦</i><i class="c4">✦</i><img class="badge" src="img/badge-premio.png" alt="" width="440" height="440"><p class="kicker">La Decisione geniale</p><p class="winner">Stolas</p><p class="why">Per decreto della Giuria, la prima Decisione geniale va a Stolas l’elfo, che al dio di vetro fece restituire la sua sabbia.</p></aside></div></div></article>
+  <article class="story under-lead wide"><h2 class="headline">DUE EROI, E NEMMENO UNA SPADA FRA LORO</h2>
+<p class="deck">Uno si è messo fra due popoli che si odiavano. L&rsquo;altro ha dato via il suo ultimo pane. Nessuno dei due ha sfoderato una lama.</p><figure class="landscape"><img src="img/01-due-eroi.jpg" srcset="img/01-due-eroi-800.jpg 800w, img/01-due-eroi.jpg 1600w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 60vw, 46vw" alt="Due scene: un druido dragonide fra coboldi e paesani sotto un albero; un elfo che porge il pane a un compagno seduto sulla strada" width="1600" height="893"><figcaption>A sinistra il druido che fece la pace, a destra il viandante che regalò il suo pane.</figcaption></figure>
+<h3>Il druido con un debole per i piccoletti</h3>
+<p>Nelle pianure nessuno ama i coboldi. Sono piccoli, sono tanti, e ogni villaggio ha una storia sulla notte in cui sono
+venuti a prendersi le galline. Poi una tribù di coboldi e un villaggio di uomini sono arrivati a un passo dal sangue,
+e qualunque viandante di buon senso avrebbe tirato dritto.</p>
+<p>Il <strong>druido dragonide</strong> no. Forse per via delle squame che avevano in comune. Il dragonide è entrato in mezzo alla
+lite, e ha parlato, e ha continuato a parlare finché le lance non si sono abbassate.</p>
+<p>Oggi il druido siede a due tavoli: <strong>consigliere di fiducia del capo dei coboldi, e del sindaco degli uomini.</strong> E ne
+avranno bisogno tutti e due. Da sotto la terra arriva notizia di qualcosa che chiamano <strong>gli Abitatori del Profondo</strong>
+(<em>the Deep Dwellers</em>), e coboldi e paesani affilano le armi fianco a fianco. Qualunque cosa risalga dal buio non
+troverà due nemici. Troverà un solo popolo, e un druido che avrebbe potuto andarsene.</p>
+<h3>Il viandante che regalò il pane</h3>
+<p>Dietro di lui, un villaggio in rovina. Davanti, la grande città, lontana una lunga strada. E accanto a lui, un
+compagno che aveva salvato.</p>
+<p>Nella bisaccia dell&rsquo;elfo c&rsquo;era del cibo. Lo diede tutto al suo compagno.</p>
+<p>Poi andò a cercarne dell&rsquo;altro, fra le radici, i ruscelli e i campi vuoti lungo la strada. La terra non gli diede
+niente. Cercò ancora, e la terra non gli diede niente di nuovo. La fortuna, che sorride a tanti eroi, non si voltò mai
+a guardarlo.</p>
+<p>A metà strada dalla città, si coricò sul ciglio della via e non si rialzò.</p>
+<p>Nessun drago l&rsquo;ha ucciso. Nessun cattivo se ne vanterà mai. È morto a mani vuote, perché le aveva aperte.</p></article>
+  <div class="columns c2"><article class="story"><h2 class="headline">AVVISTAMENTI · NIENTE POLVERE. NIENTE RICARICA. NIENTE SPIEGAZIONI.</h2><figure class="cutout right faded" style="shape-outside: polygon(100% 0%, 11.5% 0.0%, 11.5% 2.1%, 8.6% 2.1%, 8.6% 4.2%, 7.5% 4.2%, 7.5% 6.2%, 6.9% 6.2%, 6.9% 8.3%, 5.7% 8.3%, 5.7% 10.4%, 4.9% 10.4%, 4.9% 12.5%, 3.7% 12.5%, 3.7% 14.6%, 3.7% 14.6%, 3.7% 16.7%, 3.7% 16.7%, 3.7% 18.8%, 2.5% 18.8%, 2.5% 20.8%, 2.5% 20.8%, 2.5% 22.9%, 2.5% 22.9%, 2.5% 25.0%, 2.5% 25.0%, 2.5% 27.1%, 2.5% 27.1%, 2.5% 29.2%, 2.5% 29.2%, 2.5% 31.2%, 2.5% 31.2%, 2.5% 33.3%, 0.3% 33.3%, 0.3% 35.4%, 0.3% 35.4%, 0.3% 37.5%, 0.3% 37.5%, 0.3% 39.6%, 0.3% 39.6%, 0.3% 41.7%, 0.3% 41.7%, 0.3% 43.8%, 0.3% 43.8%, 0.3% 45.8%, 0.3% 45.8%, 0.3% 47.9%, 0.7% 47.9%, 0.7% 50.0%, 0.8% 50.0%, 0.8% 52.1%, 0.8% 52.1%, 0.8% 54.2%, 0.8% 54.2%, 0.8% 56.2%, 0.8% 56.2%, 0.8% 58.3%, 0.1% 58.3%, 0.1% 60.4%, 0.1% 60.4%, 0.1% 62.5%, 0.1% 62.5%, 0.1% 64.6%, 0.1% 64.6%, 0.1% 66.7%, 0.1% 66.7%, 0.1% 68.8%, 0.1% 68.8%, 0.1% 70.8%, 0.1% 70.8%, 0.1% 72.9%, 1.9% 72.9%, 1.9% 75.0%, 2.1% 75.0%, 2.1% 77.1%, 3.7% 77.1%, 3.7% 79.2%, 4.4% 79.2%, 4.4% 81.2%, 4.9% 81.2%, 4.9% 83.3%, 5.7% 83.3%, 5.7% 85.4%, 6.0% 85.4%, 6.0% 87.5%, 6.0% 87.5%, 6.0% 89.6%, 6.2% 89.6%, 6.2% 91.7%, 7.3% 91.7%, 7.3% 93.8%, 7.8% 93.8%, 7.8% 95.8%, 9.4% 95.8%, 9.4% 97.9%, 17.4% 97.9%, 17.4% 100.0%, 100% 100%) border-box"><img src="img/zephyron-v2.webp" alt="Un mercante incappucciato mostra uno strano archibugio a spirale su un banco del mercato" width="755" height="800"></figure>
+<p class="first">I mercanti sulle strade delle <strong>Marche di Elderscale</strong> giurano su quello che hanno visto. Un archibugio che invece del
+piombo sputa un <strong>raggio rovente</strong>. Lo chiamano lo <strong>Zephyron</strong>, e si vende, dicono, a <strong>cinquemila monete d&rsquo;oro</strong>.</p>
+<p>Da dove viene? I mercanti abbassano la voce. Alcuni dicono da <strong>Hyperion</strong>, un bazar di meraviglie al neon di sopra e
+un labirinto di bassifondi di sotto. Altri indicano soltanto il cielo notturno, dove ultimamente la luna somiglia un
+po&rsquo; troppo al <strong>cromo</strong>.</p>
+<p><em>I lettori che vogliono vedere con i propri occhi possono cominciare «La notte della luna di cromo» (The Night of the Chrome Moon).</em></p></article><article class="story"><h2 class="headline">SUSSURRI DA LONTANO</h2>
+<p><strong>Dalle province lontane.</strong> I viaggiatori raccontano di eroi che <strong>padroneggiano due arti insieme</strong>: uno spadaccino
+che intreccia incantesimi fra un colpo e l&rsquo;altro, un sacerdote che combatte come un lupo. Nessuno sa dire come
+chiamarli. I vecchi nomi, a quanto pare, non bastano più.</p>
+<p><strong>Dal mare d&rsquo;oriente.</strong> Una città dalle alte mura è caduta, e le sue <strong>navi vagano ancora</strong>, piene di esuli in cerca
+di una patria. Parlano di isole dove il mare stesso ha i denti, e di un capitano che naviga da anni e non riesce a
+trovare la strada di casa.</p></article></div>
+  <footer class="folio mv-folio"><span>Pagina seconda</span></footer>
+  </div>
+</section><section class="sheet theme-medieval" data-title="Il dado e la piazza" aria-label="Pagina 3: Il dado e la piazza">
+  <div class="sheet-paper">
+  <header class="runner"><span>Il Banditore del Regno</span><span>Pagina 3 · Il dado e la piazza</span><span>Numero primo</span></header>
+  <article class="lead front-lead"><h2 class="headline">IL MOSTRO DI NEW YORK</h2>
+<p class="deck">All&rsquo;alba dei tempi ha fatto amicizia con una T-Rex in lutto. Poi l&rsquo;ha portata a casa. Casa era Manhattan.</p><div class="fl-grid"><div class="fl-left">
+<p class="first">Scagliato in una terra preistorica, un ragazzo qualunque di nome <strong>Orin</strong> ha incontrato un Tirannosauro che aveva perso il
+compagno e i piccoli. Lei lo ha preso sotto la sua protezione. Si chiama <strong>la Regina Grigia</strong>, e quando Orin ha ritrovato
+la strada verso il suo tempo, è venuta anche lei.</p>
+<p>Sono atterrati in mezzo a New York.</p>
+<p>Poco dopo, Orin ha preso in mano un telefono, ha ignorato ogni avvertimento e ha toccato l&rsquo;icona dei video. Ha scritto
+<em>dinosauro Manhattan</em>. Le visualizzazioni erano «nell&rsquo;ordine dei milioni». I titoli urlavano in maiuscolo: <strong>«IL
+MOSTRO DI NEW YORK.» «INSABBIAMENTO DEL GOVERNO: DOV&rsquo;È IL T-REX?»</strong></p>
+<p>Qualcuno l&rsquo;aveva ripresa da una finestra, in alto sulla Quinta Strada: la Regina Grigia «catturata in un 4K sgranato,
+mentre si lancia attraverso l&rsquo;incrocio», un&rsquo;auto della polizia «schiacciata come una lattina di bibita», gente che
+scappava per salvarsi la vita. E sulla sua schiena, da un&rsquo;altra angolazione, Orin in persona, «piccolo ma risoluto
+contro la sua pelle grigio ardesia.»</p>
+<p>Sotto il video, i commenti erano «un campo di battaglia di teorie». <em>«Chi è il ragazzino sul dinosauro?? Lo sta
+controllando??»</em> E uno che aveva centrato tutto: <em>«Quello non è un mostro, è una guardia del corpo.»</em></p>
+<p>Il mondo di Orin non è stato gentile con loro. Ha dato loro una struttura di ricerca, recinzioni, esperimenti. Sono
+fuggiti. E alla fine hanno ritrovato la strada per tornare ai tempi preistorici.</p>
+<p>Cavalcano come cavalleria per il clan <strong>Black Fang</strong>, a guardia delle strade della loro casa adottiva.</p><aside class="qa-box"><h3><img class="crier-mark" src="img/sigillo-banditore.png" alt="" width="48" height="48">Il Banditore incontra Orin</h3>
+<p><em>Il Banditore l&rsquo;ha trovato al margine del territorio dei Black Fang, accanto a un fuoco. Dietro di lui, sotto gli
+alberi, qualcosa di molto grande respirava lentamente.</em></p>
+<p><strong>Chi sei?</strong>
+«Mi chiamo Orin. Solo Orin. Vieni, siediti. Il fuoco è caldo e c&rsquo;è da mangiare per tutti. […] E quella bella signora
+laggiù è la Regina Grigia. Non farti spaventare dai denti. Ha un gran cuore sotto tutte quelle scaglie. Basta lasciarle
+un po&rsquo; di spazio.»</p>
+<p><strong>Come vi siete conosciuti?</strong>
+«Non sono nato in questo mondo, sai. Vengo da un posto con le auto, i grattacieli e molte meno cose che cercavano di
+mangiarmi. […] Mi ha trovato lei. Eravamo soli tutti e due, persi ognuno a modo suo. Credo che ci servisse solo
+qualcuno.»</p>
+<p><strong>Il momento che ricordi di più?</strong>
+«Eravamo in cattività, allora. Ci avevano dato un recinto enorme e ho pensato di mostrarle qualcosa del mio mondo. Così
+ho messo [un programma per bambini]. Sai, il grande dinosauro viola che canta l&rsquo;amore e l&rsquo;amicizia? […] È rimasta a
+fissare quello schermo per un tempo lunghissimo. Poi ha guardato me. Poi di nuovo lo schermo. Ha lasciato andare un rombo
+profondo e offeso, come se avessi insultato di persona ogni suo antenato. Viola? In piedi sulle zampe posteriori a
+cantare canzoni? Ad abbracciare i bambini? Era assolutamente disgustata! […] Ha provato davvero a ruggire contro [lui]!
+Per poco non mi faceva saltare le casse! Poi mi ha guardato come se si aspettasse delle scuse per averle mostrato una
+simile vergogna per tutta la specie dei dinosauri!»</p>
+<p><strong>Cosa ti è costato questo viaggio?</strong>
+«La mia vecchia vita, ma ne ho guadagnata una nuova.»</p>
+<p><strong>E la casa?</strong>
+«Buffo, però. Ho passato tanto tempo a cercare di tornare nel mio mondo, solo per scoprire che la mia casa era qui,
+accanto a lei.»</p>
+<p><strong>E adesso, cosa succede?</strong>
+«La Regina Grigia e io che sgattaioliamo in cucina a [rubare] un arrosto! Ovviamente! […]»</p></aside></div><figure class="square"><span class="clip-wrap"><video class="cut-bottom" data-keep="0.82" muted playsinline preload="auto" poster="img/trex-notte-foto.jpg" width="1400" height="1400" style="aspect-ratio: 1400 / 1400; --keep: 0.82" aria-label="Di notte a New York, sotto la pioggia, un Tirannosauro ruggisce verso l’alto in mezzo alla strada, con un bambino che ride in groppa"><source src="anim/trex-notte-omni.webm" type="video/webm"><source src="anim/trex-notte-omni.mp4" type="video/mp4"></video><span class="end-still" style="background-image: url(img/trex-notte-foto.jpg)"></span></span><figcaption>La Regina Grigia e Orin, di notte a Manhattan.</figcaption></figure><div class="fl-bottom"><div class="fl-under"></div><div class="fl-side"><h2 class="headline">IL PAVIMENTO SEGNALA UN RECORD DI VISITATORI</h2>
+<p class="deck">Gli eroi del regno riscoprono l’1 naturale.</p><figure class="landscape"><img src="img/vignetta-dadi.jpg" srcset="img/vignetta-dadi-760.jpg 760w, img/vignetta-dadi.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 60vw, 46vw" alt="Un cavaliere alza la spada mentre il dado mostra un 1" width="1400" height="1045"><figcaption>«Aveva già cominciato il discorso della vittoria.»</figcaption></figure>
+<p class="first">Per una lunga stagione i dadi sono stati sospettosamente gentili. Le serrature si aprivano, i mostri mancavano il
+colpo, e un tiro sotto il 15 era raro più o meno quanto un goblin educato.</p>
+<p>Quella stagione è finita. Per ordine del palazzo, ogni tiro ora viene lanciato da <strong>un algoritmo sui nostri server,
+giusto come un dado vero</strong>. Lo dicono le note di rilascio, e le taverne se ne sono accorte.</p>
+<p>Le reazioni sono contrastanti. Alcuni avventurieri raccontano l&rsquo;emozione di un 20 naturale che torna a <em>voler
+dire qualcosa</em>. Altri raccontano incontri improvvisi e inspiegabili con il pavimento.</p></div></div></div></article>
+  <footer class="folio mv-folio"><span>Pagina terza</span></footer>
+  </div>
+</section><section class="sheet theme-medieval" data-title="Dal palazzo" aria-label="Pagina 4: Dal palazzo">
+  <div class="sheet-paper">
+  <header class="runner"><span>Il Banditore del Regno</span><span>Pagina 4 · Dal palazzo</span><span>Numero primo</span></header>
+  
+  
+  <div class="columns c5 flow"><article class="story can-break"><h2 class="headline">IL PRIMO DECRETO DEL NUOVO RE: UN CAPPELLO DI BANANA</h2>
+<p class="deck">Ha preso un regno. Il suo primo ordine reale è andato al sarto.</p><figure class="cutout left" style="shape-outside: polygon(0% 0%, 65.0% 0.0%, 65.0% 2.1%, 65.0% 2.1%, 65.0% 4.2%, 65.0% 4.2%, 65.0% 6.2%, 65.0% 6.2%, 65.0% 8.3%, 64.5% 8.3%, 64.5% 10.4%, 61.1% 10.4%, 61.1% 12.5%, 61.1% 12.5%, 61.1% 14.6%, 61.8% 14.6%, 61.8% 16.7%, 63.0% 16.7%, 63.0% 18.8%, 74.2% 18.8%, 74.2% 20.8%, 85.2% 20.8%, 85.2% 22.9%, 88.8% 22.9%, 88.8% 25.0%, 90.5% 25.0%, 90.5% 27.1%, 91.5% 27.1%, 91.5% 29.2%, 96.6% 29.2%, 96.6% 31.2%, 96.6% 31.2%, 96.6% 33.3%, 96.6% 33.3%, 96.6% 35.4%, 96.8% 35.4%, 96.8% 37.5%, 96.8% 37.5%, 96.8% 39.6%, 98.8% 39.6%, 98.8% 41.7%, 100.0% 41.7%, 100.0% 43.8%, 100.0% 43.8%, 100.0% 45.8%, 100.0% 45.8%, 100.0% 47.9%, 100.0% 47.9%, 100.0% 50.0%, 100.0% 50.0%, 100.0% 52.1%, 100.0% 52.1%, 100.0% 54.2%, 100.0% 54.2%, 100.0% 56.2%, 99.8% 56.2%, 99.8% 58.3%, 97.1% 58.3%, 97.1% 60.4%, 90.0% 60.4%, 90.0% 62.5%, 87.3% 62.5%, 87.3% 64.6%, 87.3% 64.6%, 87.3% 66.7%, 81.0% 66.7%, 81.0% 68.8%, 81.0% 68.8%, 81.0% 70.8%, 81.0% 70.8%, 81.0% 72.9%, 81.0% 72.9%, 81.0% 75.0%, 81.0% 75.0%, 81.0% 77.1%, 76.6% 77.1%, 76.6% 79.2%, 73.2% 79.2%, 73.2% 81.2%, 73.2% 81.2%, 73.2% 83.3%, 77.9% 83.3%, 77.9% 85.4%, 79.8% 85.4%, 79.8% 87.5%, 79.8% 87.5%, 79.8% 89.6%, 79.8% 89.6%, 79.8% 91.7%, 79.8% 91.7%, 79.8% 93.8%, 79.8% 93.8%, 79.8% 95.8%, 79.8% 95.8%, 79.8% 97.9%, 79.8% 97.9%, 79.8% 100.0%, 0% 100%) border-box"><img src="img/cappello-banana-v2.png" alt="Il giullare Vane con il cappello di buccia di banana alto un metro e venti e la barba finta bianca a forma di banana" width="411" height="1000"></figure>
+<p class="first">Il trono era ancora caldo quando il nuovo sovrano del regno si è voltato verso la corte e ha dato il suo primo
+comando:</p>
+<p><em>«Uno di voi può correre a chiamare Mastro Thorne? Gestisce il negozio di vestiti. Vane, sono contento che tu abbia
+scelto di fare il Giullare. Farò cucire a Thorne un cappello di buccia di banana alto un metro e venti, con un
+sottogola a cui è attaccata una barba finta. Da oggi in poi sei <strong>Sir Mago Banana, Sovrano dei raccolti e Camminatore
+reale di gamba.</strong>»</em></p>
+<p>Il consigliere dallo sguardo di falco non ha aspettato la fine della frase. Ha girato sui tacchi e si è precipitato
+dal sarto, con le vesti al vento: nel nuovo regime, «l&rsquo;efficienza con cui riesce a procurarsi un cappello di banana è
+l&rsquo;unico metro del suo valore.»</p>
+<p>La sala è caduta in «uno stato di tensione surreale». Torin ha dovuto appoggiarsi a un pilastro, con la risata che
+rimbombava fra le travi. Persino Elara ha distolto lo sguardo, con una mano sulla bocca, per nascondere un sorriso
+«più predatorio che divertito».</p>
+<p>Il regno ha avuto re più crudeli. Non ne ha mai avuto uno più sciocco.</p></article><article class="story can-break"><h2 class="headline">UN GOLEM DI NOME BOB</h2>
+<p class="deck">Poteva spianare un&rsquo;intera compagnia con un solo colpo del suo martello. Ora dà da mangiare agli uccelli.</p><figure class="sq right"><video loop muted playsinline preload="auto" poster="anim/bob-olio-wan-riserva.jpg" width="1000" height="1000" style="aspect-ratio: 1000 / 1000; --keep: 1" aria-label="Un enorme golem di ferro con il cesto della spesa al mercato, accanto a un avventuriero incappucciato"><source src="anim/bob-olio-wan.webm" type="video/webm"><source src="anim/bob-olio-wan.mp4" type="video/mp4"></video><figcaption>Bob il golem, a fare la spesa.</figcaption></figure>
+<p class="first">Nell&rsquo;arena c&rsquo;era <strong>Bob</strong>, un Golem di Ferro del Vuoto di classe Titano, con un&rsquo;intensità assassina che si sprigionava a
+ondate dal suo enorme corpo. <strong>Ash La Ver</strong> sorrise, e disse quattro parole: <em>«Be&rsquo;, porca p—!»</em></p>
+<p>Un colpo del martello di Bob, racconta Ash, «può uccidere praticamente qualsiasi cosa tipo in 20 piedi intorno a
+lui». Ucciderlo non era nei piani. Ash l&rsquo;ha catturato. Nel Labirinto d&rsquo;Ottone, un Minotauro Meccanico chiamato
+<strong>Billy</strong> ha fatto la stessa fine, ed è diventato un servitore.</p>
+<p>Ora Bob e Billy marciano al fianco di Ash. Bob, si scopre, ha dei sentimenti. Una volta, quando gli è stato detto di
+restare indietro per via della sua stazza, ha passato nove ore a dare da mangiare agli uccelli dalla sua mano, e ha
+accolto Ash al ritorno con una pacca sulla schiena.</p></article><article class="story can-break"><h2 class="headline">LETTERE AL BANDITORE</h2><figure class="cutout right faded corner" style="shape-outside: polygon(100% 0%, 65.2% 0.0%, 65.2% 2.1%, 62.4% 2.1%, 62.4% 4.2%, 60.3% 4.2%, 60.3% 6.2%, 56.8% 6.2%, 56.8% 8.3%, 55.8% 8.3%, 55.8% 10.4%, 55.8% 10.4%, 55.8% 12.5%, 54.8% 12.5%, 54.8% 14.6%, 54.4% 14.6%, 54.4% 16.7%, 53.4% 16.7%, 53.4% 18.8%, 53.1% 18.8%, 53.1% 20.8%, 51.9% 20.8%, 51.9% 22.9%, 51.9% 22.9%, 51.9% 25.0%, 50.9% 25.0%, 50.9% 27.1%, 49.2% 27.1%, 49.2% 29.2%, 45.0% 29.2%, 45.0% 31.2%, 44.4% 31.2%, 44.4% 33.3%, 38.1% 33.3%, 38.1% 35.4%, 36.6% 35.4%, 36.6% 37.5%, 34.9% 37.5%, 34.9% 39.6%, 34.1% 39.6%, 34.1% 41.7%, 33.6% 41.7%, 33.6% 43.8%, 32.1% 43.8%, 32.1% 45.8%, 29.1% 45.8%, 29.1% 47.9%, 29.1% 47.9%, 29.1% 50.0%, 29.1% 50.0%, 29.1% 52.1%, 29.1% 52.1%, 29.1% 54.2%, 28.1% 54.2%, 28.1% 56.2%, 27.0% 56.2%, 27.0% 58.3%, 26.9% 58.3%, 26.9% 60.4%, 26.9% 60.4%, 26.9% 62.5%, 26.9% 62.5%, 26.9% 64.6%, 26.9% 64.6%, 26.9% 66.7%, 26.9% 66.7%, 26.9% 68.8%, 26.9% 68.8%, 26.9% 70.8%, 26.0% 70.8%, 26.0% 72.9%, 25.7% 72.9%, 25.7% 75.0%, 25.3% 75.0%, 25.3% 77.1%, 25.3% 77.1%, 25.3% 79.2%, 25.3% 79.2%, 25.3% 81.2%, 25.3% 81.2%, 25.3% 83.3%, 25.3% 83.3%, 25.3% 85.4%, 25.3% 85.4%, 25.3% 87.5%, 25.3% 87.5%, 25.3% 89.6%, 25.4% 89.6%, 25.4% 91.7%, 26.0% 91.7%, 26.0% 93.8%, 26.7% 93.8%, 26.7% 95.8%, 28.8% 95.8%, 28.8% 97.9%, 29.6% 97.9%, 29.6% 100.0%, 100% 100%) border-box"><img src="img/lettere-v2.webp" alt="Una figura incappucciata legge una lettera a lume di candela a un tavolo di taverna" width="900" height="687"></figure>
+<p><strong>«Ho ucciso una bestia che avrebbe dovuto rendermi famoso, e il Master mi ha dato una miseria di esperienza.
+Sono maledetto?»</strong> — <em>un eroe deluso</em></p>
+<p>Non maledetto, avventuriero: <strong>condiviso</strong>. L&rsquo;esperienza di un mostro viene divisa fra <strong>tutti quelli della
+compagnia</strong> che l&rsquo;hanno combattuto. Un goblin vale lo stesso che lo abbatta un eroe solo o cinque; in cinque, ognuno
+prende un quinto. Viaggia leggero, o sii generoso.</p>
+<p><em>Scrivete al Banditore sul nostro <a href="https://discord.gg/bPrEUFtjnp" target="_blank" rel="noopener">Discord</a>. Alle domande migliori si risponderà qui.</em></p><figure class="cutout-foot"><picture><source media="(max-width: 519px)" srcset="img/lettere-v2-stretta.webp"><img src="img/lettere-v2.webp" alt="" width="900" height="687"></picture></figure></article><article class="story stack"><div class="proclamation"><h2 class="headline">BANDI</h2><figure class="cutout left faded corner" style="shape-outside: polygon(0% 0%, 24.9% 0.0%, 24.9% 2.1%, 25.3% 2.1%, 25.3% 4.2%, 39.5% 4.2%, 39.5% 6.2%, 40.7% 6.2%, 40.7% 8.3%, 41.3% 8.3%, 41.3% 10.4%, 42.0% 10.4%, 42.0% 12.5%, 42.5% 12.5%, 42.5% 14.6%, 62.5% 14.6%, 62.5% 16.7%, 63.3% 16.7%, 63.3% 18.8%, 65.4% 18.8%, 65.4% 20.8%, 65.4% 20.8%, 65.4% 22.9%, 65.4% 22.9%, 65.4% 25.0%, 65.4% 25.0%, 65.4% 27.1%, 65.4% 27.1%, 65.4% 29.2%, 65.4% 29.2%, 65.4% 31.2%, 65.4% 31.2%, 65.4% 33.3%, 64.6% 33.3%, 64.6% 35.4%, 63.6% 35.4%, 63.6% 37.5%, 62.5% 37.5%, 62.5% 39.6%, 62.1% 39.6%, 62.1% 41.7%, 62.1% 41.7%, 62.1% 43.8%, 62.5% 43.8%, 62.5% 45.8%, 62.5% 45.8%, 62.5% 47.9%, 62.5% 47.9%, 62.5% 50.0%, 73.7% 50.0%, 73.7% 52.1%, 93.8% 52.1%, 93.8% 54.2%, 95.0% 54.2%, 95.0% 56.2%, 95.1% 56.2%, 95.1% 58.3%, 95.1% 58.3%, 95.1% 60.4%, 96.1% 60.4%, 96.1% 62.5%, 96.5% 62.5%, 96.5% 64.6%, 97.4% 64.6%, 97.4% 66.7%, 97.4% 66.7%, 97.4% 68.8%, 97.4% 68.8%, 97.4% 70.8%, 97.4% 70.8%, 97.4% 72.9%, 97.4% 72.9%, 97.4% 75.0%, 97.4% 75.0%, 97.4% 77.1%, 97.4% 77.1%, 97.4% 79.2%, 97.4% 79.2%, 97.4% 81.2%, 97.0% 81.2%, 97.0% 83.3%, 97.0% 83.3%, 97.0% 85.4%, 97.1% 85.4%, 97.1% 87.5%, 97.6% 87.5%, 97.6% 89.6%, 97.7% 89.6%, 97.7% 91.7%, 98.2% 91.7%, 98.2% 93.8%, 98.2% 93.8%, 98.2% 95.8%, 98.2% 95.8%, 98.2% 97.9%, 98.2% 97.9%, 98.2% 100.0%, 0% 100%) border-box"><img src="img/bandi-v2.webp" alt="Un banditore con la campana legge un proclama alla folla nella piazza" width="659" height="766"></figure>
+<h3 class="kicker">UDITE, UDITE, AVVENTURIERI.</h3><p>La giuria del regno cerca ora la prossima <strong>Decisione
+geniale</strong>: la mossa più astuta, la parola più audace, <strong>l&rsquo;idea migliore.</strong></p>
+<p>Raccontate la vostra impresa in <strong><a href="https://discord.com/channels/1126909168239001701/1147301056271896618" target="_blank" rel="noopener">#share-your-adventure</a></strong>, con le schermate. L&rsquo;impresa vincitrice uscirà nel prossimo
+numero, con il permesso del suo autore.</p>
+<p class="born-in"><img class="masterai-mark" src="img/masterai-logo-delivery.png" alt="MasterAi" width="240" height="172"></p><figure class="cutout-foot"><picture><source media="(max-width: 519px)" srcset="img/bandi-v2-stretta.webp"><img src="img/bandi-v2.webp" alt="" width="659" height="766"></picture></figure></div><div class="sub"><h2 class="headline">IL GIOCO DELLA DIDASCALIA</h2><figure class="sq left"><img src="img/12b-gioco-della-didascalia.jpg" srcset="img/12b-gioco-della-didascalia-500.jpg 500w, img/12b-gioco-della-didascalia.jpg 1000w" sizes="(max-width: 760px) calc(100vw - 32px), 33vw" alt="Un guerriero bendato scrive a un tavolino di taverna mentre dietro di lui gli amici ridono" width="1000" height="1000"></figure>
+<p class="first">L&rsquo;illustratore del Banditore ha perso le parole del disegno in questa pagina. <strong>Inventate voi una didascalia</strong> sul
+nostro <a href="https://discord.gg/bPrEUFtjnp" target="_blank" rel="noopener">Discord</a>. La più divertente si guadagna un posto sotto il disegno nel prossimo numero.</p></div></article><article class="story can-break"><h2 class="headline">NEL PROSSIMO BANDITORE</h2>
+<p><em>Il mese prossimo, su queste pagine:</em></p>
+<ul>
+<li><strong>Un orco morto due volte</strong>, e l&rsquo;unico nemico che non riuscì a battere: un timbro mancante.</li>
+<li><strong>Un drago che non sapeva disegnare</strong>, e la peggiore mappa mai graffiata sul terreno. Era l&rsquo;unica a conoscere la strada.</li>
+<li><strong>La vostra impresa</strong>, se ne è degna. Il Banditore è in ascolto sul <a target="_blank" rel="noopener" href="https://discord.gg/bPrEUFtjnp">nostro Discord</a>.</li>
+</ul></article></div>
+  <footer class="folio mv-folio"><span>Pagina quarta</span></footer>
+  </div>
+</section></div></main>
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+  <button class="turn" id="prev" aria-label="Pagina precedente" title="Pagina precedente">‹</button>
+  <button class="turn" id="next" aria-label="Pagina successiva" title="Pagina successiva">›</button>
+  <nav class="pager" aria-label="Pagine">
+    <div class="dots" id="dots"></div>
+  </nav>
+</div>
+<script src="reader.js?v=1795826803"></script>
+</body>
+</html>

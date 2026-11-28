@@ -1,0 +1,731 @@
+/* The Realm Crier — foglio di stile del giornale (prova, 19/10/2026).
+   Carta di giornale invecchiata (seppia), non pergamena: fondo chiaro e piatto, inchiostro bruno,
+   macchie leggere ai bordi. Colonne su desktop, una sola sul telefono. */
+
+:root {
+  --paper: #efe4cc;
+  --paper-dark: #e2d3b2;
+  --ink: #2b2118;
+  --ink-soft: #5a4a38;
+  --rule: #8a7558;
+}
+
+* { box-sizing: border-box; }
+/* Phones must not enlarge the text on their own (Chrome does it after a rotation). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #0a0a0f radial-gradient(ellipse at 50% 0%, #1c1712 0%, #0a0a0f 70%) no-repeat;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ── the reader: full screen, one page at a time (20/10/2026) ── */
+/* The page scrolls like any web page (20/10: inside a scrolling box it was cut off in the panel's
+   viewer); the two bars stay on screen. */
+.reader { min-height: 100vh; }
+.bar, .pager {
+  flex: none; display: flex; align-items: center; gap: 16px; padding: 0 18px;
+  background: rgba(10, 10, 15, 0.92); color: #c9a84c;
+  font-family: 'Cinzel', serif; letter-spacing: 2px; text-transform: uppercase; font-size: 12px;
+}
+/* 21/10, Marco: the paper fills the whole window, no bands at the sides and no bars; the controls float
+   over it — a small group in the top corner, and one dot per page at the bottom. */
+.bar {
+  position: fixed; top: 10px; right: 10px; z-index: 10; gap: 8px; padding: 6px 8px; height: auto;
+  border-radius: 6px; opacity: 0.6; transition: opacity 0.2s;
+}
+.bar:hover, .bar:focus-within { opacity: 1; }
+.bar .archive > span { display: none; }
+.pager {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 10;
+  gap: 0; padding: 8px 10px; border-radius: 999px; justify-content: center;
+  background: rgba(10, 10, 15, 0.55); backdrop-filter: blur(3px);
+}
+/* 22/11 (Marco: on a pc it is not clear how the pages are turned): two arrows at the sides of the window, half way
+   down; on a phone the pages are turned with the finger and the arrows would cover the text. */
+.turn {
+  position: fixed; top: 50%; z-index: 10; transform: translateY(-50%); border-radius: 50%;
+  background: rgba(10, 10, 15, 0.78); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); padding: 0 0 5px;
+}
+#prev { left: 8px; } #next { right: 8px; }
+.turn:disabled { display: none; }
+@media (max-width: 900px), (hover: none) { .turn { display: none; } }
+.close, .full {
+  color: #c9a84c; text-decoration: none; font-size: 20px; line-height: 1;
+  width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(201, 168, 76, 0.4);
+}
+.close:hover, .full:hover { background: rgba(201, 168, 76, 0.12); }
+.full { background: transparent; color: #c9a84c; cursor: pointer; font-size: 18px; }
+.archive { display: flex; align-items: center; gap: 10px; }
+.archive select {
+  background: #14121e; color: #e8e0d0; border: 1px solid rgba(201, 168, 76, 0.4);
+  font: 600 13px 'Cinzel', serif; letter-spacing: 1px; padding: 6px 10px;
+}
+.draft { margin-left: auto; color: #e07a5f; font-size: 11px; }
+/* 28/11 (Marco): one link to the store of the reader's device (Google Play; the App Store on Apple, set in reader.js) */
+.get {
+  color: #14121e; background: #c9a84c; text-decoration: none; white-space: nowrap; font-weight: 700;
+  font-size: 11px; letter-spacing: 1px; padding: 0 10px; height: 36px; display: grid; place-items: center;
+}
+.get:hover { background: #e0c068; }
+
+.issue[hidden] { display: none; }
+.sheet { display: none; padding: 0; }
+.sheet.active { display: block; animation: turn-next 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet.active.back { animation-name: turn-back; }
+@keyframes turn-next { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes turn-back { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+/* a picture opened big */
+figure img { cursor: zoom-in; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  background: rgba(5, 5, 8, 0.92); cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 10px 50px #000; }
+
+.turn {
+  width: 46px; height: 46px; border: 1px solid rgba(201, 168, 76, 0.7);
+  color: #c9a84c; font-size: 30px; line-height: 1; cursor: pointer;
+}
+.turn:hover { background: #c9a84c; color: #14121e; }
+.dots { display: flex; gap: 4px; }
+/* a dot is small to see, big to touch */
+.dot {
+  width: 26px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  font-size: 0; display: grid; place-items: center;
+}
+.dot::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(239, 228, 204, 0.45); transition: transform 0.2s, background 0.2s;
+}
+.dot:hover::before { background: rgba(239, 228, 204, 0.8); }
+.dot[aria-current="page"]::before { background: #c9a84c; transform: scale(1.3); }
+
+/* ── the paper ── */
+.sheet-paper {
+  min-height: 100vh; margin: 0; padding: 60px clamp(16px, 4vw, 64px) 72px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 250, 235, 0.55), transparent 70%),
+    radial-gradient(ellipse at 0% 0%, rgba(120, 85, 40, 0.18), transparent 35%),
+    radial-gradient(ellipse at 100% 100%, rgba(120, 85, 40, 0.2), transparent 40%),
+    linear-gradient(var(--paper), var(--paper-dark));
+  box-shadow: inset 0 0 80px rgba(110, 80, 40, 0.18);
+}
+.folio {
+  text-align: center; margin-top: 18px; padding-top: 8px; border-top: 3px double var(--ink);
+  font-family: 'IM Fell English SC', serif; color: var(--ink-soft);
+}
+
+/* ── masthead (page 1) ── */
+.masthead { text-align: center; margin-bottom: 18px; }
+.ears {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-family: 'IM Fell English SC', serif; font-size: 15px; color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule); padding-bottom: 6px;
+}
+.title {
+  font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: 400;
+  font-size: clamp(46px, 9vw, 112px); line-height: 1; margin: 14px 0 10px; letter-spacing: 1px;
+}
+.rule-double { border-top: 3px double var(--ink); margin: 0; }
+.motto { margin: 6px 0; font-style: italic; color: var(--ink-soft); }
+
+/* running head (pages 2-4) */
+.runner {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-family: 'IM Fell English SC', serif; font-size: 15px;
+  border-bottom: 3px double var(--ink); padding-bottom: 6px; margin-bottom: 22px;
+}
+.runner span:first-child { font-family: 'UnifrakturMaguntia', serif; font-size: 20px; }
+
+/* ── articles ── */
+article { min-width: 0; }
+.headline {
+  font-family: 'IM Fell English SC', serif; font-weight: 400;
+  font-size: 26px; line-height: 1.12; margin: 0 0 8px; text-align: center;
+}
+.deck {
+  font-style: italic; font-weight: 600; text-align: center; margin: 0 0 12px; color: var(--ink-soft);
+}
+.deck { font-size: 19px; }
+article p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+article p.first::first-letter {
+  float: left; font-family: 'UnifrakturMaguntia', serif;
+  font-size: 4.1em; line-height: 0.8; padding: 6px 8px 0 0; color: var(--ink);
+}
+article strong { font-weight: 700; }
+article ul { padding-left: 20px; margin: 0 0 10px; }
+article li { margin-bottom: 6px; }
+article h2, article h3 {
+  font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: 18px;
+  border-bottom: 1px solid var(--rule); margin: 14px 0 8px;
+}
+
+figure { margin: 4px 0 14px; break-inside: avoid; }
+figure img {
+  display: block; width: 100%; height: auto;
+  filter: sepia(0.35) contrast(1.05) saturate(0.85);
+  border: 1px solid var(--ink);
+}
+figcaption { font-style: italic; font-size: 14px; text-align: center; margin-top: 4px; color: var(--ink-soft); }
+
+/* "How they got there" */
+blockquote.box {
+  margin: 14px 0; padding: 8px 12px; border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(43, 33, 24, 0.25); background: rgba(255, 250, 235, 0.35);
+  break-inside: avoid;
+}
+blockquote.box p { margin: 0; text-align: left; }
+
+/* interview placeholders */
+.interview {
+  display: block; margin: 12px 0; padding: 8px 12px;
+  background: rgba(60, 55, 50, 0.13); border: 1px dashed #6d655c;
+  font-family: Georgia, serif; font-size: 14px; color: #4a443e; break-inside: avoid;
+}
+
+/* An interview in a box (15/11, Ben/Marco): across the page, the answers in two columns. */
+.qa-box {
+  column-span: all; column-count: 2; column-gap: 28px; column-rule: 1px solid var(--rule);
+  margin: 18px 0 10px; padding: 10px 16px 6px; border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(43, 33, 24, 0.25); background: rgba(255, 250, 235, 0.35);
+}
+.qa-box h3 { column-span: all; margin: 0 0 8px; text-align: center; }
+.qa-box h3 .crier-mark { width: 48px; height: 48px; margin: -6px 10px -4px 0; vertical-align: middle; object-fit: contain; }
+.qa-box p { margin: 0 0 9px; text-align: left; }
+.qa-box p em:only-child { display: block; }
+@media (max-width: 760px) { .qa-box { column-count: 1; } }
+
+/* ── layout ── */
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 16px; margin-bottom: 18px; }
+.lead .headline { font-size: clamp(30px, 4.4vw, 50px); }
+.lead { column-count: 3; column-gap: 28px; column-rule: 1px solid var(--rule); }
+.lead .headline, .lead .deck { column-span: all; }
+.lead figure { column-span: all; max-width: 560px; margin: 6px auto 16px; }
+/* front page: the 16:9 drawing across the page (Marco, 21/10) */
+.lead figure.landscape { max-width: 900px; }
+
+.columns { display: grid; gap: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columns.c1 { grid-template-columns: 1fr; }
+/* A single long piece under the lead (page 2 of issue 1, 01/11): three columns like the piece under the front
+   page lead, not one line across the whole page. */
+.columns.c1 > article { column-count: 3; column-gap: 24px; column-rule: 1px solid var(--rule); padding: 0 0 16px; }
+.columns.c1 > article .headline, .columns.c1 > article .deck { column-span: all; }
+article h3 { break-after: avoid; }
+/* One picture for every article (Marco, 01/11): in the short pieces of pages 2-4 it is small, on the right,
+   with the text running round it, so the grid of the page (21/10) does not change. */
+.columns:not(.c1) > article figure { float: right; width: 38%; max-width: 190px; margin: 4px 0 8px 14px; }
+.columns:not(.c1) > article figcaption { font-size: 12px; line-height: 1.25; }
+.columns:not(.c1) > article .box, .columns:not(.c1) > article .interview { clear: both; }
+/* A long piece next to a short one (05/11, page 2: Two Heroes and the whispers): two thirds of the page with
+   two columns inside, its picture across the top of its first column. */
+.columns.c2.with-wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.columns > article.wide { column-count: 2; column-gap: 24px; column-rule: 1px solid var(--rule); }
+.columns > article.wide .headline, .columns > article.wide .deck { column-span: all; }
+.columns > article.wide figure { float: none; width: auto; max-width: none; margin: 4px 0 12px; }
+.columns.c2, .columns.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.columns > article { padding: 0 18px 16px; border-left: 1px solid var(--rule); }
+/* first of each row: no rule on its left; a new row starts under a thin line */
+.columns > article:nth-child(3n + 1),
+.columns.c2 > article:nth-child(odd), .columns.c4 > article:nth-child(odd) { border-left: 0; padding-left: 0; }
+.columns.c2 > article:nth-child(odd), .columns.c4 > article:nth-child(odd) { border-left: 0; padding-left: 0; }
+.columns:not(.c2):not(.c4) > article:nth-child(3n) { padding-right: 0; }
+.columns.c2 > article:nth-child(even), .columns.c4 > article:nth-child(even) { padding-right: 0; }
+.columns > article:nth-child(n + 4) { border-top: 1px solid var(--rule); padding-top: 16px; }
+.columns.c4 > article:nth-child(n + 3) { border-top: 1px solid var(--rule); padding-top: 16px; }
+
+.editorial { font-style: italic; }
+.editorial .headline { font-style: normal; }
+
+.proclamation {
+  border: 3px double var(--ink) !important; padding: 14px 18px !important; margin: 0 0 16px 18px;
+  text-align: center; background: rgba(255, 250, 235, 0.3);
+}
+.proclamation p { text-align: center; }
+/* In the first column (05/11, fewer pieces on page 4) it has no column rule to clear on its left. */
+.columns.c2 > .proclamation:nth-child(odd), .columns.c4 > .proclamation:nth-child(odd) { margin-left: 0; }
+
+/* lead story: the picture in the middle, text on both sides (20/10/2026) */
+.lead:has(.lead-grid) { column-count: 1; }
+.lead-grid {
+  display: grid; grid-template-columns: 1fr minmax(0, 0.75fr) 1fr; gap: 0 22px; align-items: start;
+}
+.lead-grid figure { max-width: none; margin: 0; }
+/* the drawing stays small, between the two columns (Marco, 21/10: "troppo grande") */
+.lead-grid:has(figure.landscape) { grid-template-columns: 1fr minmax(0, 1.1fr) 1fr; }
+/* five pieces: three on the first row, two halves under them (21/10) */
+.columns.c5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.columns.c5 > article { grid-column: span 2; }
+.columns.c5 > article:nth-child(n + 4) { grid-column: span 3; }
+.columns.c5 > article:nth-child(4) { border-left: 0; padding-left: 0; }
+.columns.c5 > article:nth-child(5) { padding-right: 0; }
+figure img { height: auto; }
+.lead-left { padding-right: 22px; border-right: 1px solid var(--rule); margin-right: -22px; }
+.lead-right { padding-left: 22px; border-left: 1px solid var(--rule); margin-left: -22px; }
+
+/* Front page (21/10, Marco's drawing): left, the lead — a column of text beside the picture, the rest
+   under it — and the piece under the lead; right, the editorial as a strip down to the bottom. */
+.front { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 0 26px; align-items: stretch; }
+.front-right { border-left: 1px solid var(--rule); padding-left: 26px; margin-left: -1px; }
+.lead.front-lead { column-count: 1; }
+.fl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0 24px; align-items: start; }
+.fl-left { grid-column: 1; grid-row: 1; }
+.fl-grid figure { grid-column: 2; grid-row: 1; max-width: none; margin: 0; }
+.fl-under { grid-column: 1 / -1; column-count: 3; column-gap: 24px; column-rule: 1px solid var(--rule); margin-top: 14px; }
+.fl-under:empty { display: none; }
+/* the piece under the lead: three columns, its picture small in the first one */
+.front-below { column-count: 3; column-gap: 24px; column-rule: 1px solid var(--rule); }
+.front-below .headline, .front-below .deck { column-span: all; }
+.front-below figure { margin: 4px 0 12px; }
+.front-side + .front-side { border-top: 1px solid var(--rule); padding-top: 14px; }
+.front-side .headline { font-size: 24px; }
+@media (max-width: 1100px) {
+  .front { grid-template-columns: 1fr; }
+  .front-right { border-left: 0; padding-left: 0; margin: 0; border-top: 1px solid var(--ink); padding-top: 16px; }
+  .front-side { column-count: 2; column-gap: 24px; column-rule: 1px solid var(--rule); }
+  .front-side .headline { column-span: all; }
+}
+
+/* ── phone ── */
+@media (max-width: 760px) {
+  body { font-size: 15px; line-height: 1.42; }
+  .sheet-paper { padding: 56px 16px 64px; }
+  .bar { gap: 6px; padding: 4px 6px; top: 6px; right: 6px; }
+  .draft { display: none; }
+  .archive select { font-size: 11px; padding: 4px 6px; }
+  .ears { flex-direction: column; align-items: center; gap: 2px; }
+  .runner { flex-direction: column; align-items: center; gap: 0; }
+  /* Still a newspaper on a phone: two columns of text, pictures across both. */
+  .lead { column-count: 2; column-gap: 14px; }
+  .lead-grid, .lead-grid:has(figure.landscape) { grid-template-columns: 1fr 1fr; gap: 0 14px; }  /* 06/11: the 3-column rule for wide pictures kept a third, empty column here (Marco, full screen on a tablet) */
+  .lead-grid figure { grid-column: 1 / -1; grid-row: 1; margin-bottom: 12px; }
+  .lead-left { padding-right: 14px; margin-right: -14px; }
+  .lead-right { padding-left: 14px; margin-left: -14px; }
+  .columns, .columns.c2, .columns.c3, .columns.c4, .columns.c5 { grid-template-columns: 1fr; }
+  .columns.c5 > article, .columns.c5 > article:nth-child(n + 4) { grid-column: auto; }
+  .columns > article {
+    padding: 14px 0 !important; border-left: 0 !important; border-top: 1px solid var(--rule);
+    column-count: 2; column-gap: 14px; column-rule: 1px solid var(--rule);
+  }
+  .columns > article .headline, .columns > article .deck, .columns > article figure { column-span: all; }
+  .columns.c1 > article { column-count: 2; }
+  /* On a phone the small picture goes across both columns, half as wide, above the text. */
+  .columns:not(.c1) > article figure { float: none; width: 55%; max-width: none; margin: 4px auto 10px; }
+  .columns.c2.with-wide { grid-template-columns: 1fr; }
+  .columns > article.wide figure { column-span: all; width: 100%; }
+  .proclamation { margin: 14px 0 0; column-count: 1 !important; }
+  .fl-grid { grid-template-columns: 1fr; }
+  .fl-grid figure { grid-column: 1; grid-row: 1; margin-bottom: 12px; }
+  .fl-left { grid-row: 2; column-count: 2; column-gap: 14px; column-rule: 1px solid var(--rule); }
+  .fl-under { column-count: 2; column-gap: 14px; }
+  .front-below { column-count: 2; column-gap: 14px; }
+  .front-side { column-gap: 14px; }
+  .headline { font-size: 22px; }
+  .lead .headline { font-size: 26px; }
+  article p { text-align: justify; }
+  article p.first::first-letter { font-size: 3.4em; }
+  .interview, blockquote.box { font-size: 13px; }
+}
+
+/* Phone held sideways: little height, so slimmer bars (20/10/2026). */
+@media (max-height: 500px) {
+  .close, .full { width: 30px; height: 30px; font-size: 16px; }
+  .get { height: 30px; }
+  .pager { bottom: 8px; padding: 4px 8px; }
+}
+
+/* Front page (21/10): two big stories across the page, each with a SMALL picture that sits in its
+   first column, the text flowing on in the next columns. */
+.lead.small-pic figure { column-span: none; max-width: none; margin: 4px 0 14px; }
+
+/* the title of a brief, above its text (21/10) */
+article h3.kicker { font-size: 16px; line-height: 1.25; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--rule); }
+article h3.kicker:first-of-type { margin-top: 4px; }
+
+
+/* 06/11 (Marco): links to the Discord channel and invite; the small box of dice briefs; proclamations + caption game stacked */
+article a { color: #7a2c14; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.briefs-box { border: 1px solid var(--ink) !important; background: rgba(255, 250, 235, 0.3); padding: 12px 14px !important; margin: 0 0 14px 18px; font-size: 0.92em; }
+.briefs-box .headline { font-size: 20px; line-height: 1.15; margin: 0 0 8px; text-align: center; }
+.briefs-box h3.brief { font-size: 15px; line-height: 1.25; margin: 12px 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); text-align: left; }
+.briefs-box p { margin: 0 0 6px; }
+.stack .proclamation { margin: 0 0 14px; }
+.stack .sub { padding-top: 4px; }
+@media (max-width: 700px) { .briefs-box { margin-left: 0; } }
+
+
+/* 06/11 (Marco): small square pictures to the right or the left of the text, alternating; never alone in the middle */
+.columns:not(.c1) > article figure.sq.left { float: left; margin: 4px 14px 8px 0; }
+.lead.sq-lead { column-count: 3; }
+.lead.sq-lead figure.sq { column-span: none; width: 62%; max-width: 230px; margin: 4px 0 10px 16px; float: right; }
+.lead.sq-lead figure.sq.left { float: left; margin: 4px 16px 10px 0; }
+@media (max-width: 760px) {
+  .columns > article:has(figure.sq), .lead.sq-lead { column-count: 1; }
+  .columns > article figure.sq, .lead.sq-lead figure.sq { column-span: none; float: right; width: 40%; max-width: none; margin: 4px 0 8px 12px; }
+  .columns > article figure.sq.left, .lead.sq-lead figure.sq.left { float: left; margin: 4px 12px 8px 0; }
+}
+
+
+/* 06/11 (Marco): the prize badge, in a nicer frame, text centred */
+.award {
+  position: relative; clear: both; break-inside: avoid; text-align: center;
+  margin: 20px 6px 6px; padding: 16px 20px 14px;
+  border: 2px solid var(--ink); outline: 1px solid var(--rule); outline-offset: 4px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 250, 235, 0.75), rgba(226, 211, 178, 0.35));
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--rule), 3px 3px 0 rgba(43, 33, 24, 0.22);
+}
+.award i { position: absolute; font-style: normal; font-size: 13px; line-height: 1; color: var(--ink-soft); }
+.award .c1 { top: 8px; left: 10px; } .award .c2 { top: 8px; right: 10px; }
+.award .c3 { bottom: 8px; left: 10px; } .award .c4 { bottom: 8px; right: 10px; }
+.award .badge { display: block; width: 112px; height: 112px; margin: 0 auto 6px; object-fit: contain; }
+.award p { text-align: center; hyphens: none; margin: 0; }
+.award .kicker { font-variant: small-caps; letter-spacing: 0.08em; font-size: 14px; color: var(--ink-soft); }
+.award .winner { font-size: 26px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; margin: 2px 0 6px; }
+.award .why { font-style: italic; font-size: 15px; line-height: 1.35; }
+
+
+/* 06/11 (Ben): a short piece standing alone, right under the lead of its page, in two columns */
+.under-lead { column-count: 2; column-gap: 28px; column-rule: 1px solid var(--rule); padding: 0 0 14px; margin: 0 0 18px; border-bottom: 1px solid var(--ink); }
+.under-lead .headline, .under-lead .deck { column-span: all; }
+.under-lead figure.sq { width: 38%; max-width: 190px; }
+
+/* 06/11: the silent loops (Clark) look like the still pictures */
+figure video {
+  display: block; width: 100%; height: auto; object-fit: cover;
+  filter: sepia(0.35) contrast(1.05) saturate(0.85);
+  border: 1px solid var(--ink);
+}
+
+
+/* 06/11: Two Heroes stands alone under the lead of page 2, in three columns */
+.under-lead.wide { column-count: 3; }
+
+
+/* 06/11 (Marco: page 4 "tutti quadrati"): the pieces of page 4 flow in newspaper columns, each as long as it needs */
+.columns.flow { display: block; column-count: 3; column-gap: 28px; column-rule: 1px solid var(--rule); }
+.columns.flow > article, .columns.flow > article:nth-child(n) {
+  border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 14px; margin: 0 0 16px; break-inside: avoid-column;
+}
+.columns.flow > article:last-child { border-bottom: 0; margin-bottom: 0; }
+.columns.flow > .stack { break-inside: auto; }
+.columns.flow .proclamation { margin: 0 0 14px; }
+@media (max-width: 760px) { .columns.flow { column-count: 1; } }
+
+/* 06/11: on a phone the pieces under a lead keep two columns, not three */
+@media (max-width: 760px) { .under-lead, .under-lead.wide { column-count: 2; column-gap: 14px; } }
+
+
+/* 15/11 morning (Marco: "niente buchi", page 4 "confusionaria"). The pieces that flow in newspaper columns (pages 2
+   and 4) may go on in the next column, so the columns end together; boxes and pictures stay whole. */
+.columns.flow > article, .columns.flow > article:nth-child(n) { break-inside: auto; }
+.columns.flow figure, .columns.flow .proclamation, .columns.flow blockquote.box { break-inside: avoid; }
+.columns.flow .headline, .columns.flow .deck, .columns.flow h3 { break-after: avoid; }
+.columns.flow .headline, .columns.flow .deck { break-inside: avoid; }
+.columns.flow p { orphans: 2; widows: 2; }
+/* a list beside a floating picture keeps its bullets beside it, or goes whole under it (the palace) */
+.columns article ul { display: flow-root; }
+/* a single piece under the lead with a wide picture (page 3, the dice): the picture across, the text in columns under it */
+/* a picture in the strip on the right (page 3, the dice): across the strip, also when the strip is in two columns */
+.front-side figure { column-span: all; max-width: none; margin: 4px 0 12px; }
+/* the front page interview: across the lead and the strip, in four columns; on a narrow screen right under the lead */
+.front-qa { grid-column: 1 / -1; }
+.front-qa .qa-box { column-count: 4; margin: 16px 0 4px; }
+@media (max-width: 1400px) { .front-qa .qa-box { column-count: 3; } }
+@media (max-width: 1100px) {
+  .front-main { order: 1; } .front-qa { order: 2; } .front-right { order: 3; }
+  .front-qa .qa-box { column-count: 2; margin-bottom: 18px; }
+}
+@media (max-width: 760px) { .front-qa .qa-box { column-count: 1; } }
+/* in the flowing columns only the long pieces go on in the next column; an opening paragraph stays whole (drop cap) */
+.columns.flow > article:not(.can-break):not(.stack) { break-inside: avoid-column; }
+.columns.flow p.first { break-inside: avoid; }
+/* the drawing of the caption contest is the point of the piece: big, across its column (also fills the last column of page 4) */
+.columns.flow > .stack > .sub figure.sq { float: none; width: auto; max-width: 420px; margin: 6px auto 10px; }
+/* outside the article now: the box's title keeps the look of the titles inside the pieces */
+.front-qa .qa-box h3 { font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: 18px; border-bottom: 1px solid var(--rule); }
+/* 20/11 (Lognar v3): the closing lines of the ballad, a second box under the interview, in the same frame: one column,
+   narrower, centred, in italics */
+.qa-box.ballad, .front-qa .qa-box.ballad { column-count: 1; }
+.front-qa .qa-box.ballad { max-width: 780px; margin: 12px auto 4px; }
+.qa-box.ballad p { text-align: center; font-style: italic; }
+@media (max-width: 1100px) { .front-qa .qa-box.ballad { margin-bottom: 18px; } }
+/* 15/11 afternoon: page 3, under the T-Rex picture: the rest of the story and the interview in two columns, the dice in a
+   third one (reader.js chooses the cut so the two end together). The interview there is ruled above and below, not boxed:
+   a box cut across two columns looked broken. */
+.fl-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 24px; margin-top: 14px; align-items: start; }
+.fl-side { align-self: stretch; }
+.fl-bottom .fl-under { grid-column: auto; column-count: 2; margin-top: 0; }
+.fl-bottom .fl-under:empty { display: block; }
+.fl-side { border-left: 1px solid var(--rule); padding-left: 24px; margin-left: -1px; }
+.fl-side .headline { font-size: 26px; column-span: none; }
+.fl-side figure { column-span: none; max-width: none; margin: 6px 0 10px; }
+.fl-grid .qa-box { column-span: none; column-count: 1; border: 0; box-shadow: none; background: none; padding: 0;
+  margin: 10px 0 12px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--rule); }
+.fl-grid .qa-box h3 { column-span: none; margin: 8px 0 8px; }
+@media (max-width: 760px) {
+  .fl-bottom { grid-template-columns: 1fr; }
+  .fl-side { border-left: 0; padding-left: 0; margin: 14px 0 0; border-top: 3px double var(--ink); padding-top: 10px;
+    column-count: 2; column-gap: 14px; column-rule: 1px solid var(--rule); }
+  .fl-side .headline, .fl-side .deck, .fl-side figure { column-span: all; }
+}
+
+/* 15/11 evening (Marco on page 2, phone): the text under the picture of a lead was two grid boxes, each with its own
+   rule: the two rules ended at different heights and the closing line fell outside them. Now it is one newspaper text
+   in two balanced columns with a single rule; the picture goes across the top. */
+@media (max-width: 760px) {
+  .lead-grid, .lead-grid:has(figure.landscape) { display: block; column-count: 2; column-gap: 14px; column-rule: 1px solid var(--rule); }
+  .lead-grid > figure { column-span: all; margin-bottom: 12px; }
+  .lead-grid .lead-left, .lead-grid .lead-right { display: contents; }
+  .lead-grid p { orphans: 2; widows: 2; }
+}
+/* narrow justified columns: hyphenate shorter words too, so the spaces between words stay small */
+article p { hyphenate-limit-chars: 6 3 2; }
+@media (max-width: 760px) { article p { hyphenate-limit-chars: 5 2 2; } }
+/* the prize box under a whole lead (page 2, when it balances the columns better): not too wide */
+.lead > aside.award { max-width: 720px; margin: 18px auto 6px; }
+@media (max-width: 760px) { .lead-grid p { orphans: 1; widows: 1; } }
+
+/* 15/11 (Ben): the opening quote of a paragraph with a drop cap hangs in the margin; only the letter is the drop cap */
+article p.first { position: relative; }
+article p.first .oq { position: absolute; left: -0.5em; top: 0.05em; font-size: 1em; line-height: inherit; }
+@media (max-width: 760px) { article p.first .oq { left: -0.28em; } }
+/* 18/11: the caption contest with its drawing beside the text (reader.js, page 4): a plain first letter */
+.pic-side p.first::first-letter { float: none; font: inherit; color: inherit; padding: 0; margin: 0; background: none; }
+/* 18/11: in the flowing columns (page 4) a piece contains its floating picture, and never leaves its last short
+   paragraph alone at the top of the next column */
+.columns.flow > article { display: flow-root; }
+.columns.flow p { orphans: 3; widows: 3; }
+
+/* 18/11: the page-turn animation slides the sheet 40 px sideways for 0.4 s; on a phone that made the page 40 px wider
+   for a moment (scrollWidth 401 at 360 px). Clip it: nothing of the sheet is meant to be seen outside the window. */
+html, body { overflow-x: clip; }
+
+/* 21/11 (Marco, via Ben): "Continue reading". In the paper a long piece ends with this button; it opens the article's
+   own page (genera.py, CONTINUE). */
+article p.continue { text-align: center; margin: 14px 0 6px; text-shadow: none; break-inside: avoid; }
+.continue a, .theme-medieval article .continue a {
+  display: inline-block; padding: 7px 22px 8px; border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px;
+  font-family: 'IM Fell English SC', serif; font-size: 18px; letter-spacing: .03em; line-height: 1.2;
+  color: var(--ink); text-decoration: none; background: rgba(255, 250, 235, 0.5);
+}
+.continue a:hover, .theme-medieval article .continue a:hover { background: var(--ink); color: var(--paper); }
+/* 22/11 (Marco): the rest of the piece opens in place, in the paper (reader.js); until then it is not shown */
+article .more-text[hidden], article .continue[hidden] { display: none !important; }
+/* the page of one article: one sheet, a single column of text as wide as a good line, the picture above it */
+.article-page .sheet.active { animation: none; }
+.article-page > .draft {
+  position: fixed; top: 10px; right: 10px; z-index: 10; padding: 6px 10px; border-radius: 6px; background: rgba(10, 10, 15, 0.8);
+  font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 11px; opacity: 0.7;
+}
+.article-page .runner { align-items: baseline; }
+.article-page .runner a, .article-page .back a { color: inherit; text-decoration: none; }
+.article-page .runner a:hover, .article-page .back a:hover { text-decoration: underline; }
+.story-page { max-width: 820px; margin: 0 auto; }
+.story-page .headline { font-size: clamp(30px, 5.2vw, 58px); margin-bottom: 14px; }
+.story-page .deck { font-size: clamp(18px, 2.2vw, 22px); margin-bottom: 18px; }
+.story-page figure { margin: 6px 0 24px; }
+.story-page figure video { display: block; width: 100%; height: auto; }
+.story-page p { font-size: 19.5px; line-height: 1.62; margin-bottom: 15px; text-align: left; hyphens: manual; }
+.story-page p.deck { text-align: center; }
+.story-page .qa-box { column-count: 1; margin: 30px 0 10px; padding: 14px 22px 10px; }
+.story-page .qa-box p { font-size: 18.5px; }
+.story-page .qa-box.ballad p { text-align: center; }
+.article-page .back {
+  max-width: 820px; margin: 34px auto 0; padding-top: 16px; border-top: 3px double var(--ink); text-align: center;
+  font-family: 'IM Fell English SC', serif; font-size: 19px;
+}
+@media (max-width: 760px) {
+  .article-page .runner { flex-wrap: wrap; font-size: 14px; }
+  .article-page .runner span:nth-child(2) { display: none; }
+  .story-page p { font-size: 18px; line-height: 1.58; }
+  .story-page .qa-box { padding: 12px 14px 8px; }
+  .story-page .qa-box p { font-size: 17px; }
+}
+
+/* 22/11 (Marco, on a pc: "troppo grande il badge a destra"): the prize box at the foot of a column of the lead is a
+   small card in the middle of the column, not a band as wide as the column */
+.lead-grid aside.award { max-width: 400px; margin: 16px auto 6px; padding: 12px 16px 10px; }
+.lead-grid .award .badge { width: 52px; height: 52px; margin-bottom: 4px; }
+/* 22/11, later (Marco: the badge is still not smaller): the badge itself is half of what it was (112 px) wherever
+   the box is, and the box under the lead (narrow windows, phone) is a card too */
+.award .badge { width: 60px; height: 60px; }
+.lead > aside.award { max-width: 460px; }
+.lead-grid .award .winner { font-size: 21px; margin: 1px 0 4px; }
+.lead-grid .award .kicker { font-size: 13px; }
+.lead-grid .award .why { font-size: 14px; }
+
+/* 22/11 (Marco: "taglia un pochino la parte qui sotto almeno nella versione da tablet o telefono fold"): the T-Rex clip
+   loses the foot of its frame (the empty road) on tablets, folds and phones; --keep is the part of the height that stays. */
+@media (max-width: 1200px) {
+  figure video.cut-bottom { aspect-ratio: 1 / var(--keep) !important; object-fit: cover; object-position: 50% 0; }
+}
+
+/* 22/11 night (Marco): the photo a clip ends on (the T-Rex): over the stopped clip, inside its border, with a very short
+   dissolve (reader.js puts .done on the wrap when the clip ends). Same cut and same tones as the clip under it. */
+figure .clip-wrap { display: block; position: relative; }
+figure .end-still {
+  position: absolute; inset: 1px; background-size: cover; background-position: 50% 0; pointer-events: none;
+  filter: sepia(0.35) contrast(1.05) saturate(0.85); opacity: 0;
+}
+.theme-medieval figure .end-still { filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99); }
+/* 23/11 (Marco: "velocissima, e solo all'ultimo fotogramma"): 0.15 s, from the 'ended' event (after the last frame) */
+figure .clip-wrap.done .end-still { opacity: 1; transition: opacity .15s linear; }
+
+/* 23/11 (Marco, a trial): a figure cut out of its background, on the left, the text running round its outline (the
+   outline follows the transparency on the site; opened from the disk the browser keeps to the rectangle). No frame. */
+/* (.sheet: stronger than the rules of the small square pictures, which float right) */
+/* 23/11 (Marco, with two pages of a D&D manual): bigger, pushed out into the margin, the text close round its outline */
+.sheet article figure.cutout.left { float: left; width: 46%; min-width: 120px; max-width: 220px; margin: 0 6px 4px -22px; shape-margin: 8px; column-span: none; clear: left; /* under the drop cap, never beside it */ }
+article figure.cutout img, .theme-medieval article figure.cutout img {
+  display: block; width: 100%; height: auto; border: 0; outline: 0; box-shadow: none; background: none;
+  filter: drop-shadow(2px 3px 2px rgba(43, 33, 24, 0.25));
+}
+/* narrow columns (tablet, fold, phone): no room for text beside the figure: it stands alone, centred, over the text */
+/* 23/11 (Marco, on his Galaxy Fold, ~880 px): on a fold or a tablet too the figure stays on the left, the text round it */
+/* (and the Fold open, ~690 px: the piece in two columns of ~330 px, the figure on the left of the first one) */
+@media (min-width: 520px) and (max-width: 1100px) {
+  .sheet article figure.cutout.left { width: 50%; min-width: 0; max-width: 230px; margin: 0 4px 4px -18px; shape-margin: 6px; }
+}
+@media (max-width: 519px) {
+  .sheet article figure.cutout.left:not(.corner) { float: none; width: 62%; min-width: 0; max-width: 200px; margin: 6px auto 10px; shape-outside: none !important; }
+}
+/* the Fold open and big phones: a piece with a cut-out figure stays in one column (two columns of ~320 px put the
+   figure at the top of the second one, across the rule), the figure on the left, the text round it */
+@media (min-width: 520px) and (max-width: 760px) {
+  .sheet .columns > article:has(figure.cutout) { column-count: 1 !important; }
+}
+
+/* 26/11 (Marco, via Ben): the MasterAi logo, small, beside "Every deed in this issue was born in MasterAi." */
+article p.born-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; text-align: left; }
+article p.born-in em { flex: 1 1 170px; }  /* a narrow column: the logo on a line of its own, above */
+/* (Marco's correction, 26/11: the app's pixel-art logo, MASTER + d20; no sepia, its own reds and browns) */
+/* (26/11 again: the delivery-package logo, MASTER + d20 with cables; not pixel art) */
+article p.born-in .masterai-mark { flex: none; width: 120px; height: auto; aspect-ratio: 240 / 172; filter: drop-shadow(1px 2px 1px rgba(43, 33, 24, .2)); }
+
+/* 26/11 (Marco): the faded pictures (letters, proclamations): the corner with the character, the rest fading into the
+   paper; bigger than the old squares, no frame, the text round the faded edge. A cut-out on the right mirrors the left. */
+.sheet article figure.cutout.right { float: right; clear: right; width: 46%; min-width: 120px; max-width: 220px; margin: 0 -22px 4px 6px; shape-margin: 8px; column-span: none; }
+.sheet article figure.cutout.faded { width: 58%; min-width: 0; max-width: 400px; shape-margin: 4px; }
+.sheet article figure.cutout.faded img, .theme-medieval .sheet article figure.cutout.faded img {
+  filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99);
+}
+@media (min-width: 520px) and (max-width: 1100px) {
+  .sheet article figure.cutout.right { width: 50%; min-width: 0; max-width: 160px; margin: 0 -18px 4px 4px; shape-margin: 6px; }
+  .sheet article figure.cutout.faded { width: 58%; max-width: 320px; }
+}
+@media (max-width: 519px) {
+  .sheet article figure.cutout.right:not(.corner), .sheet article figure.cutout.faded:not(.corner) { float: none; width: 92%; max-width: 340px; margin: 6px auto 10px; shape-outside: none !important; }
+}
+/* the MasterAi line under the faded crier, not squeezed beside it */
+article p.born-in { clear: both; }
+
+/* 26/11 evening (Marco, screenshots from the Fold):
+   - the letters picture on the right stays inside the page (it ran over the frame);
+   - the crier's picture goes down to the foot of its box, flush with the frame (left and bottom), the MasterAi logo
+     alone in the bottom right corner of the box (the sentence is gone). */
+.sheet article figure.cutout.right.faded { margin-right: 0; }
+.proclamation { position: relative; }
+.sheet .proclamation figure.cutout.left.faded { margin: 0 8px -14px -18px; width: 62%; max-width: 420px; }
+.proclamation:has(figure.cutout.faded) { padding-bottom: 14px !important; }
+.proclamation p.born-in { position: absolute; right: 14px; bottom: 10px; margin: 0; display: block; }
+.proclamation p.born-in .masterai-mark { width: 110px; }
+@media (min-width: 520px) and (max-width: 1100px) {
+  .sheet article figure.cutout.right.faded { margin-right: 0; }
+  .sheet .proclamation figure.cutout.left.faded { width: 62%; max-width: 420px; }
+}
+@media (max-width: 519px) {
+  .sheet .proclamation figure.cutout.left.faded:not(.corner) { float: none; width: calc(100% + 36px); max-width: none; margin: 6px -18px 0; }
+  .proclamation p.born-in { position: static; text-align: center; margin: 10px 0 0; }
+  .proclamation:has(figure.cutout.faded) { padding-bottom: 0 !important; }
+  .proclamation:has(figure.cutout.faded) p.born-in { order: -1; }
+}
+.proclamation:has(figure.cutout.faded) { display: flow-root; }  /* the box holds its floating picture */
+@media (max-width: 519px) {
+  .proclamation:has(figure.cutout.faded) { display: flex; flex-direction: column; }
+  .proclamation:has(figure.cutout.faded) > * { order: 1; }
+  .proclamation:has(figure.cutout.faded) > p.born-in { order: 2; }
+  .proclamation:has(figure.cutout.faded) > figure.cutout { order: 3; margin-bottom: 0; }
+}
+/* (no bottom padding and no negative margin: the box ends exactly on its picture) */
+.proclamation:has(figure.cutout.faded) { padding-bottom: 0 !important; }
+.sheet .proclamation figure.cutout.left.faded { margin-bottom: 0; }
+.proclamation:has(figure.cutout.faded) > p:not(.born-in):last-of-type { margin-bottom: 14px; }
+/* a narrow box (a column of the pc layout at 1280, the tablet, the phone): the picture across the foot of the box,
+   under the text, the logo above it on the right */
+.proclamation { container-type: inline-size; }
+@container (max-width: 440px) {
+  .sheet .proclamation figure.cutout.left.faded { float: none; width: calc(100% + 36px); max-width: none; margin: 8px -18px 0; shape-outside: none !important; }
+  .proclamation p.born-in { position: static; text-align: right; margin: 6px 0 0; }
+}
+/* the crier: floating beside the text in a wide box, across the foot in a narrow one (the copy at the end of the box) */
+.proclamation figure.cutout-foot { display: none; }
+@container (max-width: 440px) {
+  .sheet .proclamation figure.cutout.left.faded { display: none; }
+  .proclamation figure.cutout-foot { display: block; margin: 4px -18px 0; }
+  .proclamation figure.cutout-foot img { display: block; width: 100%; height: auto; border: 0; outline: 0; box-shadow: none; filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99); }
+}
+@media (max-width: 519px) {
+  .proclamation:has(figure.cutout.faded) { display: flow-root; }
+}
+@container (max-width: 440px) {
+  .sheet .proclamation figure.cutout-foot { float: none; width: calc(100% + 36px); max-width: none; min-width: 0; margin: 4px -18px 0; padding: 0; }
+}
+
+/* 26/11 evening (Marco): the letters like the crier: in the bottom right corner of the piece, hard edges on the right
+   and at the bottom (cut inside the paint), bigger; in a narrow piece across its foot. */
+article:has(figure.corner) { display: flow-root; container-type: inline-size; }
+.sheet article figure.cutout.right.faded.corner { margin: 0 0 0 8px; width: 60%; max-width: 460px; }
+article figure.cutout-foot { display: none; }
+@container (max-width: 440px) {
+  .sheet article figure.cutout.corner { display: none; }
+  .sheet article figure.cutout-foot { display: block; float: none; width: 100%; max-width: none; min-width: 0; margin: 6px 0 0; padding: 0; }
+  .sheet .proclamation figure.cutout-foot { width: calc(100% + 36px); margin: 4px -18px 0; }
+  .sheet article figure.cutout-foot img { display: block; width: 100%; height: auto; border: 0; outline: 0; box-shadow: none; filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99); }
+}
+/* a corner picture that cannot reach below its text, even at its biggest: across the foot of the piece (reader.js) */
+.sheet .as-foot > figure.cutout.corner { display: none; }
+.sheet article .as-foot > figure.cutout-foot, .sheet article.as-foot > figure.cutout-foot { display: block; float: none; width: 100%; max-width: none; min-width: 0; margin: 6px 0 0; padding: 0; }
+.sheet .proclamation.as-foot > figure.cutout-foot { width: calc(100% + 36px); margin: 4px -18px 0; }
+.sheet .as-foot > figure.cutout-foot img { display: block; width: 100%; height: auto; border: 0; outline: 0; box-shadow: none; filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99); }
+
+/* 26/11 night (Marco, the Fold closed, ~400 px): no empty paper. The letters and the crier float in the bottom corner
+   of their piece with the text close round them (reader.js places them beside the last paragraphs); the pieces in one
+   column (no two narrow columns on a phone); the small square/landscape pictures centred, as wide as the column. */
+@media (max-width: 519px) {
+  .sheet article figure.cutout.corner, .sheet .proclamation figure.cutout.corner { display: block !important; float: right; width: 58%; max-width: none; min-width: 0; margin: 4px 0 2px 8px; shape-margin: 4px; }
+  .sheet article figure.cutout.left.corner, .sheet .proclamation figure.cutout.left.corner { float: left; margin: 4px 8px 0 -18px; }
+  .sheet article figure.cutout-foot { display: none !important; }
+  .sheet .as-foot > figure.cutout.corner { display: none !important; }
+  .sheet .as-foot > figure.cutout-foot { display: block !important; }
+  .proclamation:has(figure.cutout.corner) p.born-in { text-align: right; margin: 6px 0 0; }
+  .columns > article, .columns.c1 > article, .under-lead, .under-lead.wide { column-count: 1 !important; }
+  .columns > article figure.sq, .columns > article figure.landscape, .under-lead figure.sq, .under-lead figure.landscape {
+    float: none !important; width: 100% !important; max-width: 440px !important; margin: 6px auto 12px !important; }
+}
+
+/* 26/11 night, again (Marco): on a phone the letters and the crier across the foot of their piece, flush with its
+   edges, cut to the solid paint (no empty paper); the MasterAi logo over the top right of the crier's picture. */
+@media (max-width: 519px) {
+  .sheet .as-foot > figure.cutout-foot { margin-top: 8px !important; }
+  .sheet .as-foot > figure.cutout-foot picture, .sheet .as-foot > figure.cutout-foot img { display: block; width: 100%; height: auto; }
+  .proclamation.as-foot p.born-in { position: relative !important; z-index: 1; text-align: right; margin: 4px 0 -64px !important; }
+  .proclamation.as-foot p.born-in .masterai-mark { width: 96px; }
+  .columns > article p { text-align: left; hyphens: auto; }
+}
+@media (max-width: 519px) {
+  .sheet article.as-foot > figure.cutout-foot { margin-top: -34px !important; }  /* its faded top under the last lines */
+  .proclamation.as-foot p.born-in { margin: -6px 0 -118px !important; }
+  .sheet .proclamation.as-foot > figure.cutout-foot { margin-top: 0 !important; }
+}
+@media (max-width: 519px) {
+  /* the logo over the top right of the crier's picture (its sky): reader.js moves it into the figure */
+  .sheet .proclamation figure.cutout-foot { position: relative; }
+  .proclamation figure.cutout-foot p.born-in { position: absolute !important; right: 10px; top: 4px; margin: 0 !important; z-index: 1; }
+  .proclamation figure.cutout-foot p.born-in .masterai-mark { width: 92px; }
+}

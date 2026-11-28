@@ -1,0 +1,137 @@
+/* The Realm Crier — the medieval theme (15/11/2026, Marco via Ben: "il giornale di una citta' fantasy medievale").
+   WRITTEN BY tema_medievale.py (python genera.py): change it there, not here. It only touches .theme-medieval, i.e. the
+   pages listed in THEME_PAGES in genera.py; the other pages keep gazzetta.css as it is. */
+
+.theme-medieval { --ink: #24170e; --ink-soft: #55402c; --rule: #7a6040; --red: #8a2414; --paper: #eadcbd; --paper-dark: #dcc79c; }
+
+/* ── the paper: rag paper, grain and fibres, mottled, darker and worn at the edges ── */
+.theme-medieval .sheet-paper {
+  position: relative; color: var(--ink);
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 42%, rgba(255, 248, 228, .5), transparent 72%),
+    radial-gradient(circle at 12% 18%, rgba(140, 92, 38, .10) 0 3%, transparent 9%),
+    radial-gradient(circle at 87% 64%, rgba(140, 92, 38, .09) 0 2.5%, transparent 8%),
+    radial-gradient(circle at 63% 91%, rgba(140, 92, 38, .08) 0 2%, transparent 7%),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22%3E %3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%223%22 seed=%227%22 stitchTiles=%22stitch%22/%3E %3CfeColorMatrix values=%220 0 0 0 .33 0 0 0 0 .22 0 0 0 0 .10 0 0 0 -1.6 .9%22/%3E%3C/filter%3E %3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") 0 0 / 260px 260px,
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22520%22%3E %3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22turbulence%22 baseFrequency=%22.02 .05%22 numOctaves=%222%22 seed=%223%22 stitchTiles=%22stitch%22/%3E %3CfeColorMatrix values=%220 0 0 0 .40 0 0 0 0 .28 0 0 0 0 .14 0 0 0 -2.6 .5%22/%3E%3C/filter%3E %3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.011%22 numOctaves=%224%22 seed=%2211%22 stitchTiles=%22stitch%22/%3E %3CfeColorMatrix values=%220 0 0 0 .45 0 0 0 0 .30 0 0 0 0 .12 0 0 0 -1.4 .62%22/%3E%3C/filter%3E %3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23m)%22 opacity=%22.55%22/%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22 opacity=%22.22%22/%3E%3C/svg%3E") 0 0 / 520px 520px,
+    linear-gradient(90deg, rgba(92, 60, 24, .2), transparent 4%, transparent 96%, rgba(92, 60, 24, .2)),
+    linear-gradient(rgba(92, 60, 24, .16), transparent 3%, transparent 97%, rgba(92, 60, 24, .22)),
+    linear-gradient(var(--paper), var(--paper-dark));
+  box-shadow: inset 0 0 110px rgba(96, 58, 18, .32), inset 0 0 18px rgba(70, 40, 12, .35);
+}
+/* blotchy, worn edges (noise masked to a band along the border) */
+.theme-medieval .sheet-paper::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E %3Cfilter id=%22s%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.035%22 numOctaves=%223%22 seed=%2223%22 stitchTiles=%22stitch%22/%3E %3CfeColorMatrix values=%220 0 0 0 .42 0 0 0 0 .25 0 0 0 0 .08 0 0 0 -3.2 1.25%22/%3E%3C/filter%3E %3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23s)%22/%3E%3C/svg%3E") 0 0 / 400px 400px;
+  -webkit-mask: radial-gradient(ellipse 120% 115% at 50% 50%, transparent 58%, #000 86%);
+          mask: radial-gradient(ellipse 120% 115% at 50% 50%, transparent 58%, #000 86%);
+  opacity: .55; mix-blend-mode: multiply;
+}
+/* the printed frame of the page: two rules and four corner pieces, a little worn by the press */
+.theme-medieval .sheet-paper::before {
+  content: ''; position: absolute; inset: 22px; pointer-events: none; z-index: 0; filter: url(#mv-worn);
+  border: 1.5px solid rgba(36, 23, 14, .78); outline: .8px solid rgba(36, 23, 14, .6); outline-offset: -6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2270%22 height=%2270%22 viewBox=%220 0 70 70%22%3E%3Cg transform=%22rotate(0 35 35)%22%3E %3Cg fill=%22none%22 stroke=%22%2324170e%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M3 68 L3 3 L68 3%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 68 L8 8 L68 8%22 stroke-width=%22.8%22/%3E %3Cpath d=%22M8 30 C16 30 22 24 22 16 C22 11 18 8 14 8%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M30 8 C30 16 24 22 16 22 C11 22 8 18 8 14%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M14 14 C20 20 28 24 38 24%22 stroke-width=%221%22/%3E%3Cpath d=%22M14 14 C20 20 24 28 24 38%22 stroke-width=%221%22/%3E%3C/g%3E %3Cg fill=%22%2324170e%22%3E%3Cpath d=%22M38 24 C44 20 50 22 52 26 C47 29 42 28 38 24 Z%22/%3E%3Cpath d=%22M24 38 C20 44 22 50 26 52 C29 47 28 42 24 38 Z%22/%3E %3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22/%3E%3Cpath d=%22M14 9.5 L15.4 14 L14 18.5 L12.6 14 Z%22 fill=%22%23efe3c8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top left / 70px 70px no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2270%22 height=%2270%22 viewBox=%220 0 70 70%22%3E%3Cg transform=%22rotate(90 35 35)%22%3E %3Cg fill=%22none%22 stroke=%22%2324170e%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M3 68 L3 3 L68 3%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 68 L8 8 L68 8%22 stroke-width=%22.8%22/%3E %3Cpath d=%22M8 30 C16 30 22 24 22 16 C22 11 18 8 14 8%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M30 8 C30 16 24 22 16 22 C11 22 8 18 8 14%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M14 14 C20 20 28 24 38 24%22 stroke-width=%221%22/%3E%3Cpath d=%22M14 14 C20 20 24 28 24 38%22 stroke-width=%221%22/%3E%3C/g%3E %3Cg fill=%22%2324170e%22%3E%3Cpath d=%22M38 24 C44 20 50 22 52 26 C47 29 42 28 38 24 Z%22/%3E%3Cpath d=%22M24 38 C20 44 22 50 26 52 C29 47 28 42 24 38 Z%22/%3E %3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22/%3E%3Cpath d=%22M14 9.5 L15.4 14 L14 18.5 L12.6 14 Z%22 fill=%22%23efe3c8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top right / 70px 70px no-repeat,
+              url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2270%22 height=%2270%22 viewBox=%220 0 70 70%22%3E%3Cg transform=%22rotate(180 35 35)%22%3E %3Cg fill=%22none%22 stroke=%22%2324170e%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M3 68 L3 3 L68 3%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 68 L8 8 L68 8%22 stroke-width=%22.8%22/%3E %3Cpath d=%22M8 30 C16 30 22 24 22 16 C22 11 18 8 14 8%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M30 8 C30 16 24 22 16 22 C11 22 8 18 8 14%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M14 14 C20 20 28 24 38 24%22 stroke-width=%221%22/%3E%3Cpath d=%22M14 14 C20 20 24 28 24 38%22 stroke-width=%221%22/%3E%3C/g%3E %3Cg fill=%22%2324170e%22%3E%3Cpath d=%22M38 24 C44 20 50 22 52 26 C47 29 42 28 38 24 Z%22/%3E%3Cpath d=%22M24 38 C20 44 22 50 26 52 C29 47 28 42 24 38 Z%22/%3E %3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22/%3E%3Cpath d=%22M14 9.5 L15.4 14 L14 18.5 L12.6 14 Z%22 fill=%22%23efe3c8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom right / 70px 70px no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2270%22 height=%2270%22 viewBox=%220 0 70 70%22%3E%3Cg transform=%22rotate(270 35 35)%22%3E %3Cg fill=%22none%22 stroke=%22%2324170e%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M3 68 L3 3 L68 3%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 68 L8 8 L68 8%22 stroke-width=%22.8%22/%3E %3Cpath d=%22M8 30 C16 30 22 24 22 16 C22 11 18 8 14 8%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M30 8 C30 16 24 22 16 22 C11 22 8 18 8 14%22 stroke-width=%221.2%22/%3E %3Cpath d=%22M14 14 C20 20 28 24 38 24%22 stroke-width=%221%22/%3E%3Cpath d=%22M14 14 C20 20 24 28 24 38%22 stroke-width=%221%22/%3E%3C/g%3E %3Cg fill=%22%2324170e%22%3E%3Cpath d=%22M38 24 C44 20 50 22 52 26 C47 29 42 28 38 24 Z%22/%3E%3Cpath d=%22M24 38 C20 44 22 50 26 52 C29 47 28 42 24 38 Z%22/%3E %3Ccircle cx=%2214%22 cy=%2214%22 r=%223%22/%3E%3Cpath d=%22M14 9.5 L15.4 14 L14 18.5 L12.6 14 Z%22 fill=%22%23efe3c8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom left / 70px 70px no-repeat;
+}
+.theme-medieval .sheet-paper > * { position: relative; z-index: 1; }
+.theme-medieval .sheet-paper { padding-top: 70px; padding-bottom: 80px; padding-left: clamp(30px, 4.4vw, 78px); padding-right: clamp(30px, 4.4vw, 78px); }
+
+/* ── ink: a little darker and softer at the edges, as if it had soaked into the paper ── */
+.theme-medieval article p, .theme-medieval article li { text-shadow: 0 0 .6px rgba(36, 23, 14, .45); }
+.theme-medieval .headline, .theme-medieval .title { filter: url(#mv-ink); }
+
+/* ── the masthead: nameplate between two ears, a band of lozenges with the Crier's wax seal, the motto, a cord ── */
+.theme-medieval .mv-masthead { margin-bottom: 20px; }
+.theme-medieval .mv-masthead .title {
+  margin: 4px 0 6px; text-align: center; font-size: clamp(46px, 8.2vw, 118px); color: #1d120a; letter-spacing: 1px;
+  text-shadow: 0 0 1px rgba(29, 18, 10, .55);
+}
+.theme-medieval .mv-ear {
+  flex: none; max-width: 240px; padding: 6px 14px; text-align: center; line-height: 1.25;
+  font-family: 'IM Fell English SC', serif; font-size: 15px; color: var(--ink-soft);
+  border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px;
+  background: rgba(255, 248, 228, .35);
+}
+.theme-medieval .mv-ear-k { display: block; font-size: 17px; color: var(--ink); letter-spacing: .04em; }
+.theme-medieval .mv-ear-v { display: block; font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; }
+.theme-medieval .mv-band { display: flex; align-items: center; gap: 14px; margin: 2px 0 0; }
+.theme-medieval .mv-band-line { flex: 1; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2216%22 viewBox=%220 0 26 16%22%3E %3Cg fill=%22%2324170e%22%3E%3Crect x=%220%22 y=%221%22 width=%2226%22 height=%221.4%22/%3E%3Crect x=%220%22 y=%2213.6%22 width=%2226%22 height=%221.4%22/%3E %3Cpath d=%22M13 4.2 L17.2 8 L13 11.8 L8.8 8 Z%22/%3E%3Ccircle cx=%222.2%22 cy=%228%22 r=%221.25%22/%3E%3Ccircle cx=%2223.8%22 cy=%228%22 r=%221.25%22/%3E%3C/g%3E %3Cpath d=%22M13 6.3 L14.9 8 L13 9.7 L11.1 8 Z%22 fill=%22%23efe3c8%22/%3E%3C/svg%3E") repeat-x left center / 26px 16px; }
+.theme-medieval .mv-band .seal { flex: none; margin: -14px 0 -18px; filter: drop-shadow(1px 2px 1.5px rgba(40, 10, 4, .45)); }
+.theme-medieval .mv-masthead .motto { margin: 24px 0 8px; font-family: 'IM Fell English', serif; font-style: italic; font-size: 17px; text-align: center; color: var(--ink-soft); }
+.theme-medieval .mv-cord { height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%228%22 viewBox=%220 0 18 8%22%3E %3Cpath d=%22M0 4 C4.5 -0.5 4.5 8.5 9 4 C13.5 -0.5 13.5 8.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%221.1%22/%3E %3Cpath d=%22M0 4 C4.5 8.5 4.5 -0.5 9 4 C13.5 8.5 13.5 -0.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%22.6%22 opacity=%22.7%22/%3E%3C/svg%3E") repeat-x left center / 18px 8px; opacity: .85; }
+
+/* ── headlines: a thick and a thin rule under them, the section heads between two leaves ── */
+.theme-medieval .headline { color: #1d120a; border-bottom: 0; padding-bottom: 10px;
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 2px no-repeat,
+              linear-gradient(var(--ink), var(--ink)) left calc(100% - 5px) / 100% .8px no-repeat; }
+.theme-medieval .lead .headline { letter-spacing: .01em; }
+.theme-medieval .deck { color: var(--ink-soft); }
+.theme-medieval article h3:not(.kicker) {
+  border-bottom: 0; padding: 0 0 4px 30px; color: var(--ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234%22 height=%2218%22 viewBox=%220 0 34 18%22%3E %3Cpath d=%22M2 10 C6 4 11 4 14 8 C15.5 10 15 12.6 13 13%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%221.3%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M14 8 C17 2.5 25 1.5 31 6 C27.5 6.5 26.5 8.8 28.2 11.5 C23.5 16.5 16.5 14.5 14 8 Z%22 fill=%22%2324170e%22/%3E %3Cpath d=%22M17 8.6 C21 7.6 24.5 8.2 27 9.6%22 fill=%22none%22 stroke=%22%23efe3c8%22 stroke-width=%22.8%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%223%22 cy=%2210.4%22 r=%221.6%22 fill=%22%2324170e%22/%3E%3C/svg%3E") left 2px / 24px 13px no-repeat;
+}
+/* the title of an interview box is centred: no leaf on its left (18/11) */
+.theme-medieval .qa-box h3:not(.kicker) { padding-left: 0; background: none; }
+
+/* ── the engraved initial: a red letter in a hatched frame ── */
+.theme-medieval article p.first::first-letter {
+  float: left; font-family: 'UnifrakturMaguntia', serif; color: var(--red);
+  font-size: 3.9em; line-height: 1; padding: .16em .16em .06em; margin: .08em .28em 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E %3Cdefs%3E%3Cpattern id=%22h%22 width=%224%22 height=%224%22 patternUnits=%22userSpaceOnUse%22 patternTransform=%22rotate(45)%22%3E %3Crect width=%224%22 height=%224%22 fill=%22%23f3e8cf%22/%3E%3Cpath d=%22M0 0 L0 4%22 stroke=%22%2324170e%22 stroke-width=%22.55%22 opacity=%22.33%22/%3E%3C/pattern%3E%3C/defs%3E %3Crect x=%221%22 y=%221%22 width=%2278%22 height=%2278%22 fill=%22url(%23h)%22 stroke=%22%2324170e%22 stroke-width=%222%22/%3E %3Crect x=%225.5%22 y=%225.5%22 width=%2269%22 height=%2269%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%22.8%22/%3E %3Cg fill=%22%2324170e%22%3E%3Ccircle cx=%225.5%22 cy=%225.5%22 r=%222.4%22/%3E%3Ccircle cx=%2274.5%22 cy=%225.5%22 r=%222.4%22/%3E%3Ccircle cx=%225.5%22 cy=%2274.5%22 r=%222.4%22/%3E%3Ccircle cx=%2274.5%22 cy=%2274.5%22 r=%222.4%22/%3E%3C/g%3E %3Cg fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%22.8%22 opacity=%22.55%22%3E %3Cpath d=%22M10 70 C16 58 12 50 20 44%22/%3E%3Cpath d=%22M70 10 C64 22 68 30 60 36%22/%3E%3Cpath d=%22M10 10 C18 14 22 12 26 18%22/%3E%3Cpath d=%22M70 70 C62 66 58 68 54 62%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; text-shadow: 0 0 1px rgba(90, 20, 10, .4);
+}
+.theme-medieval .editorial p.first::first-letter { font-size: 3.4em; }
+/* the caption contest with its drawing beside the text (reader.js, page 4): a plain first letter */
+.theme-medieval .pic-side p.first::first-letter { float: none; font: inherit; color: inherit; padding: 0; margin: 0; background: none; text-shadow: none; }
+
+/* ── pictures: printed on the page, an engraved double frame, warm sepia tones (not darker, not less sharp) ── */
+.theme-medieval figure img, .theme-medieval figure video {
+  border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 4px;
+  filter: sepia(.32) saturate(.88) contrast(1.05) brightness(.99);
+  box-shadow: 0 0 0 4px rgba(255, 248, 228, .45);
+}
+.theme-medieval figure:not(.fl-grid > figure):not(.lead-grid > figure) { margin-top: 10px; }
+.theme-medieval figcaption { font-family: 'IM Fell English', serif; font-size: 14.5px; margin-top: 9px; }
+.theme-medieval figcaption::before, .theme-medieval figcaption::after { content: ' \2014  '; opacity: .55; }
+
+/* ── the strip on the right of the front page: a vine instead of the rule, boxed headings, leaf bullets ── */
+.theme-medieval .front-right { border-left: 0; padding-left: 30px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2244%22 viewBox=%220 0 14 44%22%3E %3Cpath d=%22M7 0 C9.5 5.5 4.5 16.5 7 22 C9.5 27.5 4.5 38.5 7 44%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%221%22/%3E %3Cpath d=%22M7.6 8 C11 6 13 7.6 13.2 9.6 C10.8 10.6 9 10 7.6 8 Z%22 fill=%22%2324170e%22/%3E %3Cpath d=%22M6.4 30 C3 28 1 29.6 .8 31.6 C3.2 32.6 5 32 6.4 30 Z%22 fill=%22%2324170e%22/%3E %3Ccircle cx=%2210.5%22 cy=%2216%22 r=%22.9%22 fill=%22%2324170e%22/%3E%3Ccircle cx=%223.5%22 cy=%2238%22 r=%22.9%22 fill=%22%2324170e%22/%3E%3C/svg%3E") left top / 14px 44px repeat-y; }
+.theme-medieval .front-side .headline { text-align: center; }
+.theme-medieval .front-side + .front-side { border-top: 0; padding-top: 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%228%22 viewBox=%220 0 18 8%22%3E %3Cpath d=%22M0 4 C4.5 -0.5 4.5 8.5 9 4 C13.5 -0.5 13.5 8.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%221.1%22/%3E %3Cpath d=%22M0 4 C4.5 8.5 4.5 -0.5 9 4 C13.5 8.5 13.5 -0.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%22.6%22 opacity=%22.7%22/%3E%3C/svg%3E") left top / 18px 8px repeat-x; }
+.theme-medieval .front-side ul { list-style: none; padding-left: 0; }
+.theme-medieval .front-side li { padding-left: 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2210%22 viewBox=%220 0 14 10%22%3E %3Cpath d=%22M1 5 C4 0.5 10 0.5 13 5 C10 9.5 4 9.5 1 5 Z%22 fill=%22%238a2414%22/%3E%3Cpath d=%22M3.5 5 L11 5%22 stroke=%22%23efe3c8%22 stroke-width=%22.8%22/%3E%3C/svg%3E") left .45em / 13px 9px no-repeat; }
+.theme-medieval .editorial { font-style: italic; }
+
+/* ── rules between columns and under the lead ── */
+.theme-medieval .lead { border-bottom: 0; padding-bottom: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2216%22 viewBox=%220 0 26 16%22%3E %3Cg fill=%22%2324170e%22%3E%3Crect x=%220%22 y=%221%22 width=%2226%22 height=%221.4%22/%3E%3Crect x=%220%22 y=%2213.6%22 width=%2226%22 height=%221.4%22/%3E %3Cpath d=%22M13 4.2 L17.2 8 L13 11.8 L8.8 8 Z%22/%3E%3Ccircle cx=%222.2%22 cy=%228%22 r=%221.25%22/%3E%3Ccircle cx=%2223.8%22 cy=%228%22 r=%221.25%22/%3E%3C/g%3E %3Cpath d=%22M13 6.3 L14.9 8 L13 9.7 L11.1 8 Z%22 fill=%22%23efe3c8%22/%3E%3C/svg%3E") left bottom / 26px 16px repeat-x; }
+.theme-medieval .fl-under, .theme-medieval .lead-grid, .theme-medieval .columns.flow,
+.theme-medieval .columns.c1 > article, .theme-medieval .under-lead { column-rule: 1px solid rgba(36, 23, 14, .55); }
+.theme-medieval .fl-under { padding-top: 6px; }
+
+/* ── the running head and the folio, in the old style ── */
+.theme-medieval .runner { border-bottom: 0; padding-bottom: 12px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2216%22 viewBox=%220 0 26 16%22%3E %3Cg fill=%22%2324170e%22%3E%3Crect x=%220%22 y=%221%22 width=%2226%22 height=%221.4%22/%3E%3Crect x=%220%22 y=%2213.6%22 width=%2226%22 height=%221.4%22/%3E %3Cpath d=%22M13 4.2 L17.2 8 L13 11.8 L8.8 8 Z%22/%3E%3Ccircle cx=%222.2%22 cy=%228%22 r=%221.25%22/%3E%3Ccircle cx=%2223.8%22 cy=%228%22 r=%221.25%22/%3E%3C/g%3E %3Cpath d=%22M13 6.3 L14.9 8 L13 9.7 L11.1 8 Z%22 fill=%22%23efe3c8%22/%3E%3C/svg%3E") left bottom / 26px 16px repeat-x; }
+.theme-medieval .mv-folio {
+  border-top: 0; margin-top: 22px; padding-top: 16px; font-family: 'IM Fell English SC', serif; font-size: 17px; color: var(--ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%228%22 viewBox=%220 0 18 8%22%3E %3Cpath d=%22M0 4 C4.5 -0.5 4.5 8.5 9 4 C13.5 -0.5 13.5 8.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%221.1%22/%3E %3Cpath d=%22M0 4 C4.5 8.5 4.5 -0.5 9 4 C13.5 8.5 13.5 -0.5 18 4%22 fill=%22none%22 stroke=%22%2324170e%22 stroke-width=%22.6%22 opacity=%22.7%22/%3E%3C/svg%3E") left top / 18px 8px repeat-x;
+}
+.theme-medieval .mv-folio span { display: inline-block; padding: 0 40px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234%22 height=%2218%22 viewBox=%220 0 34 18%22%3E%3Cg transform=%22translate(34 0) scale(-1 1)%22%3E %3Cpath d=%22M2 10 C6 4 11 4 14 8 C15.5 10 15 12.6 13 13%22 fill=%22none%22 stroke=%22%238a2414%22 stroke-width=%221.3%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M14 8 C17 2.5 25 1.5 31 6 C27.5 6.5 26.5 8.8 28.2 11.5 C23.5 16.5 16.5 14.5 14 8 Z%22 fill=%22%238a2414%22/%3E %3Cpath d=%22M17 8.6 C21 7.6 24.5 8.2 27 9.6%22 fill=%22none%22 stroke=%22%23efe3c8%22 stroke-width=%22.8%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%223%22 cy=%2210.4%22 r=%221.6%22 fill=%22%238a2414%22/%3E%3C/g%3E%3C/svg%3E") left center / 30px 16px no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234%22 height=%2218%22 viewBox=%220 0 34 18%22%3E %3Cpath d=%22M2 10 C6 4 11 4 14 8 C15.5 10 15 12.6 13 13%22 fill=%22none%22 stroke=%22%238a2414%22 stroke-width=%221.3%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M14 8 C17 2.5 25 1.5 31 6 C27.5 6.5 26.5 8.8 28.2 11.5 C23.5 16.5 16.5 14.5 14 8 Z%22 fill=%22%238a2414%22/%3E %3Cpath d=%22M17 8.6 C21 7.6 24.5 8.2 27 9.6%22 fill=%22none%22 stroke=%22%23efe3c8%22 stroke-width=%22.8%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%223%22 cy=%2210.4%22 r=%221.6%22 fill=%22%238a2414%22/%3E%3C/svg%3E") right center / 30px 16px no-repeat; }
+
+/* ── links: printed red, not blue ── */
+.theme-medieval article a { color: var(--red); }
+
+/* ── phone ── */
+@media (max-width: 760px) {
+  .theme-medieval .sheet-paper { padding: 60px 20px 70px; }
+  .theme-medieval .sheet-paper::before { inset: 9px; outline-offset: -4px; background-size: 42px 42px, 42px 42px, 42px 42px, 42px 42px; }
+  .theme-medieval .mv-masthead .title { font-size: clamp(40px, 12.5vw, 64px); }
+  .theme-medieval .mv-band { flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+  .theme-medieval .mv-band .mv-band-line { flex-basis: 30%; }
+  .theme-medieval .mv-ear { order: 3; flex: 0 0 calc(50% - 8px); min-width: 0; overflow-wrap: anywhere; max-width: none; padding: 5px 8px; font-size: 13px; outline-offset: 2px; }
+  .theme-medieval .mv-ear-k { font-size: 14px; } .theme-medieval .mv-ear-v { font-size: 12.5px; }
+  .theme-medieval .mv-band .seal { width: 64px; height: 64px; margin: -10px 0 -12px; }
+  .theme-medieval .mv-masthead .motto { font-size: 15px; }
+  .theme-medieval .front-right { padding-left: 0; background: none; border-top: 0; padding-top: 22px;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2216%22 viewBox=%220 0 26 16%22%3E %3Cg fill=%22%2324170e%22%3E%3Crect x=%220%22 y=%221%22 width=%2226%22 height=%221.4%22/%3E%3Crect x=%220%22 y=%2213.6%22 width=%2226%22 height=%221.4%22/%3E %3Cpath d=%22M13 4.2 L17.2 8 L13 11.8 L8.8 8 Z%22/%3E%3Ccircle cx=%222.2%22 cy=%228%22 r=%221.25%22/%3E%3Ccircle cx=%2223.8%22 cy=%228%22 r=%221.25%22/%3E%3C/g%3E %3Cpath d=%22M13 6.3 L14.9 8 L13 9.7 L11.1 8 Z%22 fill=%22%23efe3c8%22/%3E%3C/svg%3E") left top / 26px 16px repeat-x; }
+  .theme-medieval article p.first::first-letter { font-size: 2.9em; }
+}

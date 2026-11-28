@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { DISCORD, SITE_NAV, STORE } from '@/data/links'
+import { DISCORD, GAZETTE, SITE_NAV, STORE } from '@/data/links'
 </script>
 
 <template>
@@ -16,6 +16,7 @@ import { DISCORD, SITE_NAV, STORE } from '@/data/links'
           <RouterLink v-for="item in SITE_NAV" :key="item.to" :to="item.to" class="footer-link">
             {{ item.label }}
           </RouterLink>
+          <a :href="GAZETTE" class="footer-link">The Realm Crier</a>
         </div>
       </div>
       <div>
