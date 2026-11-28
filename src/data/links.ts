@@ -8,8 +8,9 @@ export const STORE = {
 
 export const DISCORD = 'https://discord.gg/bPrEUFtjnp'
 
-// The Realm Crier, the players' newspaper: a static page in public/gazette (not a route), so a plain <a>.
-export const GAZETTE = '/gazette/'
+// The Realm Crier, the players' newspaper: a static page in public/realm-crier (not a route), so a plain <a>.
+// English only (Marco, 2026-11-28). Every issue lives at this address; changing it breaks the links shared on Discord.
+export const GAZETTE = '/realm-crier/'
 
 // Pages that exist. A menu entry is added here only when its page is live.
 export const SITE_NAV = [
