@@ -39,6 +39,8 @@ const withoutRocketLoader = (html: string) => {
 
 let pages: string[] = []
 const NOT_IN_SITEMAP = ['/play']
+// Static pages in public/ (not Vue routes) that Google should know about too.
+const STATIC_IN_SITEMAP = ['/realm-crier/']
 
 const ssgOptions: ViteSSGOptions = {
   dirStyle: 'flat',
@@ -63,7 +65,7 @@ const ssgOptions: ViteSSGOptions = {
     rmSync(join('dist', 'ssr-manifest.json'), { force: true })
     // The pages Google should know about: all of them except the "not found" page and the ad
     // landing page (/play, noindex: it repeats the homepage for visitors coming from the ad).
-    const urls = pages.filter((p) => !NOT_IN_SITEMAP.includes(p)).map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
+    const urls = [...pages.filter((p) => !NOT_IN_SITEMAP.includes(p)), ...STATIC_IN_SITEMAP].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')
     writeFileSync(
       join('dist', 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
