@@ -32,6 +32,19 @@ let decided = false
 // kept in this page's memory only, sent as soon as the tag is in, dropped if the visit gets no tag.
 // One click is enough: the conversion is "clicked a store button" (analysis 09/11, proposal 2).
 let pending: Platform | null = null
+// Opens the store of a click held back (see onClick); called once the conversion is on its way.
+let pendingGo: (() => void) | null = null
+
+// How long a store click may be held back while the conversion leaves (01/12, Jim for Marco). gtag does not
+// send a conversion the moment it is asked: in the tests it took from 0.03 to 7 s (most often 0.3 s), and a
+// store opened in the meantime took the page away with the conversion still waiting (Chrome and the YouTube
+// browser, lavoro-pagine/prova_catena_0112.py: 1 conversion in 6 clicks). So the link waits for gtag to say
+// the conversion has left (event_callback), at most this long. The store must still open as the answer to
+// the tap: Safari forgets the tap after one second, Chrome after five.
+const holdMs = (platform: Platform) => (platform === 'iphone' ? 800 : 1500)
+
+// Plain taps and left clicks only: a click with a modifier opens a new tab and leaves this page alone.
+const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
 
 // Resolves when the tag question is over: no tag for this visit, or gtag.js loaded (or failed).
 // /play waits for it before fetching its video, so the video never competes with the tag.
@@ -71,7 +84,8 @@ const campaignHref = (href: string, platform: Platform) => {
 //   cannot be read, nothing is ever asked of Google;
 // - a store click: the Play link gets the campaign referrer (visitors from the ad), as in onClick; the
 //   conversion goes to gtag at once if the tag is in (gtag queues it until gtag.js arrives), is kept
-//   while the country is being read and sent when the answer is "US", and is dropped otherwise.
+//   while the country is being read and sent when the answer is "US", and is dropped otherwise. As in
+//   onClick, the store waits for the conversion to leave, at most holdMs (01/12).
 // It stores nothing (no cookie, no storage). startAds then takes over: it switches the click listener
 // off, takes a click still waiting, and waits for this script's answer instead of asking again; the
 // tag is never loaded twice and a click is never sent by both.
@@ -87,6 +101,8 @@ const EARLY_KEY = '__masteraiStoreClick'
 type EarlyClick = {
   // A click waiting for the country (cleared once taken or sent).
   p: Platform | ''
+  // Opens the store of that click, held back (holdMs) until the conversion leaves.
+  go?: () => void
   // Switches the early click listener off.
   off: () => void
   // The answer: true = US visitor without GPC, tag loaded by this script.
@@ -101,19 +117,25 @@ export const EARLY_SCRIPT = `(function(){var w=window,d=document,K=${JSON.string
   `G=navigator.globalPrivacyControl===true,` +
   `A=new URLSearchParams(location.search).get('utm_source')==='google',o,k=0,t=0,y,z;` +
   // the conversion, exactly as sendConversion
-  `function c(p){w.gtag('event','conversion',{send_to:W+'/'+L,platform:p,transport_type:'beacon'})}` +
+  `function c(p,f){var q={send_to:W+'/'+L,platform:p,transport_type:'beacon'};if(f)q.event_callback=f;w.gtag('event','conversion',q)}` +
   // the tag, exactly as loadTag
   `function g(){w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};` +
   `w.gtag('js',new Date());w.gtag('config',W);var s=d.createElement('script');s.async=true;` +
   `s.src='https://www.googletagmanager.com/gtag/js?id='+W;s.onload=s.onerror=function(){z()};d.head.appendChild(s)}` +
   // the answer: t = 1 tag, 2 no tag
-  `function e(u){if(u){g();if(o.p&&L)c(o.p)}else z();o.p='';t=u?1:2;y(u)}` +
+  `function e(u){if(u){g();if(o.p&&L)c(o.p,o.go)}else{z();if(o.go)o.go()}o.p='';o.go=0;t=u?1:2;y(u)}` +
   `function r(){if(w[K]!==o)return;var m=d.querySelector('script[type="module"][src]');if(!m)return;` +
   `var s=d.createElement('script');s.type='module';s.crossOrigin='anonymous';s.src=m.src;d.head.appendChild(s)}` +
   `function h(v){var x=v.target,a=x&&x.closest&&x.closest('a');if(!a)return;var s=a.href,` +
   `p=s.indexOf('https://play.google.com/')===0?'android':s.indexOf('https://apps.apple.com/')===0?'iphone':'';if(!p)return;` +
   `if(A){if(p==='android'){var u=new URL(s);u.searchParams.set('referrer',R);a.href=u.toString()}else if(I)a.href=I}` +
-  `if(L){if(t===1)c(p);else if(!t)o.p=p}if(!k){k=1;setTimeout(r,1000)}}` +
+  `if(!k){k=1;setTimeout(r,1000)}if(!L||t===2)return;` +
+  // a click with a modifier opens a new tab: nothing to hold back
+  `if(v.button!==0||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey){if(t===1)c(p);else o.p=p;return}` +
+  // the store waits for the conversion to leave, at most holdMs, as in onClick
+  `v.preventDefault();var n=0,b=a.href,f=function(){if(!n){n=1;location.assign(b)}};` +
+  `setTimeout(f,p==='iphone'?${holdMs('iphone')}:${holdMs('android')});` +
+  `if(t===1)c(p,f);else{o.p=p;o.go=f}}` +
   `o={p:'',off:function(){d.removeEventListener('click',h,true)},` +
   `d:new Promise(function(f){y=f}),g:new Promise(function(f){z=f})};w[K]=o;d.addEventListener('click',h,true);` +
   `if(!W||G)e(false);else fetch('/cdn-cgi/trace',{cache:'no-store'})` +
@@ -147,12 +169,13 @@ const loadTag = () => {
   tagReady = true
 }
 
-const sendConversion = (platform: Platform) => {
+const sendConversion = (platform: Platform, then?: () => void) => {
   const w = window as unknown as { gtag: (...args: unknown[]) => void }
   w.gtag('event', 'conversion', {
     send_to: `${AW_ID}/${CONVERSION_LABEL}`,
     platform,
-    transport_type: 'beacon'
+    transport_type: 'beacon',
+    ...(then ? { event_callback: then } : {})
   })
 }
 
@@ -167,11 +190,14 @@ const decide = (withTag: boolean, early?: EarlyClick) => {
     } else {
       loadTag()
     }
-    if (pending && CONVERSION_LABEL) sendConversion(pending)
+    if (pending && CONVERSION_LABEL) sendConversion(pending, pendingGo ?? undefined)
   } else {
     settle()
+    // No tag for this visit: a click held back while the country was read opens its store now.
+    pendingGo?.()
   }
   pending = null
+  pendingGo = null
   decided = true
 }
 
@@ -185,9 +211,27 @@ const onClick = (event: MouseEvent) => {
     // Set just before the browser follows the link, so the page itself keeps today's links.
     if (href) link.href = href
   }
-  if (!CONVERSION_LABEL) return
-  if (tagReady) sendConversion(platform)
-  else if (!decided) pending = platform
+  if (!CONVERSION_LABEL || (decided && !tagReady)) return
+  // The visit has the tag, or may still get it: the store waits for the conversion to leave (holdMs).
+  if (!plainClick(event)) {
+    if (tagReady) sendConversion(platform)
+    else pending = platform
+    return
+  }
+  event.preventDefault()
+  const href = link.href
+  let gone = false
+  const go = () => {
+    if (gone) return
+    gone = true
+    window.location.assign(href)
+  }
+  window.setTimeout(go, holdMs(platform))
+  if (tagReady) sendConversion(platform, go)
+  else {
+    pending = platform
+    pendingGo = go
+  }
 }
 
 let started = false
@@ -210,7 +254,9 @@ export const startAds = async () => {
   if (early) {
     early.off()
     if (early.p) pending = early.p
+    if (early.go) pendingGo = early.go
     early.p = ''
+    early.go = undefined
   }
   // Capture phase: runs before the link is followed, whatever component the button is in.
   document.addEventListener('click', onClick, true)
