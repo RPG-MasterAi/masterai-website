@@ -437,9 +437,18 @@
     if (!opened) more.scrollIntoView({ block: 'center' })
   })
 
+  // 03/12 (Marco: "se pesa 20 mega va ottimizzata"): the clips are not fetched when the paper opens (preload="none",
+  // genera.py) but when their page is shown, and the next page's while this one is read, so a turned page is ready.
+  const warm = (n) => sheets[n]?.querySelectorAll('figure video[preload="none"]').forEach((v) => {
+    v.preload = 'auto'
+    v.load()
+  })
+
   const go = (i) => {
     const target = Math.max(0, Math.min(sheets.length - 1, i))
     const back = target < page
+    warm(target)
+    warm(target + 1)
     // a page that is opened shows its clips from the start (they start as soon as they are on screen, see below)
     if (!sheets[target].classList.contains('active')) {
       sheets[target].querySelectorAll('figure video').forEach((v) => { if (v.readyState) v.currentTime = 0 })
