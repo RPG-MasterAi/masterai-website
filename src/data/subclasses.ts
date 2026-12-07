@@ -3,7 +3,7 @@
 // The 23 new subclasses the community votes on (the 2 with the most votes against are left out of the app).
 // English names may still change (Stanley's proposals): the address of each page follows its name.
 
-import img00 from '@/assets/subclasses/barbarian-path-of-the-roar.webp'
+import img00 from '@/assets/subclasses/barbarian-dragon-voice.webp'
 import img01 from '@/assets/subclasses/barbarian-buried-giant.webp'
 import img02 from '@/assets/subclasses/bard-winged-whispers.webp'
 import img03 from '@/assets/subclasses/bard-college-of-the-royal-kitchens.webp'
@@ -16,11 +16,11 @@ import img09 from '@/assets/subclasses/cleric-sepulchral-yoke.webp'
 import img10 from '@/assets/subclasses/ranger-voyager-of-the-veil.webp'
 import img11 from '@/assets/subclasses/ranger-crystal-keeper.webp'
 import img12 from '@/assets/subclasses/ranger-sea-ranger.webp'
-import img13 from '@/assets/subclasses/monk-psionic-blade.webp'
+import img13 from '@/assets/subclasses/monk-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
 import img15 from '@/assets/subclasses/paladin-dragon-knight.webp'
 import img16 from '@/assets/subclasses/rogue-farewell-blade.webp'
-import img17 from '@/assets/subclasses/rogue-unseen-hand.webp'
+import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-blood-of-half-sleep.webp'
 import img19 from '@/assets/subclasses/sorcerer-wandering-thunder.webp'
 import img20 from '@/assets/subclasses/warlock-pact-of-fortune.webp'
@@ -43,8 +43,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '01',
     classId: 'barbarian',
     className: 'Barbarian',
-    name: "Path of the Roar",
-    slug: 'path-of-the-roar',
+    name: "Dragon Voice",
+    slug: 'dragon-voice',
     image: img00,
     description: "A barbarian whose voice is a weapon: while raging, a single roar sends enemies running or knocks them flat. With each level the barbarian learns a new roar with a different effect.",
     abilities: [
@@ -248,8 +248,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '14',
     classId: 'monk',
     className: 'Monk',
-    name: "Psionic Blade",
-    slug: 'psionic-blade',
+    name: "Psionic Saber",
+    slug: 'psionic-saber',
     image: img13,
     description: "A monk who fights with the mind: a blade of pure psychic force forms in the hand, and enemies are dragged, lifted and hurled without a touch. A psionic warrior built for the front line.",
     abilities: [
@@ -310,8 +310,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '19',
     classId: 'rogue',
     className: 'Rogue',
-    name: "Unseen Hand",
-    slug: 'unseen-hand',
+    name: "Ghostfingers",
+    slug: 'ghostfingers',
     image: img17,
     description: "A rogue first and foremost, with a handful of spells made for the job: a disguise, an unseen step, a lock that opens by itself, an invisible hand that lifts the purse from across the room.",
     abilities: [

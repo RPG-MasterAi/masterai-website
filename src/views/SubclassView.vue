@@ -35,6 +35,7 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
               <strong>downvotes count too</strong>: if there's one you don't like, vote it down.
               Like them all? Tell us on Discord.
             </p>
+            <p class="vote-note">Names and abilities may still change before release.</p>
             <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
           </div>
         </div>
@@ -75,6 +76,7 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
   color: #e6c86e; margin: 0 0 8px;
 }
 .vote-text { color: #cfc4b0; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+.vote-note { color: #8a7e6e; font-size: 14px; font-style: italic; margin: -6px 0 16px; }
 .vote-text strong { color: #e8e0d0; }
 .vote-btn {
   display: inline-block; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px;
