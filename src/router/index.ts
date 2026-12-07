@@ -74,6 +74,13 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('../views/ClassesView.vue'),
     meta: { fullBleed: true }
   },
+  {
+    // The results of the subclass vote, most voted on top (Marco, 2026-12-07).
+    path: '/subclass-vote',
+    name: 'subclass-vote',
+    component: () => import('../views/SubclassVoteView.vue'),
+    meta: { fullBleed: true }
+  },
   // The new subclasses the community votes on (2026-12-07): one plain path each, so the build pre-renders them all.
   ...SUBCLASSES.map((s) => ({
     path: subclassPath(s),

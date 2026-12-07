@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+import SiteShell from '@/components/site/SiteShell.vue'
+import { SUBCLASSES, subclassPath } from '@/data/subclasses'
+import { VOTES, VOTES_UPDATED } from '@/data/subclassVotes'
+import { SUBCLASS_VOTE } from '@/data/links'
+
+// The results of the subclass vote (Marco, 2026-12-07): most voted on top. Score = 👍 − 👎; on a tie, more 👍 first,
+// then the order of the list. The 2 at the bottom when voting closes are left out of the app.
+const ranked = computed(() =>
+  SUBCLASSES.map((s, i) => {
+    const v = VOTES[s.n] ?? { up: 0, down: 0 }
+    return { ...s, ...v, score: v.up - v.down, i }
+  }).sort((a, b) => b.score - a.score || b.up - a.up || a.i - b.i)
+)
+const counted = VOTES_UPDATED !== ''
+</script>
+
+<template>
+  <SiteShell
+    title="New subclasses: the vote"
+    :description="`${SUBCLASSES.length} new subclasses are coming to MasterAI. See which ones the community likes most, and vote on Discord.`"
+  >
+    <header class="page-head">
+      <p class="eyebrow">Voting is open</p>
+      <h1 class="page-title">The <span class="gold">Subclass</span> Vote</h1>
+      <p class="page-intro">
+        {{ SUBCLASSES.length }} new subclasses are coming to MasterAI, and the ones with the fewest votes will be left
+        out. Upvote every one you like on Discord, and remember that downvotes count too.
+      </p>
+      <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
+      <p class="updated">
+        {{ counted ? `Votes counted on ${VOTES_UPDATED}.` : 'The first count is coming soon.' }}
+        Score = 👍 minus 👎. Names may still change before release.
+      </p>
+    </header>
+
+    <ol class="ranking">
+      <li v-for="(s, k) in ranked" :key="s.n">
+        <RouterLink :to="subclassPath(s)" class="row" :class="{ top: counted && k === 0 }">
+          <span class="pos">{{ k + 1 }}</span>
+          <img :src="s.image" :alt="`${s.name}, a new ${s.className.toLowerCase()} subclass`" loading="lazy" width="1024" height="1024" />
+          <span class="who">
+            <span class="cls">{{ s.className }}</span>
+            <span class="name">{{ s.name }}</span>
+          </span>
+          <span class="votes">
+            <span class="up" :aria-label="`${s.up} up`">👍 {{ s.up }}</span>
+            <span class="down" :aria-label="`${s.down} down`">👎 {{ s.down }}</span>
+            <span class="score">{{ s.score > 0 ? '+' : '' }}{{ s.score }}</span>
+          </span>
+        </RouterLink>
+      </li>
+    </ol>
+  </SiteShell>
+</template>
+
+<style scoped>
+.gold { color: #c9a84c; }
+.page-head { max-width: 820px; margin: 0 auto; padding: 90px 20px 40px; text-align: center; }
+.eyebrow {
+  font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 4px; color: #c9a84c;
+  text-transform: uppercase; margin: 0 0 12px;
+}
+.page-title {
+  font-family: 'Cinzel Decorative', serif; font-size: clamp(30px, 5vw, 56px); font-weight: 900;
+  line-height: 1.15; margin: 0 0 24px; color: #e8e0d0;
+}
+.page-intro { color: #a89070; font-size: 19px; line-height: 1.7; margin: 0 0 26px; }
+.vote-btn {
+  display: inline-block; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: #14121e; background: #c9a84c; padding: 12px 22px;
+}
+.vote-btn:hover { background: #e0c068; color: #14121e; }
+.updated { color: #8a7e6e; font-size: 14px; font-style: italic; margin: 18px 0 0; }
+
+.ranking { list-style: none; max-width: 820px; margin: 0 auto; padding: 0 20px 40px; display: grid; gap: 10px; }
+.row {
+  display: grid; grid-template-columns: 34px 64px 1fr auto; align-items: center; gap: 16px;
+  padding: 10px 16px 10px 10px; background: #14121e; border: 1px solid rgba(201, 168, 76, 0.18); transition: all 0.3s;
+}
+.row:hover, .row:focus-visible { border-color: #c9a84c; background-color: #191626; }
+.row.top { border-color: #c9a84c; background: linear-gradient(135deg, rgba(201, 168, 76, 0.16) 0%, #14121e 70%); }
+.pos { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: #c9a84c; text-align: center; }
+.row img { width: 64px; height: 64px; object-fit: cover; display: block; border: 1px solid rgba(201, 168, 76, 0.25); }
+.who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cls { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; }
+.name { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: #e8e0d0; line-height: 1.25; }
+.votes { display: flex; align-items: center; gap: 14px; color: #cfc4b0; font-size: 15px; white-space: nowrap; }
+.score { font-family: 'Cinzel', serif; font-weight: 700; color: #e6c86e; min-width: 34px; text-align: right; }
+
+@media (max-width: 600px) {
+  .page-head { padding: 56px 20px 30px; }
+  .page-intro { font-size: 17px; }
+  .row { grid-template-columns: 26px 52px 1fr; gap: 12px; }
+  .row img { width: 52px; height: 52px; }
+  .votes { grid-column: 3; gap: 12px; font-size: 14px; }
+  .name { font-size: 15px; }
+}
+</style>

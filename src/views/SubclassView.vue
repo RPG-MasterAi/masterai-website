@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import { SUBCLASSES } from '@/data/subclasses'
 import { SUBCLASS_VOTE } from '@/data/links'
@@ -37,6 +38,7 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
             </p>
             <p class="vote-note">Names may still change before release.</p>
             <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
+            <RouterLink to="/subclass-vote" class="results">See the results →</RouterLink>
           </div>
         </div>
       </div>
@@ -82,6 +84,11 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
   display: inline-block; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px;
   text-transform: uppercase; color: #14121e; background: #c9a84c; padding: 12px 22px;
 }
+.results {
+  display: inline-block; margin-left: 18px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px;
+  text-transform: uppercase; color: #c9a84c; white-space: nowrap;
+}
+.results:hover { color: #e6c86e; background-color: transparent; }
 .vote-btn:hover { background: #e0c068; color: #14121e; }
 
 .abilities { margin: 48px 0 0; max-width: 780px; }
