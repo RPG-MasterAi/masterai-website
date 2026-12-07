@@ -27,9 +27,13 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
           <h1 class="title">{{ sub.name }}</h1>
           <p class="desc">{{ sub.description }}</p>
           <div class="vote">
+            <!-- 2026-12-07 (Marco): one Discord post per subclass, up and down votes, the lowest are left out. -->
+            <p class="vote-title">Voting is open!</p>
             <p class="vote-text">
-              <strong>Coming soon to MasterAI.</strong> {{ SUBCLASSES.length }} new subclasses are on the way, and the
-              community chooses which <strong>2</strong> stay out: tell us on Discord.
+              {{ SUBCLASSES.length }} new subclasses are coming to MasterAI, and the ones with the fewest votes will be
+              left out. So <strong>upvote every one you like</strong>, and remember that
+              <strong>downvotes count too</strong>: if there's one you don't like, vote it down.
+              Like them all? Tell us on Discord.
             </p>
             <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
           </div>
@@ -65,6 +69,10 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
 .vote {
   background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(20, 20, 30, 0.85) 100%);
   border: 1px solid rgba(201, 168, 76, 0.3); padding: 20px 22px;
+}
+.vote-title {
+  font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: #e6c86e; margin: 0 0 8px;
 }
 .vote-text { color: #cfc4b0; font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
 .vote-text strong { color: #e8e0d0; }
