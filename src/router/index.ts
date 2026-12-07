@@ -1,6 +1,7 @@
 import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { ADVENTURES } from '../data/adventures'
+import { SUBCLASSES, subclassPath } from '../data/subclasses'
 
 // Pages fade out before the next one fades in (App.vue). The scroll must wait for that:
 // done right away, the page you are leaving jumps to its top and shows it for a moment
@@ -73,6 +74,14 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('../views/ClassesView.vue'),
     meta: { fullBleed: true }
   },
+  // The new subclasses the community votes on (2026-12-07): one plain path each, so the build pre-renders them all.
+  ...SUBCLASSES.map((s) => ({
+    path: subclassPath(s),
+    name: `subclass-${s.classId}-${s.slug}`,
+    component: () => import('../views/SubclassView.vue'),
+    props: { n: s.n },
+    meta: { fullBleed: true }
+  })),
   {
     path: '/roadmap',
     name: 'roadmap',

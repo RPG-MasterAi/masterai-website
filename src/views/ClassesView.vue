@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import { CLASSES, PLAYABLE_CLASSES, RACES } from '@/data/classes'
+import { SUBCLASSES, subclassPath } from '@/data/subclasses'
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const playableWord = NUMBER_WORDS[PLAYABLE_CLASSES] ?? String(PLAYABLE_CLASSES)
@@ -73,14 +74,23 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <section class="more-subs">
-      <h2 class="more-title">More subclasses coming</h2>
+    <!-- 2026-12-07 (Marco): the new subclasses, each with its page, while the community votes on them. -->
+    <section id="new-subclasses" class="more-subs">
+      <h2 class="more-title">New subclasses: your vote</h2>
       <p>
-        Today every class has one subclass. We are working on new subclasses for every class: they will
-        appear here as soon as they are ready.
-        <RouterLink to="/roadmap" class="inline-link">See the roadmap →</RouterLink>
+        Today every class has one subclass. Here are {{ SUBCLASSES.length }} new ones: the community decides which
+        2 stay out of the app. Open one to see its powers, then vote on Discord.
       </p>
     </section>
+    <div class="sub-grid">
+      <RouterLink v-for="s in SUBCLASSES" :key="s.n" :to="subclassPath(s)" class="sub-card">
+        <img :src="s.image" :alt="`${s.name}, a new ${s.className.toLowerCase()} subclass`" loading="lazy" width="1024" height="1024" />
+        <span class="sub-label">
+          <span class="sub-class">{{ s.className }}</span>
+          <span class="sub-name">{{ s.name }}</span>
+        </span>
+      </RouterLink>
+    </div>
 
     <header class="page-head races-head">
       <p class="eyebrow">Races</p>
@@ -180,7 +190,30 @@ onBeforeUnmount(() => {
   color: #c9a84c; margin: 0 0 10px;
 }
 .more-subs p { color: #a89070; margin: 0; font-size: 17px; }
-.inline-link { color: #c9a84c; white-space: nowrap; }
+
+.sub-grid {
+  max-width: 1200px; margin: 28px auto 0; padding: 0 20px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px;
+}
+.sub-card {
+  position: relative; display: block; overflow: hidden;
+  background: #14121e; border: 1px solid rgba(201, 168, 76, 0.2); transition: all 0.4s;
+}
+.sub-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; transition: transform 0.6s; }
+.sub-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(10, 10, 15, 0.95) 100%);
+}
+.sub-card:hover, .sub-card:focus-visible {
+  border-color: #c9a84c; transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); background-color: #14121e;
+}
+.sub-card:hover img { transform: scale(1.05); }
+.sub-label {
+  position: absolute; left: 8px; right: 8px; bottom: 12px; z-index: 1;
+  display: flex; flex-direction: column; gap: 4px; text-align: center;
+}
+.sub-class { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; }
+.sub-name { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; line-height: 1.2; color: #e8e0d0; }
 
 /* ── races ── */
 .race-grid {

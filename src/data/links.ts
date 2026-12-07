@@ -8,6 +8,10 @@ export const STORE = {
 
 export const DISCORD = 'https://discord.gg/bPrEUFtjnp'
 
+// Where the community votes on the new subclasses (2026-12-07). The server invite for now: it becomes the
+// voting channel's link once Kelly has opened it.
+export const SUBCLASS_VOTE = DISCORD
+
 // The Realm Crier, the players' newspaper: a static page in public/realm-crier (not a route), so a plain <a>.
 // English only (Marco, 2026-11-28). Every issue lives at this address; changing it breaks the links shared on Discord.
 export const GAZETTE = '/realm-crier/'
