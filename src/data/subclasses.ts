@@ -4,26 +4,26 @@
 // English names may still change (Stanley's proposals): the address of each page follows its name.
 
 import img00 from '@/assets/subclasses/barbarian-path-of-the-dragon-voice.webp'
-import img01 from '@/assets/subclasses/barbarian-buried-giant.webp'
-import img02 from '@/assets/subclasses/bard-winged-whispers.webp'
+import img01 from '@/assets/subclasses/barbarian-path-of-the-titans-blood.webp'
+import img02 from '@/assets/subclasses/bard-college-of-feathered-gossip.webp'
 import img03 from '@/assets/subclasses/bard-college-of-the-royal-kitchens.webp'
 import img04 from '@/assets/subclasses/fighter-arcane-blade.webp'
-import img05 from '@/assets/subclasses/fighter-spectral-ranks.webp'
-import img06 from '@/assets/subclasses/druid-shifting-lineages.webp'
+import img05 from '@/assets/subclasses/fighter-banner-of-the-fallen.webp'
+import img06 from '@/assets/subclasses/druid-circle-of-many-skins.webp'
 import img07 from '@/assets/subclasses/druid-circle-of-tides.webp'
 import img08 from '@/assets/subclasses/cleric-inquisition-domain.webp'
-import img09 from '@/assets/subclasses/cleric-sepulchral-yoke.webp'
+import img09 from '@/assets/subclasses/cleric-bonebinder-domain.webp'
 import img10 from '@/assets/subclasses/ranger-voyager-of-the-veil.webp'
-import img11 from '@/assets/subclasses/ranger-crystal-keeper.webp'
+import img11 from '@/assets/subclasses/ranger-crystal-tamer.webp'
 import img12 from '@/assets/subclasses/ranger-sea-ranger.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
 import img15 from '@/assets/subclasses/paladin-dragon-knight.webp'
-import img16 from '@/assets/subclasses/rogue-farewell-blade.webp'
+import img16 from '@/assets/subclasses/rogue-farewell-stiletto.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
-import img18 from '@/assets/subclasses/sorcerer-blood-of-half-sleep.webp'
-import img19 from '@/assets/subclasses/sorcerer-wandering-thunder.webp'
-import img20 from '@/assets/subclasses/warlock-pact-of-fortune.webp'
+import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
+import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
+import img20 from '@/assets/subclasses/warlock-the-lady-of-luck.webp'
 import img21 from '@/assets/subclasses/wizard-school-of-divination.webp'
 import img22 from '@/assets/subclasses/wizard-school-of-necromancy.webp'
 
@@ -59,8 +59,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '02',
     classId: 'barbarian',
     className: 'Barbarian',
-    name: "Buried Giant",
-    slug: 'buried-giant',
+    name: "Path of the Titan's Blood",
+    slug: 'path-of-the-titans-blood',
     image: img01,
     description: "A barbarian with giant blood buried deep in the veins: when the rage takes hold, the body grows until doors are too low and reach too long. Few things stand against a Large, then Huge, berserker.",
     abilities: [
@@ -74,8 +74,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '03',
     classId: 'bard',
     className: 'Bard',
-    name: "Winged Whispers",
-    slug: 'winged-whispers',
+    name: "College of Feathered Gossip",
+    slug: 'college-of-feathered-gossip',
     image: img02,
     description: "A bard whose friends are the birds of the city: send one off, and it returns whispering what people are saying right now. Markets, taverns and courtyards hold no secrets from this college.",
     abilities: [
@@ -122,8 +122,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '06',
     classId: 'fighter',
     className: 'Fighter',
-    name: "Spectral Ranks",
-    slug: 'spectral-ranks',
+    name: "Banner of the Fallen",
+    slug: 'banner-of-the-fallen',
     image: img05,
     description: "A fighter who carries the banner of a fallen company: when danger comes, ghostly soldiers raise their shields around the living. At high levels the dead ranks march, and strike, at your command.",
     abilities: [
@@ -138,8 +138,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '07',
     classId: 'druid',
     className: 'Druid',
-    name: "Shifting Lineages",
-    slug: 'shifting-lineages',
+    name: "Circle of Many Skins",
+    slug: 'circle-of-many-skins',
     image: img06,
     description: "A druid for whom Wild Shape knows no limits: wings and fins from the start, then the faces and voices of humanoids, then giants, then dragons. The master of metamorphosis, one body at a time.",
     abilities: [
@@ -186,8 +186,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '10',
     classId: 'cleric',
     className: 'Cleric',
-    name: "Sepulchral Yoke",
-    slug: 'sepulchral-yoke',
+    name: "Bonebinder Domain",
+    slug: 'bonebinder-domain',
     image: img09,
     description: "A cleric who does not turn the undead but commands them: a raised hand, and a dead soldier turns its sword where you point. Curses and raised servants follow as the yoke tightens.",
     abilities: [
@@ -217,8 +217,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '12',
     classId: 'ranger',
     className: 'Ranger',
-    name: "Crystal Keeper",
-    slug: 'crystal-keeper',
+    name: "Crystal Tamer",
+    slug: 'crystal-tamer',
     image: img11,
     description: "A ranger who captures the beasts it defeats inside crystals and calls them back when needed. Three crystals on the belt, then five; when they are full, nothing else can be caught.",
     abilities: [
@@ -295,8 +295,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '18',
     classId: 'rogue',
     className: 'Rogue',
-    name: "Farewell Blade",
-    slug: 'farewell-blade',
+    name: "Farewell Stiletto",
+    slug: 'farewell-stiletto',
     image: img16,
     description: "A rogue who ends fights before they begin: out of the shadow of a pillar, one perfect strike on an enemy who has not yet moved. Our assassin, fast at the start and deadly to the unready.",
     abilities: [
@@ -326,8 +326,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '20',
     classId: 'sorcerer',
     className: 'Sorcerer',
-    name: "Blood of Half-Sleep",
-    slug: 'blood-of-half-sleep',
+    name: "Dreamlord Bloodline",
+    slug: 'dreamlord-bloodline',
     image: img18,
     description: "A sorcerer who rules dreams. They slip into a sleeper's dream and shape it: a king who dreams of the riot that kills him may lift the taxes by morning. In battle, those who wake from their sleep no longer know friend from foe.",
     abilities: [
@@ -343,8 +343,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '21',
     classId: 'sorcerer',
     className: 'Sorcerer',
-    name: "Wandering Thunder",
-    slug: 'wandering-thunder',
+    name: "Living Lightning",
+    slug: 'living-lightning',
     image: img19,
     description: "A sorcerer who becomes a bolt of lightning and is gone: up to five kilometres in a flash, from the very first level. Falls mean nothing to a body made of storm, and later the whole party rides the thunder.",
     abilities: [
@@ -359,8 +359,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '22',
     classId: 'warlock',
     className: 'Warlock',
-    name: "Pact of Fortune",
-    slug: 'pact-of-fortune',
+    name: "The Lady of Luck",
+    slug: 'the-lady-of-luck',
     image: img20,
     description: "A warlock who gained no new powers from the pact, only outrageous luck. On a natural 20 a mysterious knight appears, cuts down the weakest enemy or stuns it, and vanishes; who the patron is, only the player knows.",
     abilities: [
