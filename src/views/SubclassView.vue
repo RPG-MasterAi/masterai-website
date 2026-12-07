@@ -1,18 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
-import { SUBCLASSES, subclassPath } from '@/data/subclasses'
-import { STORE, SUBCLASS_VOTE } from '@/data/links'
+import { SUBCLASSES } from '@/data/subclasses'
+import { SUBCLASS_VOTE } from '@/data/links'
 
 // One of the new subclasses the community votes on (Marco, 2026-12-07): the picture, what it is, what it gains
 // level by level, and the way to the vote on Discord. Not in the app yet.
 const props = defineProps<{ n: string }>()
 
-const index = computed(() => SUBCLASSES.findIndex((s) => s.n === props.n))
-const sub = computed(() => SUBCLASSES[index.value])
-const prev = computed(() => SUBCLASSES[(index.value - 1 + SUBCLASSES.length) % SUBCLASSES.length])
-const next = computed(() => SUBCLASSES[(index.value + 1) % SUBCLASSES.length])
+const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
 </script>
 
 <template>
@@ -22,19 +18,18 @@ const next = computed(() => SUBCLASSES[(index.value + 1) % SUBCLASSES.length])
     :image="sub.image"
     :image-alt="`${sub.name}, a new ${sub.className.toLowerCase()} subclass`"
   >
+    <!-- 2026-12-07 (Marco): only the subclass on its page, no grid link and nothing else below it. -->
     <article class="sub">
-      <RouterLink to="/classes#new-subclasses" class="back">← All new subclasses</RouterLink>
-
       <div class="top">
         <img class="art" :src="sub.image" :alt="`${sub.name}, a new ${sub.className.toLowerCase()} subclass`" width="1024" height="1024" />
         <div class="intro">
-          <p class="eyebrow">{{ sub.className }} · New subclass</p>
+          <p class="eyebrow">{{ sub.className }} · Coming soon</p>
           <h1 class="title">{{ sub.name }}</h1>
           <p class="desc">{{ sub.description }}</p>
           <div class="vote">
             <p class="vote-text">
-              Not in the app yet. The community chooses which <strong>2</strong> of the {{ SUBCLASSES.length }} new
-              subclasses stay out: tell us on Discord.
+              <strong>Coming soon to MasterAI.</strong> {{ SUBCLASSES.length }} new subclasses are on the way, and the
+              community chooses which <strong>2</strong> stay out: tell us on Discord.
             </p>
             <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
           </div>
@@ -50,28 +45,12 @@ const next = computed(() => SUBCLASSES[(index.value + 1) % SUBCLASSES.length])
           </li>
         </ol>
       </section>
-
-      <p class="play-line">
-        Play today's classes —
-        <a :href="STORE.android" class="play-link">Google Play</a>
-        <span class="sep">·</span>
-        <a :href="STORE.ios" class="play-link">App Store</a>
-      </p>
-
-      <nav class="next">
-        <RouterLink :to="subclassPath(prev)" class="next-link">← {{ prev.name }}</RouterLink>
-        <RouterLink :to="subclassPath(next)" class="next-link">{{ next.name }} →</RouterLink>
-      </nav>
     </article>
   </SiteShell>
 </template>
 
 <style scoped>
 .sub { max-width: 1040px; margin: 0 auto; padding: 96px 20px 40px; }
-.back {
-  display: inline-block; margin-bottom: 26px;
-  font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c;
-}
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .art { width: 100%; height: auto; display: block; border: 1px solid rgba(201, 168, 76, 0.25); }
 .eyebrow {
@@ -95,7 +74,7 @@ const next = computed(() => SUBCLASSES[(index.value + 1) % SUBCLASSES.length])
 }
 .vote-btn:hover { background: #e0c068; color: #14121e; }
 
-.abilities { margin: 48px 0 36px; max-width: 780px; }
+.abilities { margin: 48px 0 0; max-width: 780px; }
 .block-title {
   font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 4px; text-transform: uppercase;
   color: #c9a84c; margin: 0 0 14px; font-weight: 700;
@@ -108,20 +87,6 @@ const next = computed(() => SUBCLASSES[(index.value + 1) % SUBCLASSES.length])
 }
 .lvl { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 1px; color: #c9a84c; padding-top: 3px; white-space: nowrap; }
 .txt { color: #cfc4b0; font-size: 18px; line-height: 1.65; }
-
-.play-line {
-  margin: 0 0 30px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #b8ad98;
-}
-.play-link { white-space: nowrap; color: #c9a84c; border-bottom: 1px solid rgba(201, 168, 76, 0.4); padding-bottom: 1px; }
-.play-link:hover { color: #e6c86e; background-color: transparent; }
-.sep { margin: 0 8px; color: #6b6b6b; }
-
-.next {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  border-top: 1px solid rgba(201, 168, 76, 0.15); padding-top: 24px;
-}
-.next-link { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; }
-.next-link:hover { color: #e6c86e; }
 
 @media (max-width: 760px) {
   .sub { padding-top: 84px; }
