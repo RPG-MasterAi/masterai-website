@@ -7,7 +7,7 @@ import img00 from '@/assets/subclasses/barbarian-path-of-the-dragon-voice.webp'
 import img01 from '@/assets/subclasses/barbarian-path-of-the-titans-blood.webp'
 import img02 from '@/assets/subclasses/bard-college-of-feathered-gossip.webp'
 import img03 from '@/assets/subclasses/bard-college-of-the-royal-kitchens.webp'
-import img04 from '@/assets/subclasses/fighter-arcane-blade.webp'
+import img04 from '@/assets/subclasses/fighter-bladecaster.webp'
 import img05 from '@/assets/subclasses/fighter-banner-of-the-fallen.webp'
 import img06 from '@/assets/subclasses/druid-circle-of-many-skins.webp'
 import img07 from '@/assets/subclasses/druid-circle-of-tides.webp'
@@ -104,8 +104,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '05',
     classId: 'fighter',
     className: 'Fighter',
-    name: "Arcane Blade",
-    slug: 'arcane-blade',
+    name: "Bladecaster",
+    slug: 'bladecaster',
     image: img04,
     description: "A fighter who studied just enough wizardry to cast with a sword in hand: a shield of force one moment, a burst of flame the next, then back into the melee. Our take on the warrior-mage.",
     abilities: [
