@@ -15,10 +15,10 @@ import img08 from '@/assets/subclasses/cleric-inquisition-domain.webp'
 import img09 from '@/assets/subclasses/cleric-bonebinder-domain.webp'
 import img10 from '@/assets/subclasses/ranger-voyager-of-the-veil.webp'
 import img11 from '@/assets/subclasses/ranger-crystal-tamer.webp'
-import img12 from '@/assets/subclasses/ranger-sea-ranger.webp'
+import img12 from '@/assets/subclasses/ranger-leviathan-hunter.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
-import img15 from '@/assets/subclasses/paladin-dragon-knight.webp'
+import img15 from '@/assets/subclasses/paladin-oath-of-the-dragon-knight.webp'
 import img16 from '@/assets/subclasses/rogue-farewell-stiletto.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
@@ -233,8 +233,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '13',
     classId: 'ranger',
     className: 'Ranger',
-    name: "Sea Ranger",
-    slug: 'sea-ranger',
+    name: "Leviathan Hunter",
+    slug: 'leviathan-hunter',
     image: img12,
     description: "A ranger of the deep: swims through wrecks with no mask and no air, face bare, eyes calm. Over time gills and webbed feet appear, and the sea becomes home for the whole party.",
     abilities: [
@@ -280,8 +280,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '17',
     classId: 'paladin',
     className: 'Paladin',
-    name: "Dragon Knight",
-    slug: 'dragon-knight',
+    name: "Oath of the Dragon Knight",
+    slug: 'oath-of-the-dragon-knight',
     image: img15,
     description: "A paladin whose oath binds a mount that grows with the knight: a warhorse, then a winged horse, and at the very end a dragon. Built around the charge: trample, break the lines, strike from above.",
     abilities: [
