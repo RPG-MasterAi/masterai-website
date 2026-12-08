@@ -397,7 +397,7 @@ export const SUBCLASSES: Subclass[] = [
       { level: 2, text: "Raise the Fallen: as an action, raise a corpse within 9 m as a skeleton or zombie (Monster Manual stats) under your control. You control up to 2 undead, each acting on its own; one that goes more than 500 m from you is no longer yours." },
       { level: 2, text: "Soul Toll: once per turn, when one of your spells of 1st level or higher kills a creature, you drink its last breath and regain HP equal to twice the spell's level (three times if it is a necromancy spell). Constructs and undead give nothing." },
       { level: 6, text: "Walking Bomb: 2/long rest, bonus action, an enemy that just died within 18 m rises, charges up to 9 m toward the enemies and explodes: 1d6 per wizard level (max 10d6) necrotic damage in a 6 m radius (Dexterity save, half). You control up to 3 undead." },
-      { level: 10, text: "Iron Bones: 1/long rest, as an action, your undead grow bones of metal and claws for 1 minute per wizard level (at 10: 10 minutes): +2 AC, extra HP equal to your level, +1d6 damage on their attacks. You control up to 4 undead." },
+      { level: 10, text: "Iron Bones: 1/long rest, as an action, all undead under your control get bones of iron for 1 minute per wizard level (at 10: 10 minutes): +2 AC and extra HP equal to your level. You control up to 4 undead." },
       { level: 14, text: "Legion of Bone: you control up to 6 undead; Walking Bomb 3 uses per long rest." }
     ]
   }

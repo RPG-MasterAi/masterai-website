@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
+import ThumbIcon from '@/components/site/ThumbIcon.vue'
 import { SUBCLASSES, subclassPath } from '@/data/subclasses'
-import { VOTES, VOTES_UPDATED } from '@/data/subclassVotes'
+import { VOTES, VOTES_UPDATED, votePath } from '@/data/subclassVotes'
 import { SUBCLASS_VOTE } from '@/data/links'
 
 // The results of the subclass vote (Marco, 2026-12-07): most voted on top. Score = 👍 − 👎; on a tie, more 👍 first,
@@ -32,25 +33,26 @@ const counted = VOTES_UPDATED !== ''
       <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
       <p class="updated">
         {{ counted ? `Votes counted on ${VOTES_UPDATED}.` : 'The first count is coming soon.' }}
-        Score = 👍 minus 👎. Names may still change before release.
+        Score = up votes minus down votes. Names may still change before release.
       </p>
     </header>
 
     <ol class="ranking">
-      <li v-for="(s, k) in ranked" :key="s.n">
-        <RouterLink :to="subclassPath(s)" class="row" :class="{ top: counted && k === 0 }">
+      <!-- The name opens the subclass page, the votes open its Discord post (Marco, 2026-12-08). -->
+      <li v-for="(s, k) in ranked" :key="s.n" class="row" :class="{ top: counted && k === 0 }">
+        <RouterLink :to="subclassPath(s)" class="who-link">
           <span class="pos">{{ k + 1 }}</span>
           <img :src="s.image" :alt="`${s.name}, a new ${s.className.toLowerCase()} subclass`" loading="lazy" width="1024" height="1024" />
           <span class="who">
             <span class="cls">{{ s.className }}</span>
             <span class="name">{{ s.name }}</span>
           </span>
-          <span class="votes">
-            <span class="up" :aria-label="`${s.up} up`">👍 {{ s.up }}</span>
-            <span class="down" :aria-label="`${s.down} down`">👎 {{ s.down }}</span>
-            <span class="score">{{ s.score > 0 ? '+' : '' }}{{ s.score }}</span>
-          </span>
         </RouterLink>
+        <a :href="votePath(s.n)" class="votes" :aria-label="`${s.name}: ${s.up} up, ${s.down} down. Vote on Discord`">
+          <span class="up"><ThumbIcon /> {{ s.up }}</span>
+          <span class="down"><ThumbIcon down /> {{ s.down }}</span>
+          <span class="score">{{ s.score > 0 ? '+' : '' }}{{ s.score }}</span>
+        </a>
       </li>
     </ol>
   </SiteShell>
@@ -77,25 +79,34 @@ const counted = VOTES_UPDATED !== ''
 
 .ranking { list-style: none; max-width: 820px; margin: 0 auto; padding: 0 20px 40px; display: grid; gap: 10px; }
 .row {
-  display: grid; grid-template-columns: 34px 64px 1fr auto; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 16px;
   padding: 10px 16px 10px 10px; background: #14121e; border: 1px solid rgba(201, 168, 76, 0.18); transition: all 0.3s;
 }
-.row:hover, .row:focus-visible { border-color: #c9a84c; background-color: #191626; }
+.row:hover { border-color: #c9a84c; background-color: #191626; }
+.who-link { flex: 1; min-width: 0; display: grid; grid-template-columns: 34px 64px 1fr; align-items: center; gap: 16px; }
+.who-link:hover, .votes:hover { background-color: transparent; }
+.who-link:hover .name { color: #e6c86e; }
 .row.top { border-color: #c9a84c; background: linear-gradient(135deg, rgba(201, 168, 76, 0.16) 0%, #14121e 70%); }
 .pos { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: #c9a84c; text-align: center; }
 .row img { width: 64px; height: 64px; object-fit: cover; display: block; border: 1px solid rgba(201, 168, 76, 0.25); }
 .who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .cls { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; }
 .name { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: #e8e0d0; line-height: 1.25; }
-.votes { display: flex; align-items: center; gap: 14px; color: #cfc4b0; font-size: 15px; white-space: nowrap; }
+.votes {
+  display: flex; align-items: center; gap: 14px; color: #cfc4b0; font-size: 15px; white-space: nowrap;
+  padding: 8px 10px; border: 1px solid transparent;
+}
+.votes:hover, .votes:focus-visible { border-color: rgba(201, 168, 76, 0.5); outline: none; }
+.up, .down { display: inline-flex; align-items: center; gap: 6px; }
 .score { font-family: 'Cinzel', serif; font-weight: 700; color: #e6c86e; min-width: 34px; text-align: right; }
 
 @media (max-width: 600px) {
   .page-head { padding: 56px 20px 30px; }
   .page-intro { font-size: 17px; }
-  .row { grid-template-columns: 26px 52px 1fr; gap: 12px; }
+  .row { flex-wrap: wrap; gap: 4px 12px; }
+  .who-link { flex-basis: 100%; grid-template-columns: 26px 52px 1fr; gap: 12px; }
   .row img { width: 52px; height: 52px; }
-  .votes { grid-column: 3; gap: 12px; font-size: 14px; }
+  .votes { margin-left: 86px; gap: 12px; font-size: 14px; padding: 4px 8px; }
   .name { font-size: 15px; }
 }
 </style>

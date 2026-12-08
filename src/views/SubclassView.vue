@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import { SUBCLASSES } from '@/data/subclasses'
-import { SUBCLASS_VOTE } from '@/data/links'
+import { votePath } from '@/data/subclassVotes'
 
 // One of the new subclasses the community votes on (Marco, 2026-12-07): the picture, what it is, what it gains
 // level by level, and the way to the vote on Discord. Not in the app yet.
@@ -37,7 +37,7 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
               Like them all? Tell us on Discord.
             </p>
             <p class="vote-note">Names may still change before release.</p>
-            <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
+            <a :href="votePath(sub.n)" class="vote-btn">Vote on Discord</a>
             <RouterLink to="/subclass-vote" class="results">See the results →</RouterLink>
           </div>
         </div>
