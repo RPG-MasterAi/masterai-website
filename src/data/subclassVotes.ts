@@ -21,7 +21,7 @@ export const POSTS: Record<string, string> = {
   '10': 'https://discord.com/channels/1126909168239001701/1579652084070875136', // Bonebinder Domain
   '11': 'https://discord.com/channels/1126909168239001701/1579652086864552059', // Planar Argonaut
   '12': 'https://discord.com/channels/1126909168239001701/1579652093579497543', // Crystal Tamer
-  '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Explorer of the Deep
+  '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Deepstalker
   '14': 'https://discord.com/channels/1126909168239001701/1579652098424049756', // Way of the Psionic Saber
   '15': 'https://discord.com/channels/1126909168239001701/1579652110948245545', // Way of the Empty Cup
   '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragonrider

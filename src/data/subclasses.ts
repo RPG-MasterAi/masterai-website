@@ -15,7 +15,7 @@ import img08 from '@/assets/subclasses/cleric-inquisition-domain.webp'
 import img09 from '@/assets/subclasses/cleric-bonebinder-domain.webp'
 import img10 from '@/assets/subclasses/ranger-planar-argonaut.webp'
 import img11 from '@/assets/subclasses/ranger-crystal-tamer.webp'
-import img12 from '@/assets/subclasses/ranger-explorer-of-the-deep.webp'
+import img12 from '@/assets/subclasses/ranger-deepstalker.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
 import img15 from '@/assets/subclasses/paladin-oath-of-the-dragonrider.webp'
@@ -232,8 +232,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '13',
     classId: 'ranger',
     className: 'Ranger',
-    name: "Explorer of the Deep",
-    slug: 'explorer-of-the-deep',
+    name: "Deepstalker",
+    slug: 'deepstalker',
     image: img12,
     description: "A ranger of the deep: swims through wrecks with no mask and no air, face bare, eyes calm. Over time gills and webbed feet appear, and the sea becomes home for the whole party.",
     abilities: [
