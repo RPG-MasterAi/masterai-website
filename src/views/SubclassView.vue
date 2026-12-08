@@ -16,7 +16,7 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
 <template>
   <SiteShell
     :title="`${sub.name} — new ${sub.className} subclass`"
-    :description="`${sub.description} Vote on Discord: the community decides which new subclasses come to MasterAI.`"
+    :description="`${sub.description} Vote on Discord: the community decides which new subclasses come to MasterAI first.`"
     :image="sub.image"
     :image-alt="`${sub.name}, a new ${sub.className.toLowerCase()} subclass`"
   >
@@ -29,12 +29,13 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
           <h1 class="title">{{ sub.name }}</h1>
           <p class="desc">{{ sub.description }}</p>
           <div class="vote">
-            <!-- 2026-12-07 (Marco): one Discord post per subclass, up and down votes, the lowest are left out. -->
+            <!-- 2026-12-07 (Marco): one Discord post per subclass, up and down votes; the vote sets the release order (Marco, 2026-12-08). -->
             <p class="vote-title">Voting is open!</p>
             <p class="vote-text">
-              {{ SUBCLASSES.length }} new subclasses are coming to MasterAI, and the ones with the fewest votes will be
-              left out. So <strong>upvote every one you like</strong>, and remember that
-              <strong>downvotes count too</strong>: if there's one you don't like, vote it down.
+              {{ SUBCLASSES.length }} new subclasses are on the forge, and your votes set the order. The most loved
+              arrive first; the least voted come later, and if one doesn't win you over, we rework it or replace it.
+              So <strong>upvote every one you like</strong>, and <strong>don't hold back on the thumbs down</strong>:
+              it tells us what to make better.
               Like them all? Tell us on Discord.
             </p>
             <p class="vote-note">Names may still change before release.</p>

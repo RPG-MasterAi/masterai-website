@@ -10,7 +10,7 @@ import { DISCORD } from '@/data/links'
 type Votes = Record<string, { up: number; down: number }>
 
 // The results of the subclass vote (Marco, 2026-12-07): most voted on top. Score = 👍 − 👎; on a tie, more 👍 first,
-// then the order of the list. The 2 at the bottom when voting closes are left out of the app.
+// then the order of the list. The order is the release order (Marco, 2026-12-08): the least voted come later, reworked or replaced.
 // The pre-rendered page shows the static count from subclassVotes.ts; after load, the live count from Discord
 // (functions/api/subclass-votes.ts, 2026-12-08) replaces it. If the API fails, the static count stays.
 const votes = ref<Votes>(VOTES)
@@ -54,14 +54,16 @@ onMounted(async () => {
 <template>
   <SiteShell
     title="New subclasses: the vote"
-    :description="`${SUBCLASSES.length} new subclasses are coming to MasterAI. See which ones the community likes most, and vote on Discord.`"
+    :description="`${SUBCLASSES.length} new subclasses are coming to MasterAI. Your votes decide which ones arrive first. See the live ranking and vote on Discord.`"
   >
     <header class="page-head">
       <p class="eyebrow">Voting is open</p>
       <h1 class="page-title">The <span class="gold">Subclass</span> Vote</h1>
       <p class="page-intro">
-        {{ SUBCLASSES.length }} new subclasses are coming to MasterAI, and the ones with the fewest votes will be left
-        out. Upvote every one you like on Discord, and remember that downvotes count too.
+        {{ SUBCLASSES.length }} new subclasses are on the forge, and you set the order. The most loved reach your table
+        first; the ones with the fewest votes come later, and if one doesn't win you over, we rework it or replace it
+        with something better. We'd rather build what you actually want to play, so upvote every one you like, and
+        don't hold back on the thumbs down: it tells us what to fix.
       </p>
       <a :href="VOTE_PINNED" class="vote-btn">Vote on Discord</a>
       <p class="join">Not on our Discord yet? <a :href="DISCORD">Join the server first</a>, then vote.</p>
