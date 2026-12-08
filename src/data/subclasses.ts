@@ -19,7 +19,7 @@ import img12 from '@/assets/subclasses/ranger-leviathan-hunter.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
 import img15 from '@/assets/subclasses/paladin-oath-of-the-dragon-knight.webp'
-import img16 from '@/assets/subclasses/rogue-farewell-stiletto.webp'
+import img16 from '@/assets/subclasses/rogue-farewell-blade.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
 import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
@@ -294,8 +294,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '18',
     classId: 'rogue',
     className: 'Rogue',
-    name: "Farewell Stiletto",
-    slug: 'farewell-stiletto',
+    name: "Farewell Blade",
+    slug: 'farewell-blade',
     image: img16,
     description: "A rogue who ends fights before they begin: out of the shadow of a pillar, one perfect strike on an enemy who has not yet moved. Our assassin, fast at the start and deadly to the unready.",
     abilities: [

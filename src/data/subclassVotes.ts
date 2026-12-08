@@ -25,7 +25,7 @@ export const POSTS: Record<string, string> = {
   '14': 'https://discord.com/channels/1126909168239001701/1579652098424049756', // Way of the Psionic Saber
   '15': 'https://discord.com/channels/1126909168239001701/1579652110948245545', // Way of the Empty Cup
   '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragon Knight
-  '18': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Farewell Stiletto
+  '18': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Farewell Blade
   '19': 'https://discord.com/channels/1126909168239001701/1579652139981082764', // Ghostfingers
   '20': 'https://discord.com/channels/1126909168239001701/1579652149321924649', // Dreamlord Bloodline
   '21': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
