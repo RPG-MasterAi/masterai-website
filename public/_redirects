@@ -1,2 +1,5 @@
-# 2026-12-08: the Discord vote post was published when 18 was called Farewell Stiletto; Marco renamed it back.
-/classes/rogue/farewell-stiletto /classes/rogue/farewell-blade 301
+# 2026-12-08: the Discord vote posts were published with these addresses; Marco renamed the subclasses after.
+/classes/bard/college-of-the-royal-kitchens /classes/bard/college-of-the-iron-skillet 301
+/classes/paladin/oath-of-the-dragon-knight /classes/paladin/oath-of-the-dragonrider 301
+/classes/rogue/farewell-stiletto /classes/rogue/nightfall-blade 301
+/classes/rogue/farewell-blade /classes/rogue/nightfall-blade 301

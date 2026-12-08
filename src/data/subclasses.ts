@@ -6,7 +6,7 @@
 import img00 from '@/assets/subclasses/barbarian-path-of-the-dragon-voice.webp'
 import img01 from '@/assets/subclasses/barbarian-path-of-the-titans-blood.webp'
 import img02 from '@/assets/subclasses/bard-college-of-feathered-gossip.webp'
-import img03 from '@/assets/subclasses/bard-college-of-the-royal-kitchens.webp'
+import img03 from '@/assets/subclasses/bard-college-of-the-iron-skillet.webp'
 import img04 from '@/assets/subclasses/fighter-bladecaster.webp'
 import img05 from '@/assets/subclasses/fighter-banner-of-the-fallen.webp'
 import img06 from '@/assets/subclasses/druid-circle-of-many-skins.webp'
@@ -18,8 +18,8 @@ import img11 from '@/assets/subclasses/ranger-crystal-tamer.webp'
 import img12 from '@/assets/subclasses/ranger-leviathan-hunter.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
-import img15 from '@/assets/subclasses/paladin-oath-of-the-dragon-knight.webp'
-import img16 from '@/assets/subclasses/rogue-farewell-blade.webp'
+import img15 from '@/assets/subclasses/paladin-oath-of-the-dragonrider.webp'
+import img16 from '@/assets/subclasses/rogue-nightfall-blade.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
 import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
@@ -87,8 +87,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '04',
     classId: 'bard',
     className: 'Bard',
-    name: "College of the Royal Kitchens",
-    slug: 'college-of-the-royal-kitchens',
+    name: "College of the Iron Skillet",
+    slug: 'college-of-the-iron-skillet',
     image: img03,
     description: "A bard trained in the kitchens of kings, who inspires companions with a recipe instead of a song and fights with pans, ladles and a roast chicken. Looks like a joke, until the chicken knocks someone out.",
     abilities: [
@@ -279,8 +279,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '17',
     classId: 'paladin',
     className: 'Paladin',
-    name: "Oath of the Dragon Knight",
-    slug: 'oath-of-the-dragon-knight',
+    name: "Oath of the Dragonrider",
+    slug: 'oath-of-the-dragonrider',
     image: img15,
     description: "A paladin whose oath binds a mount that grows with the knight: a warhorse, then a winged horse, and at the very end a dragon. Built around the charge: trample, break the lines, strike from above.",
     abilities: [
@@ -294,8 +294,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '18',
     classId: 'rogue',
     className: 'Rogue',
-    name: "Farewell Blade",
-    slug: 'farewell-blade',
+    name: "Nightfall Blade",
+    slug: 'nightfall-blade',
     image: img16,
     description: "A rogue who ends fights before they begin: out of the shadow of a pillar, one perfect strike on an enemy who has not yet moved. Our assassin, fast at the start and deadly to the unready.",
     abilities: [

@@ -12,7 +12,7 @@ export const POSTS: Record<string, string> = {
   '01': 'https://discord.com/channels/1126909168239001701/1579652034905382962', // Path of the Dragon Voice
   '02': 'https://discord.com/channels/1126909168239001701/1579652053838598194', // Path of the Titan's Blood
   '03': 'https://discord.com/channels/1126909168239001701/1579652056023568480', // College of Feathered Gossip
-  '04': 'https://discord.com/channels/1126909168239001701/1579652059051855913', // College of the Royal Kitchens
+  '04': 'https://discord.com/channels/1126909168239001701/1579652059051855913', // College of the Iron Skillet
   '05': 'https://discord.com/channels/1126909168239001701/1579652065368477746', // Bladecaster
   '06': 'https://discord.com/channels/1126909168239001701/1579652067885064334', // Banner of the Fallen
   '07': 'https://discord.com/channels/1126909168239001701/1579652077754253423', // Circle of Many Skins
@@ -24,8 +24,8 @@ export const POSTS: Record<string, string> = {
   '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Leviathan Hunter
   '14': 'https://discord.com/channels/1126909168239001701/1579652098424049756', // Way of the Psionic Saber
   '15': 'https://discord.com/channels/1126909168239001701/1579652110948245545', // Way of the Empty Cup
-  '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragon Knight
-  '18': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Farewell Blade
+  '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragonrider
+  '18': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Nightfall Blade
   '19': 'https://discord.com/channels/1126909168239001701/1579652139981082764', // Ghostfingers
   '20': 'https://discord.com/channels/1126909168239001701/1579652149321924649', // Dreamlord Bloodline
   '21': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
