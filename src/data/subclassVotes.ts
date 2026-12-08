@@ -29,7 +29,6 @@ export const POSTS: Record<string, string> = {
   '19': 'https://discord.com/channels/1126909168239001701/1579652139981082764', // Ghostfingers
   '20': 'https://discord.com/channels/1126909168239001701/1579652149321924649', // Dreamlord Bloodline
   '21': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
-  '22': 'https://discord.com/channels/1126909168239001701/1579652167889977484', // The Lady of Luck
   '23': 'https://discord.com/channels/1126909168239001701/1579652175817080954', // School of Divination
   '24': 'https://discord.com/channels/1126909168239001701/1579652182729556138', // School of Necromancy
 }

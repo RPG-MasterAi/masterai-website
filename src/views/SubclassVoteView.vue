@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import ThumbIcon from '@/components/site/ThumbIcon.vue'
@@ -7,15 +7,48 @@ import { SUBCLASSES, subclassPath } from '@/data/subclasses'
 import { VOTES, VOTES_UPDATED, VOTE_PINNED, votePath } from '@/data/subclassVotes'
 import { DISCORD } from '@/data/links'
 
+type Votes = Record<string, { up: number; down: number }>
+
 // The results of the subclass vote (Marco, 2026-12-07): most voted on top. Score = 👍 − 👎; on a tie, more 👍 first,
 // then the order of the list. The 2 at the bottom when voting closes are left out of the app.
+// The pre-rendered page shows the static count from subclassVotes.ts; after load, the live count from Discord
+// (functions/api/subclass-votes.ts, 2026-12-08) replaces it. If the API fails, the static count stays.
+const votes = ref<Votes>(VOTES)
+const liveAt = ref<Date | null>(null)
+
 const ranked = computed(() =>
   SUBCLASSES.map((s, i) => {
-    const v = VOTES[s.n] ?? { up: 0, down: 0 }
+    const v = votes.value[s.n] ?? { up: 0, down: 0 }
     return { ...s, ...v, score: v.up - v.down, i }
   }).sort((a, b) => b.score - a.score || b.up - a.up || a.i - b.i)
 )
-const counted = VOTES_UPDATED !== ''
+const counted = computed(() => liveAt.value !== null || VOTES_UPDATED !== '')
+const countedLine = computed(() => {
+  if (liveAt.value) {
+    const hhmm = liveAt.value.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    return `Live from Discord, updated ${hhmm}.`
+  }
+  return VOTES_UPDATED !== '' ? `Votes counted on ${VOTES_UPDATED}.` : 'The first count is coming soon.'
+})
+
+onMounted(async () => {
+  try {
+    const r = await fetch('/api/subclass-votes', { headers: { Accept: 'application/json' } })
+    if (!r.ok) return
+    const data = (await r.json()) as { updated?: string; votes?: Votes }
+    if (!data || typeof data.votes !== 'object' || data.votes === null) return
+    const clean: Votes = {}
+    for (const [n, v] of Object.entries(data.votes)) {
+      const up = Number(v?.up), down = Number(v?.down)
+      if (Number.isFinite(up) && Number.isFinite(down)) clean[n] = { up, down }
+    }
+    votes.value = clean
+    const t = data.updated ? new Date(data.updated) : new Date()
+    liveAt.value = Number.isNaN(t.getTime()) ? new Date() : t
+  } catch {
+    // Offline, preview without Functions, or a non-JSON answer: keep the static count.
+  }
+})
 </script>
 
 <template>
@@ -33,7 +66,7 @@ const counted = VOTES_UPDATED !== ''
       <a :href="VOTE_PINNED" class="vote-btn">Vote on Discord</a>
       <p class="join">Not on our Discord yet? <a :href="DISCORD">Join the server first</a>, then vote.</p>
       <p class="updated">
-        {{ counted ? `Votes counted on ${VOTES_UPDATED}.` : 'The first count is coming soon.' }}
+        {{ countedLine }}
         Score = up votes minus down votes. Names may still change before release.
       </p>
     </header>

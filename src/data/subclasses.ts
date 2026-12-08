@@ -23,7 +23,6 @@ import img16 from '@/assets/subclasses/rogue-farewell-stiletto.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
 import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
-import img20 from '@/assets/subclasses/warlock-the-lady-of-luck.webp'
 import img21 from '@/assets/subclasses/wizard-school-of-divination.webp'
 import img22 from '@/assets/subclasses/wizard-school-of-necromancy.webp'
 
@@ -353,21 +352,6 @@ export const SUBCLASSES: Subclass[] = [
       { level: 6, text: "You take no falling damage." },
       { level: 14, text: "Lightning Travel carries up to 5 companions with you." },
       { level: 18, text: "Lightning Travel: 2 uses per long rest." }
-    ]
-  },
-  {
-    n: '22',
-    classId: 'warlock',
-    className: 'Warlock',
-    name: "The Lady of Luck",
-    slug: 'the-lady-of-luck',
-    image: img20,
-    description: "A warlock who gained no new powers from the pact, only outrageous luck. On a natural 20 a mysterious knight appears, cuts down the weakest enemy or stuns it, and vanishes; who the patron is, only the player knows.",
-    abilities: [
-      { level: 1, text: "The Chicken Knight: 1/long rest, when you roll a natural 20 to hit, an absurd knight in dented armor appears, brandishing a chicken, and stays for one turn: it strikes the visible enemy within 30 ft with the fewest current HP and kills it if it has at most 2 x (level + Charisma modifier) HP, otherwise stuns it until your next turn (Constitution save). Then it vanishes." },
-      { level: 6, text: "Fortune's Shield: 1/long rest, an enemy that rolls a natural 20 against you misses." },
-      { level: 10, text: "Lucky Crits: the Chicken Knight 2 uses per long rest; your attacks score a critical hit on 19-20 (the knight still comes only on a natural 20)." },
-      { level: 14, text: "Brazen Luck: your attacks score a critical hit on 18-20." }
     ]
   },
   {
