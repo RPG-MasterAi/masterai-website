@@ -276,7 +276,7 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '17',
+    n: '16',
     classId: 'paladin',
     className: 'Paladin',
     name: "Oath of the Dragonrider",
@@ -291,7 +291,7 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '18',
+    n: '17',
     classId: 'rogue',
     className: 'Rogue',
     name: "Nightfall Blade",
@@ -306,7 +306,7 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '19',
+    n: '18',
     classId: 'rogue',
     className: 'Rogue',
     name: "Ghostfingers",
@@ -322,7 +322,7 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '20',
+    n: '19',
     classId: 'sorcerer',
     className: 'Sorcerer',
     name: "Dreamlord Bloodline",
@@ -339,7 +339,7 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '21',
+    n: '20',
     classId: 'sorcerer',
     className: 'Sorcerer',
     name: "Living Lightning",
@@ -355,22 +355,22 @@ export const SUBCLASSES: Subclass[] = [
     ]
   },
   {
-    n: '23',
+    n: '21',
     classId: 'wizard',
     className: 'Wizard',
     name: "School of Divination",
     slug: 'school-of-divination',
     image: img20,
-    description: "A wizard who sees the fork in time and takes the other path: the last six seconds rewind and a failed roll is rolled again. First your own rolls, then your allies', then your enemies', then the whole round.",
+    description: "A wizard who sees a few seconds ahead. Before the dice are rolled he already knows how it ends, and bends the odds: first for himself, then for his friends.",
     abilities: [
-      { level: 2, text: "Fork: 2/long rest, rewind the last 6 seconds: reroll one of your rolls from the last round and keep the new result." },
-      { level: 6, text: "Fork also works on an ally's roll." },
-      { level: 10, text: "Fork also works on an enemy's roll; 3 uses per long rest." },
-      { level: 14, text: "Rewind the Round: 1/long rest, the whole last round is played again instead of a single roll." }
+      { level: 2, text: "Foresight: 1/long rest, before a roll of yours you declare you foresaw it: you roll with advantage." },
+      { level: 6, text: "Foresight: 2 uses per long rest. You can't be surprised." },
+      { level: 10, text: "Foresight: 3 uses per long rest, and you can use it on an ally's roll too." },
+      { level: 14, text: "Clear Sight: when you use Foresight you roll 3 dice and keep the best." }
     ]
   },
   {
-    n: '24',
+    n: '22',
     classId: 'wizard',
     className: 'Wizard',
     name: "School of Necromancy",

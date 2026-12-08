@@ -24,13 +24,13 @@ export const POSTS: Record<string, string> = {
   '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Deepstalker
   '14': 'https://discord.com/channels/1126909168239001701/1579652098424049756', // Way of the Psionic Saber
   '15': 'https://discord.com/channels/1126909168239001701/1579652110948245545', // Way of the Empty Cup
-  '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragonrider
-  '18': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Nightfall Blade
-  '19': 'https://discord.com/channels/1126909168239001701/1579652139981082764', // Ghostfingers
-  '20': 'https://discord.com/channels/1126909168239001701/1579652149321924649', // Dreamlord Bloodline
-  '21': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
-  '23': 'https://discord.com/channels/1126909168239001701/1579652175817080954', // School of Divination
-  '24': 'https://discord.com/channels/1126909168239001701/1579652182729556138', // School of Necromancy
+  '16': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragonrider
+  '17': 'https://discord.com/channels/1126909168239001701/1579652129939923027', // Nightfall Blade
+  '18': 'https://discord.com/channels/1126909168239001701/1579652139981082764', // Ghostfingers
+  '19': 'https://discord.com/channels/1126909168239001701/1579652149321924649', // Dreamlord Bloodline
+  '20': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
+  '21': 'https://discord.com/channels/1126909168239001701/1579652175817080954', // School of Divination
+  '22': 'https://discord.com/channels/1126909168239001701/1579652182729556138', // School of Necromancy
 }
 export const VOTE_PINNED = 'https://discord.com/channels/1126909168239001701/1579652020955254834'
 export const votePath = (n: string) => POSTS[n] ?? SUBCLASS_VOTE
