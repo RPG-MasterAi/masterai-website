@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import { SUBCLASSES } from '@/data/subclasses'
 import { votePath } from '@/data/subclassVotes'
+import { DISCORD } from '@/data/links'
 
 // One of the new subclasses the community votes on (Marco, 2026-12-07): the picture, what it is, what it gains
 // level by level, and the way to the vote on Discord. Not in the app yet.
@@ -39,6 +40,8 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
             <p class="vote-note">Names may still change before release.</p>
             <a :href="votePath(sub.n)" class="vote-btn">Vote on Discord</a>
             <RouterLink to="/subclass-vote" class="results">See the results →</RouterLink>
+            <!-- A post link only opens for members of the server (Kelly, 2026-12-08). -->
+            <p class="join">Not on our Discord yet? <a :href="DISCORD">Join the server first</a>, then vote.</p>
           </div>
         </div>
       </div>
@@ -89,6 +92,8 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
   text-transform: uppercase; color: #c9a84c; white-space: nowrap;
 }
 .results:hover { color: #e6c86e; background-color: transparent; }
+.join { color: #8a7e6e; font-size: 14px; margin: 14px 0 0; }
+.join a { color: #c9a84c; border-bottom: 1px solid rgba(201, 168, 76, 0.4); }
 .vote-btn:hover { background: #e0c068; color: #14121e; }
 
 .abilities { margin: 48px 0 0; max-width: 780px; }

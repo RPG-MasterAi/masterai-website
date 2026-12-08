@@ -4,8 +4,8 @@ import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
 import ThumbIcon from '@/components/site/ThumbIcon.vue'
 import { SUBCLASSES, subclassPath } from '@/data/subclasses'
-import { VOTES, VOTES_UPDATED, votePath } from '@/data/subclassVotes'
-import { SUBCLASS_VOTE } from '@/data/links'
+import { VOTES, VOTES_UPDATED, VOTE_PINNED, votePath } from '@/data/subclassVotes'
+import { DISCORD } from '@/data/links'
 
 // The results of the subclass vote (Marco, 2026-12-07): most voted on top. Score = 👍 − 👎; on a tie, more 👍 first,
 // then the order of the list. The 2 at the bottom when voting closes are left out of the app.
@@ -30,7 +30,8 @@ const counted = VOTES_UPDATED !== ''
         {{ SUBCLASSES.length }} new subclasses are coming to MasterAI, and the ones with the fewest votes will be left
         out. Upvote every one you like on Discord, and remember that downvotes count too.
       </p>
-      <a :href="SUBCLASS_VOTE" class="vote-btn">Vote on Discord</a>
+      <a :href="VOTE_PINNED" class="vote-btn">Vote on Discord</a>
+      <p class="join">Not on our Discord yet? <a :href="DISCORD">Join the server first</a>, then vote.</p>
       <p class="updated">
         {{ counted ? `Votes counted on ${VOTES_UPDATED}.` : 'The first count is coming soon.' }}
         Score = up votes minus down votes. Names may still change before release.
@@ -75,6 +76,8 @@ const counted = VOTES_UPDATED !== ''
   text-transform: uppercase; color: #14121e; background: #c9a84c; padding: 12px 22px;
 }
 .vote-btn:hover { background: #e0c068; color: #14121e; }
+.join { color: #8a7e6e; font-size: 14px; margin: 14px 0 0; }
+.join a { color: #c9a84c; border-bottom: 1px solid rgba(201, 168, 76, 0.4); }
 .updated { color: #8a7e6e; font-size: 14px; font-style: italic; margin: 18px 0 0; }
 
 .ranking { list-style: none; max-width: 820px; margin: 0 auto; padding: 0 20px 40px; display: grid; gap: 10px; }
