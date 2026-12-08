@@ -19,9 +19,9 @@ export const POSTS: Record<string, string> = {
   '08': 'https://discord.com/channels/1126909168239001701/1579652079755075786', // Circle of Tides
   '09': 'https://discord.com/channels/1126909168239001701/1579652081852219442', // Inquisition Domain
   '10': 'https://discord.com/channels/1126909168239001701/1579652084070875136', // Bonebinder Domain
-  '11': 'https://discord.com/channels/1126909168239001701/1579652086864552059', // Voyager of the Veil
+  '11': 'https://discord.com/channels/1126909168239001701/1579652086864552059', // Planar Argonaut
   '12': 'https://discord.com/channels/1126909168239001701/1579652093579497543', // Crystal Tamer
-  '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Leviathan Hunter
+  '13': 'https://discord.com/channels/1126909168239001701/1579652095852679179', // Explorer of the Deep
   '14': 'https://discord.com/channels/1126909168239001701/1579652098424049756', // Way of the Psionic Saber
   '15': 'https://discord.com/channels/1126909168239001701/1579652110948245545', // Way of the Empty Cup
   '17': 'https://discord.com/channels/1126909168239001701/1579652120674566264', // Oath of the Dragonrider

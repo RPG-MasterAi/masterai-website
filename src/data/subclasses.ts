@@ -13,9 +13,9 @@ import img06 from '@/assets/subclasses/druid-circle-of-many-skins.webp'
 import img07 from '@/assets/subclasses/druid-circle-of-tides.webp'
 import img08 from '@/assets/subclasses/cleric-inquisition-domain.webp'
 import img09 from '@/assets/subclasses/cleric-bonebinder-domain.webp'
-import img10 from '@/assets/subclasses/ranger-voyager-of-the-veil.webp'
+import img10 from '@/assets/subclasses/ranger-planar-argonaut.webp'
 import img11 from '@/assets/subclasses/ranger-crystal-tamer.webp'
-import img12 from '@/assets/subclasses/ranger-leviathan-hunter.webp'
+import img12 from '@/assets/subclasses/ranger-explorer-of-the-deep.webp'
 import img13 from '@/assets/subclasses/monk-way-of-the-psionic-saber.webp'
 import img14 from '@/assets/subclasses/monk-way-of-the-empty-cup.webp'
 import img15 from '@/assets/subclasses/paladin-oath-of-the-dragonrider.webp'
@@ -201,8 +201,8 @@ export const SUBCLASSES: Subclass[] = [
     n: '11',
     classId: 'ranger',
     className: 'Ranger',
-    name: "Voyager of the Veil",
-    slug: 'voyager-of-the-veil',
+    name: "Planar Argonaut",
+    slug: 'planar-argonaut',
     image: img10,
     description: "A ranger who parts the mist between worlds with one hand and steps into the Ethereal Plane. First a brief doorway for two, then a gate wide enough for the whole party.",
     abilities: [
@@ -232,12 +232,12 @@ export const SUBCLASSES: Subclass[] = [
     n: '13',
     classId: 'ranger',
     className: 'Ranger',
-    name: "Leviathan Hunter",
-    slug: 'leviathan-hunter',
+    name: "Explorer of the Deep",
+    slug: 'explorer-of-the-deep',
     image: img12,
     description: "A ranger of the deep: swims through wrecks with no mask and no air, face bare, eyes calm. Over time gills and webbed feet appear, and the sea becomes home for the whole party.",
     abilities: [
-      { level: 3, text: "Sea Body: swim 40 ft and breathe underwater." },
+      { level: 3, text: "Sea Body: swim 40 ft and breathe underwater. You can speak with sea creatures (fish, whales, octopuses, sharks...)." },
       { level: 7, text: "Sea Sprint: 1/long rest, in water you can dash 90 m per round for 3 rounds in a row." },
       { level: 11, text: "Drowning Bubble: 1/long rest, action, wrap a creature within 18 m in a bubble of water: it can't breathe, is restrained and takes 3d6 damage at the start of each of its turns; it lasts 1 round per ranger level (Strength save at the end of each turn to break free)." },
       { level: 15, text: "Call of the Deep: 1/long rest, you blow a conch-shell horn and a sperm whale falls from the sky: 10d6 bludgeoning damage in a 12 m radius (Dexterity save, half). Then it vanishes. Swim speed 60 ft." }
