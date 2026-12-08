@@ -23,8 +23,8 @@ import img16 from '@/assets/subclasses/rogue-farewell-stiletto.webp'
 import img17 from '@/assets/subclasses/rogue-ghostfingers.webp'
 import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
 import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
-import img21 from '@/assets/subclasses/wizard-school-of-divination.webp'
-import img22 from '@/assets/subclasses/wizard-school-of-necromancy.webp'
+import img20 from '@/assets/subclasses/wizard-school-of-divination.webp'
+import img21 from '@/assets/subclasses/wizard-school-of-necromancy.webp'
 
 export interface Subclass {
   n: string
@@ -360,7 +360,7 @@ export const SUBCLASSES: Subclass[] = [
     className: 'Wizard',
     name: "School of Divination",
     slug: 'school-of-divination',
-    image: img21,
+    image: img20,
     description: "A wizard who sees the fork in time and takes the other path: the last six seconds rewind and a failed roll is rolled again. First your own rolls, then your allies', then your enemies', then the whole round.",
     abilities: [
       { level: 2, text: "Fork: 2/long rest, rewind the last 6 seconds: reroll one of your rolls from the last round and keep the new result." },
@@ -375,7 +375,7 @@ export const SUBCLASSES: Subclass[] = [
     className: 'Wizard',
     name: "School of Necromancy",
     slug: 'school-of-necromancy',
-    image: img22,
+    image: img21,
     description: "A wizard who raises the dead and turns them into weapons: an enemy falls, gets back up, charges its own allies and explodes. Their undead grow claws and bones of iron.",
     abilities: [
       { level: 2, text: "Raise the Fallen: as an action, raise a corpse within 9 m as a skeleton or zombie (Monster Manual stats) under your control. You control up to 2 undead, each acting on its own; one that goes more than 500 m from you is no longer yours." },
