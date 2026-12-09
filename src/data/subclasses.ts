@@ -47,11 +47,11 @@ export const SUBCLASSES: Subclass[] = [
     image: img00,
     description: "A barbarian whose voice is a weapon: while raging, a single roar sends enemies running or knocks them flat. With each level the barbarian learns a new roar with a different effect.",
     abilities: [
-      { level: 3, text: "Roar of Dread: 1/long rest, while raging, bonus action: hostiles within 30 ft frightened until your next turn (Wisdom save)." },
-      { level: 6, text: "Thunder Roar: bonus action while raging, 20-ft cone: each creature that fails a Strength save is blown 10 ft away and knocked prone. Roars: 2 uses per long rest." },
-      { level: 10, text: "Pack Roar: bonus action while raging, every ally within 30 ft immediately makes one weapon attack against an enemy in reach. Roars: 3 uses." },
-      { level: 10, text: "Rising Roar: bonus action while raging, every ally at 0 HP within 30 ft gets back up with HP equal to your level, and anyone frightened or charmed is freed. Uses a roar." },
-      { level: 14, text: "Heartstopper Roar: bonus action while raging, 30-ft cone: 3d6 thunder damage to each enemy; on a failed Constitution save its speed is 0 and it can't take reactions until the end of your next turn. Roars: 4 uses." }
+      { level: 3, text: "Blood-Chilling Roar: 1/long rest, while raging, bonus action: hostiles within 30 ft frightened until your next turn (Wisdom save)." },
+      { level: 6, text: "Air-Splitting Roar: bonus action while raging, 20-ft cone: each creature that fails a Strength save is blown 10 ft away and knocked prone. Roars: 2 uses per long rest." },
+      { level: 10, text: "Roar That Calls the Blades: bonus action while raging, every ally within 30 ft immediately makes one weapon attack against an enemy in reach. Roars: 3 uses." },
+      { level: 10, text: "Mind-Shattering Roar: bonus action while raging, every enemy within 9 m that fails a Wisdom save is confused until the end of your next turn and loses concentration on its spells. Uses one shout." },
+      { level: 14, text: "Wing-Breaking Roar: bonus action while raging, every flying creature within 18 m takes 5d10 thunder damage, falls to the ground and cannot fly for 4 rounds. Shouts: 4 uses." }
     ]
   },
   {
@@ -64,7 +64,7 @@ export const SUBCLASSES: Subclass[] = [
     description: "A barbarian with giant blood buried deep in the veins: when the rage takes hold, the body grows until doors are too low and reach too long. Few things stand against a Large, then Huge, berserker.",
     abilities: [
       { level: 3, text: "Grow: 1/long rest, while raging, become Large for 1 minute: reach +5 ft, +1d4 melee damage." },
-      { level: 6, text: "Break and Smash: while raging, double damage to objects and structures; your shoves push 10 ft instead of 5." },
+      { level: 6, text: "Earthquake: while raging and grown, you can walk over creatures smaller than you: each one you pass over takes 2d6 bludgeoning damage and falls prone (Strength save)." },
       { level: 10, text: "Grow makes you Huge: reach +10 ft, +1d6 melee damage." },
       { level: 14, text: "Grow: 2 uses per long rest." }
     ]
@@ -108,13 +108,13 @@ export const SUBCLASSES: Subclass[] = [
     image: img04,
     description: "A fighter who studied just enough wizardry to cast with a sword in hand: a shield of force one moment, a burst of flame the next, then back into the melee. Our take on the warrior-mage.",
     abilities: [
-      { level: 3, text: "Battle Caster: proficiency in Constitution saves and advantage on saves to keep concentration; you cast spells with a weapon in hand." },
-      { level: 3, text: "Spellcasting: a short list of wizard spells you choose, with your own spell slots, like the Eldritch Knight." },
-      { level: 7, text: "Spell and Steel: after casting a spell, make one weapon attack as a bonus action." },
-      { level: 7, text: "Small Arcane Recovery: once per long rest, after a short rest, recover one 1st- or 2nd-level spell slot." },
-      { level: 10, text: "Charged Blade: when you attack, you can load a spell into your blade as a free action; it must be released on a hit that same round, or it is lost." },
-      { level: 15, text: "Blink: once per long rest, bonus action, teleport up to 9 m to a space you can see." },
-      { level: 18, text: "Arcane Step: 2/long rest, cast Dimension Door without a spell slot." }
+      { level: 3, text: "Spellcasting: a short list of wizard spells you choose, cast with your own spell slots, like an Eldritch Knight." },
+      { level: 3, text: "Charged Blade: when you cast a spell on a single enemy, you can release it through your sword: make an attack; on a hit the enemy takes the sword's damage plus the full spell, with no saving throw. If you miss, the slot is not spent." },
+      { level: 7, text: "Spell and Steel: after you cast a spell, you can make one weapon attack as a bonus action." },
+      { level: 7, text: "The Blade Drinks: once per long rest, after a short rest, you regain one 1st- or 2nd-level spell slot." },
+      { level: 10, text: "Perfect Strike: if the Charged Blade attack is a critical hit, the spell's dice are doubled too." },
+      { level: 15, text: "Spellbreaker Cut: once per turn, a hit deals +2d8 force damage and ends one spell active on the target (invisibility, flight, concentration)." },
+      { level: 18, text: "Heart of the Storm: area spells can also be released through your sword and explode on the enemy you hit; your own spells never harm you." }
     ]
   },
   {
