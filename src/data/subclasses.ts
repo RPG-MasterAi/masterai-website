@@ -79,8 +79,12 @@ export const SUBCLASSES: Subclass[] = [
     description: "A bard whose friends are the birds of the city: send one off, and it returns whispering what people are saying right now. Markets, taverns and courtyards hold no secrets from this college.",
     abilities: [
       { level: 3, text: "Gossip Bird: 1/long rest, after 5 minutes a bird returns with up to 3 pieces of gossip about what is happening now within 1 mile." },
+      { level: 3, text: "Poisoned Tongue: 2/long rest, in combat a little bird tells you a petty wrong that an enemy you choose did to one of its allies (\"he kissed your wife\"); you shout it out: that ally attacks the traitor instead of you on its next turn (Wisdom save)." },
       { level: 6, text: "Gossip Bird: 2 uses per long rest." },
-      { level: 14, text: "Gossip Bird: 4 uses per long rest." }
+      { level: 6, text: "Poisoned Tongue: now every enemy within 18 m of the traitor that fails the Wisdom save attacks him on its next turn." },
+      { level: 14, text: "Gossip Bird: 4 uses per long rest." },
+      { level: 14, text: "Poisoned Tongue: 3 uses per long rest." },
+      { level: 14, text: "The Brawl: once per long rest, the betrayal is so outrageous that, for that round only, every enemy within 18 m that fails a Wisdom save fights the other enemies." }
     ]
   },
   {
