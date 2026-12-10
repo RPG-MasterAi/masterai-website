@@ -19,7 +19,7 @@ const BATCH = 5
 const UP = '👍'
 const DOWN = '👎'
 
-type Votes = Record<string, { up: number; down: number }>
+type Votes = Record<string, { up: number; down: number; other: number }>
 type DiscordMessage = { reactions?: { emoji: { name: string | null }; count: number }[] }
 
 // The forum post of each subclass is a thread whose starter message id == thread id.
@@ -31,7 +31,7 @@ class DiscordError extends Error {
   }
 }
 
-async function readThread(id: string, token: string): Promise<{ up: number; down: number }> {
+async function readThread(id: string, token: string): Promise<{ up: number; down: number; other: number }> {
   const r = await fetch(`https://discord.com/api/v10/channels/${id}/messages/${id}`, {
     headers: { Authorization: `Bot ${token}`, 'User-Agent': 'masterai-website (https://rpgmaster.ai, 1.0)' }
   })
@@ -43,11 +43,15 @@ async function readThread(id: string, token: string): Promise<{ up: number; down
   const m = (await r.json()) as DiscordMessage
   let up = 0
   let down = 0
+  let other = 0
   for (const re of m.reactions ?? []) {
-    if (re.emoji.name === UP) up += re.count
-    else if (re.emoji.name === DOWN) down += re.count
+    // 👍🏽 and 👍 are different reactions on Discord: skin tones and variation selectors count as the plain thumb.
+    const name = (re.emoji.name ?? '').replace(/[\u{1F3FB}-\u{1F3FF}️]/gu, '')
+    if (name === UP) up += re.count
+    else if (name === DOWN) down += re.count
+    else other += re.count // not a vote; reported so we can tell people used another emoji
   }
-  return { up, down }
+  return { up, down, other }
 }
 
 async function readAll(token: string): Promise<Votes> {
