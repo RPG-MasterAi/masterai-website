@@ -430,7 +430,7 @@ export const SUBCLASSES: Subclass[] = [
     name: "Pact of the Burning Gaze",
     slug: 'pact-of-the-burning-gaze',
     image: img24,
-    description: "you become a demon and shoot rays of fire from your eyes. For one minute a day the warlock grows horns and scorching skin, then wings, then becomes Large, and shoots lines of fire from its eyes; when it brings down an enemy it gains temporary hit points.",
+    description: "For one minute a day the warlock becomes a demon: it grows horns and scorching skin, then wings, then becomes Large, and shoots lines of fire from its eyes; when it brings down an enemy it gains temporary hit points.",
     abilities: [
       { level: 1, text: "Demon Form: 1/long rest, bonus action, for 1 minute: horns, scorching skin, temporary HP = level. While in the form, as an action you shoot an 60 ft line from your eyes: 2d8 + Charisma fire damage (Dexterity save, half)." },
       { level: 1, text: "While in the form, as an action you shoot an 60 ft line from your eyes: 2d8 + Charisma fire damage (Dexterity save, half)." },
