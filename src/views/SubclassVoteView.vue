@@ -60,10 +60,8 @@ onMounted(async () => {
       <p class="eyebrow">Voting is open</p>
       <h1 class="page-title">The <span class="gold">Subclass</span> Vote</h1>
       <p class="page-intro">
-        {{ SUBCLASSES.length }} new subclasses are on the forge, and you set the order. The most loved reach your table
-        first; the ones with the fewest votes come later, and if one doesn't win you over, we rework it or replace it
-        with something better. We'd rather build what you actually want to play, so upvote every one you like, and
-        don't hold back on the thumbs down: it tells us what to fix.
+        {{ SUBCLASSES.length }} new subclasses, and you set the order. Upvote the ones you love, downvote the ones
+        that need work: favorites come first, the rest we rework.
       </p>
       <a :href="VOTE_PINNED" class="vote-btn">Vote on Discord</a>
       <p class="join">Not on our Discord yet? <a :href="DISCORD">Join the server first</a>, then vote.</p>

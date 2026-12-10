@@ -36,11 +36,8 @@ const byClass = [...SUBCLASSES].sort((a, b) => classOrder.indexOf(a.classId) - c
             <!-- 2026-12-07 (Marco): one Discord post per subclass, up and down votes; the vote sets the release order (Marco, 2026-12-08). -->
             <p class="vote-title">Voting is open!</p>
             <p class="vote-text">
-              {{ SUBCLASSES.length }} new subclasses are on the forge, and your votes set the order. The most loved
-              arrive first; the least voted come later, and if one doesn't win you over, we rework it or replace it.
-              So <strong>upvote every one you like</strong>, and <strong>don't hold back on the thumbs down</strong>:
-              it tells us what to make better.
-              Like them all? Tell us on Discord.
+              {{ SUBCLASSES.length }} new subclasses, and you set the order. <strong>Upvote</strong> the ones you love,
+              <strong>downvote</strong> the ones that need work: favorites come first, the rest we rework.
             </p>
             <p class="vote-note">Names may still change before release.</p>
             <a :href="votePath(sub.n)" class="vote-btn">Vote on Discord</a>
