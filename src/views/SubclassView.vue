@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import SiteShell from '@/components/site/SiteShell.vue'
-import { SUBCLASSES } from '@/data/subclasses'
+import { SUBCLASSES, subclassPath } from '@/data/subclasses'
 import { votePath } from '@/data/subclassVotes'
 import { DISCORD } from '@/data/links'
 
@@ -11,6 +11,10 @@ import { DISCORD } from '@/data/links'
 const props = defineProps<{ n: string }>()
 
 const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
+
+// The list at the bottom keeps the subclasses of a class together (the paladins and warlocks added later included).
+const classOrder = [...new Set(SUBCLASSES.map((s) => s.classId))]
+const byClass = [...SUBCLASSES].sort((a, b) => classOrder.indexOf(a.classId) - classOrder.indexOf(b.classId))
 </script>
 
 <template>
@@ -57,11 +61,36 @@ const sub = computed(() => SUBCLASSES.find((s) => s.n === props.n)!)
         </ol>
       </section>
     </article>
+
+    <!-- 2026-12-10 (Marco): the list of all the new subclasses stays on every page, to move between them without leaving. -->
+    <nav class="all-subs" aria-label="All new subclasses">
+      <h2 class="block-title">All new subclasses</h2>
+      <ul>
+        <li v-for="s in byClass" :key="s.n">
+          <RouterLink :to="subclassPath(s)" :class="{ here: s.n === sub.n }" :aria-current="s.n === sub.n ? 'page' : undefined">
+            <img :src="s.image" alt="" loading="lazy" width="1024" height="1024" />
+            <span class="who"><span class="cls">{{ s.className }}</span><span class="nm">{{ s.name }}</span></span>
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
   </SiteShell>
 </template>
 
 <style scoped>
 .sub { max-width: 1040px; margin: 0 auto; padding: 96px 20px 40px; }
+.all-subs { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.all-subs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.all-subs a {
+  display: flex; align-items: center; gap: 10px; padding: 6px;
+  background: #14121e; border: 1px solid rgba(201, 168, 76, 0.15); transition: border-color 0.2s;
+}
+.all-subs a:hover, .all-subs a:focus-visible { border-color: #c9a84c; background-color: #191626; outline: none; }
+.all-subs a.here { border-color: #c9a84c; background: linear-gradient(135deg, rgba(201, 168, 76, 0.16) 0%, #14121e 70%); }
+.all-subs img { width: 44px; height: 44px; object-fit: cover; flex-shrink: 0; }
+.all-subs .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.all-subs .cls { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #c9a84c; }
+.all-subs .nm { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; line-height: 1.25; color: #e8e0d0; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .art { width: 100%; height: auto; display: block; border: 1px solid rgba(201, 168, 76, 0.25); }
 .eyebrow {
