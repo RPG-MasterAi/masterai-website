@@ -25,6 +25,10 @@ import img18 from '@/assets/subclasses/sorcerer-dreamlord-bloodline.webp'
 import img19 from '@/assets/subclasses/sorcerer-living-lightning.webp'
 import img20 from '@/assets/subclasses/wizard-school-of-divination.webp'
 import img21 from '@/assets/subclasses/wizard-school-of-necromancy.webp'
+import img22 from '@/assets/subclasses/paladin-oath-of-the-black-sun.webp'
+import img23 from '@/assets/subclasses/paladin-oath-of-the-last-pursuit.webp'
+import img24 from '@/assets/subclasses/warlock-pact-of-the-burning-gaze.webp'
+import img25 from '@/assets/subclasses/warlock-the-sworn-blade.webp'
 
 export interface Subclass {
   n: string
@@ -387,6 +391,68 @@ export const SUBCLASSES: Subclass[] = [
       { level: 6, text: "Walking Bomb: 2/long rest, bonus action, an enemy that just died within 18 m rises, charges up to 9 m toward the enemies and explodes: 1d6 per wizard level (max 10d6) necrotic damage in a 6 m radius (Dexterity save, half). You control up to 3 undead." },
       { level: 10, text: "Iron Bones: 1/long rest, as an action, all undead under your control get bones of iron for 1 minute per wizard level (at 10: 10 minutes): +2 AC and extra HP equal to your level. You control up to 4 undead." },
       { level: 14, text: "Legion of Bone: you control up to 6 undead; Walking Bomb 3 uses per long rest." }
+    ]
+  },
+  {
+    n: '23',
+    classId: 'paladin',
+    className: 'Paladin',
+    name: "Oath of the Black Sun",
+    slug: 'oath-of-the-black-sun',
+    image: img22,
+    description: "A paladin who broke his oath. His god, or his light, abandoned him; in place of the light came something black, and he kept on fighting. Which oath he broke, and why, is up to the player.",
+    abilities: [
+      { level: 3, text: "Broken Oath: you never lose your powers; your Divine Smite is black (necrotic) and snuffs out lights and flames within 30 ft." },
+      { level: 7, text: "Aura of Spite: you and the allies within 10 ft deal +Charisma melee damage." },
+      { level: 15, text: "The Shadow Rises: 1/long rest, until the end of the fight your shadow detaches itself and fights with you: each of your Divine Smites also hits a second enemy within 5 ft, and you halve all the damage you take." },
+      { level: 20, text: "The Sun Falls: 1/long rest, action: 10d10 necrotic damage to every enemy within 30 ft (Constitution save, half); whoever drops to 0 HP turns to ash." }
+    ]
+  },
+  {
+    n: '24',
+    classId: 'paladin',
+    className: 'Paladin',
+    name: "Oath of the Last Pursuit",
+    slug: 'oath-of-the-last-pursuit',
+    image: img23,
+    description: "The executioner paladin: he swears on a name, and that name never escapes him again. He always knows where it is, sees its footprints even days later, pins it down when he reaches it, and in the end appears beside it wherever it has hidden.",
+    abilities: [
+      { level: 3, text: "You Are Mine: with Channel Divinity you point at an enemy you can see: it is your sworn prey until it falls or until you choose another one. You have advantage on attacks against it and you always know which direction it is in and how far away it is, even miles away, as long as it is on this plane." },
+      { level: 7, text: "Black Footprints: wherever your sworn prey sets foot you see burning footprints: you follow its tracks even 10 days old, on any terrain, without rolling dice; and no disguise or illusion hides its face from you." },
+      { level: 15, text: "No Escape: once per turn, when you hit your sworn prey its legs give way: speed 0 until your next turn (Strength save)." },
+      { level: 20, text: "To the End of the World: 1/long rest, action: you and up to 5 companions touching you appear next to your sworn prey, wherever it is on this plane, and until it falls it can no longer fly or teleport: its wings break, its doors close." }
+    ]
+  },
+  {
+    n: '25',
+    classId: 'warlock',
+    className: 'Warlock',
+    name: "Pact of the Burning Gaze",
+    slug: 'pact-of-the-burning-gaze',
+    image: img24,
+    description: "you become a demon and shoot rays of fire from your eyes. For one minute a day the warlock grows horns and scorching skin, then wings, then becomes Large, and shoots lines of fire from its eyes; when it brings down an enemy it gains temporary hit points.",
+    abilities: [
+      { level: 1, text: "Demon Form: 1/long rest, bonus action, for 1 minute: horns, scorching skin, temporary HP = level. While in the form, as an action you shoot an 60 ft line from your eyes: 2d8 + Charisma fire damage (Dexterity save, half)." },
+      { level: 1, text: "While in the form, as an action you shoot an 60 ft line from your eyes: 2d8 + Charisma fire damage (Dexterity save, half)." },
+      { level: 1, text: "Dark Blessing: when an enemy drops to 0 HP by your hand, temporary HP = level + Charisma." },
+      { level: 6, text: "Form 2/long rest; while in the form you have wings (you fly 30 ft) and resistance to fire." },
+      { level: 10, text: "Rays 4d8; while in the form you are immune to fire." },
+      { level: 14, text: "Whole Demon: while in the form you become Large and the rays deal 6d8 and two lines go out per action." }
+    ]
+  },
+  {
+    n: '26',
+    classId: 'warlock',
+    className: 'Warlock',
+    name: "The Sworn Blade",
+    slug: 'the-sworn-blade',
+    image: img25,
+    description: "A warlock who received a single thing from the pact: a sword that strikes with the strength of their will, not of their arms. They stand in the front line in medium armor with a shield; the sword flies, parries, and in the end splits into six blades.",
+    abilities: [
+      { level: 1, text: "The Sworn Blade: you summon your sword (form of your choice); medium armor and shields; with it you attack and deal damage with Charisma; you cannot be disarmed and you call it back to your hand with a bonus action. Once per turn a hit deals +1d6 force damage." },
+      { level: 6, text: "The Sword Flies: you throw it up to 30 ft, it hits the target and then any other enemy within 30 ft of you, and returns to your hand. You can also climb onto it and fly at 60 ft." },
+      { level: 10, text: "The Sword Parries: while you wield it, it moves on its own to defend you: +2 to Armor Class." },
+      { level: 14, text: "Storm of the Six Blades: 1/long rest, action: the sword splits into six blades that spin around you like a tornado: 10d10 slashing damage to every enemy within 20 ft (Dexterity save, half)." }
     ]
   }
 ]
