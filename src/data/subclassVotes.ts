@@ -31,6 +31,10 @@ export const POSTS: Record<string, string> = {
   '20': 'https://discord.com/channels/1126909168239001701/1579652157353758873', // Living Lightning
   '21': 'https://discord.com/channels/1126909168239001701/1579652175817080954', // School of Divination
   '22': 'https://discord.com/channels/1126909168239001701/1579652182729556138', // School of Necromancy
+  '23': 'https://discord.com/channels/1126909168239001701/1580747069595852900', // Oath of the Black Sun (11/12)
+  '24': 'https://discord.com/channels/1126909168239001701/1580747073454604428', // Oath of the Last Pursuit
+  '25': 'https://discord.com/channels/1126909168239001701/1580747076919238809', // Pact of the Burning Gaze
+  '26': 'https://discord.com/channels/1126909168239001701/1580747080748507317', // The Sworn Blade
 }
 export const VOTE_PINNED = 'https://discord.com/channels/1126909168239001701/1579652020955254834'
 export const votePath = (n: string) => POSTS[n] ?? SUBCLASS_VOTE
