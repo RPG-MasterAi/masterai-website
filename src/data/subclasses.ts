@@ -218,7 +218,7 @@ export const SUBCLASSES: Subclass[] = [
       { level: 7, text: "Veil Shove: 2/long rest, bonus action, touch a creature within 1.5 m and shove it into the Ethereal Plane until the end of its next turn: it vanishes, can't act, then reappears in the same spot (Charisma save)." },
       { level: 11, text: "Ethereal Portal: 3 uses, 10 ft wide, lasts 1 minute." },
       { level: 15, text: "Ethereal Portal: 5 uses per long rest." },
-      { level: 15, text: "Planar Road: 1/long rest, from the Ethereal Plane you open the portal onto another plane of existence, for you and the whole party; you arrive in a place of that plane you know or that has been described to you." }
+      { level: 15, text: "Planar Road: 3/long rest, you open a portal to any plane of existence, not only the Ethereal, for you and the whole party; you arrive in a place of that plane you know or that has been described to you." }
     ]
   },
   {
@@ -308,10 +308,10 @@ export const SUBCLASSES: Subclass[] = [
     image: img16,
     description: "A rogue who ends fights before they begin: out of the shadow of a pillar, one perfect strike on an enemy who has not yet moved. Our assassin, fast at the start and deadly to the unready.",
     abilities: [
-      { level: 3, text: "Farewell Strike: 1/long rest, in your first turn, a hit on a creature that has not acted yet becomes a critical hit. +2 initiative." },
+      { level: 3, text: "Farewell Strike: in every combat, on your first turn, a hit on a creature that had not noticed you (you were hidden or disguised) is a critical hit. +2 initiative." },
       { level: 9, text: "Silent Farewell: 2/long rest, if on your first turn your attack drops to 0 HP a creature that hasn't acted yet, no enemy notices its fall until the end of your next turn and you stay hidden." },
-      { level: 13, text: "Farewell Strike: 2 uses per long rest." },
-      { level: 17, text: "Farewell Strike: 3 uses per long rest." }
+      { level: 13, text: "Borrowed Face: after watching a person for an hour you imitate their voice, accent and handwriting, and with a disguise kit you pass for them; someone who knows them well can see through you with Insight against your Deception." },
+      { level: 17, text: "Final Farewell: on your first turn, a creature you hit that had not noticed you makes a Constitution save (DC 8 + your Dexterity modifier + proficiency bonus) or the damage of that hit is doubled." }
     ]
   },
   {
