@@ -311,7 +311,7 @@ export const SUBCLASSES: Subclass[] = [
       { level: 3, text: "Farewell Strike: in every combat, on your first turn, a hit on a creature that had not noticed you (you were hidden or disguised) is a critical hit. +2 initiative." },
       { level: 9, text: "Silent Farewell: 2/long rest, if on your first turn your attack drops to 0 HP a creature that hasn't acted yet, no enemy notices its fall until the end of your next turn and you stay hidden." },
       { level: 13, text: "Borrowed Face: after watching a person for an hour you imitate their voice, accent and handwriting, and with a disguise kit you pass for them; someone who knows them well can see through you with Insight against your Deception." },
-      { level: 17, text: "Final Farewell: on your first turn, a creature you hit that had not noticed you makes a Constitution save (DC 8 + your Dexterity modifier + proficiency bonus) or the damage of that hit is doubled." }
+      { level: 17, text: "Final Farewell: on your first turn, when you hit a creature that had not noticed you, the damage of that hit is doubled." }
     ]
   },
   {
