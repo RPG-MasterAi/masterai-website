@@ -212,12 +212,13 @@ export const SUBCLASSES: Subclass[] = [
     name: "Planar Argonaut",
     slug: 'planar-argonaut',
     image: img10,
-    description: "A ranger who parts the mist between worlds with one hand and steps into the Ethereal Plane. First a brief doorway for two, then a gate wide enough for the whole party.",
+    description: "A ranger who parts the mist between worlds with one hand and steps into the Ethereal Plane. First a brief doorway for two, then a gate wide enough for the whole party, and at the end a road to the other planes.",
     abilities: [
       { level: 3, text: "Ethereal Portal: 1/long rest, open a portal to the Ethereal Plane for you and one companion; lasts 1 round. Resistance to one damage type of your choice." },
       { level: 7, text: "Veil Shove: 2/long rest, bonus action, touch a creature within 1.5 m and shove it into the Ethereal Plane until the end of its next turn: it vanishes, can't act, then reappears in the same spot (Charisma save)." },
       { level: 11, text: "Ethereal Portal: 3 uses, 10 ft wide, lasts 1 minute." },
-      { level: 15, text: "Ethereal Portal: 5 uses per long rest." }
+      { level: 15, text: "Ethereal Portal: 5 uses per long rest." },
+      { level: 15, text: "Planar Road: 1/long rest, from the Ethereal Plane you open the portal onto another plane of existence, for you and the whole party; you arrive in a place of that plane you know or that has been described to you." }
     ]
   },
   {
