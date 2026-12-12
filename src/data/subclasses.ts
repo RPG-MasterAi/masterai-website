@@ -179,14 +179,19 @@ export const SUBCLASSES: Subclass[] = [
     name: "Inquisition Domain",
     slug: 'inquisition-domain',
     image: img08,
-    description: "A cleric who investigates: holds a worn glove up to the light and asks it what it saw. Objects answer, liars are caught, and one binding question forces the truth out of anyone.",
+    description: "A cleric of the Inquisition: follows trails no one else sees, makes objects confess what they saw and tears the truth out of minds. An iron hound walks at his side, twin whips of holy fire answer his word, and at the end the pyre and the Iron Maiden pass sentence.",
     abilities: [
-      { level: 1, text: "Question the Object: 1/long rest, ask an object 3 questions; works like Speak with Dead. Proficiency in Insight." },
       { level: 1, text: "Domain spells: Identify, Detect Magic, then Detect Thoughts, Zone of Truth, Speak with Dead, Clairvoyance, Divination, Locate Creature, Legend Lore, Scrying." },
-      { level: 2, text: "Ear of Truth: 2/long rest, for 10 minutes you know when a creature you hear is lying (not the truth itself)." },
+      { level: 1, text: "Inquisitor's Sight: you see the tracks a creature has left in the last 7 days, even on stone, in water or under snow, if you have touched an object of theirs or stand where they passed. You never lose a trail." },
+      { level: 1, text: "Question the Object: 1/long rest, ask an object 3 questions; works like Speak with Dead. Proficiency in Insight." },
+      { level: 2, text: "Interrogation: 2/long rest, action, you force your way into the mind of a creature within 9 m (Wisdom save): on a failure it takes 3d8 psychic damage and reveals one thing it wants to hide from you; on a success half damage and no secret. (Replaces Ear of Truth.)" },
       { level: 6, text: "Binding Question: 2/long rest, action: a creature that hears you answers one question truthfully (Charisma save)." },
+      { level: 6, text: "Iron Hound: a mechanical hound with the seals of the Inquisition follows you (construct, Challenge 2: AC 16, 30 HP, speed 12 m, bite +5 to hit, 2d6+3 piercing; immune to poison, charm and fear). It acts on your turn and obeys your orders; it sniffs and follows any trail you have seen. If destroyed, it rebuilds itself after a long rest." },
       { level: 8, text: "Question the Object: 2 uses per long rest." },
-      { level: 17, text: "5 questions per object; Binding Question: 3 uses per long rest." }
+      { level: 8, text: "Holy Scourge: you can summon two whips of holy fire as your weapons (reach 3 m, 1d8 + Wisdom fire damage each); when you take the Attack action you strike with both." },
+      { level: 17, text: "Question the Object: 4 times a day, 5 questions per object (Marco); Binding Question: 3 uses per long rest." },
+      { level: 17, text: "The Pyre: 1/long rest, action, chains of fire bind a creature within 18 m to a stake of flames (Dexterity save): on a failure 8d10 fire damage and it is restrained until the end of your next turn; on a success half damage." },
+      { level: 17, text: "Iron Maiden: a second construct joins the Iron Hound (Challenge 6: AC 18, 90 HP, speed 6 m; immune to poison, charm and fear). On your turn, at your order, it closes a Medium or smaller creature within 1.5 m inside itself (Strength save): the creature is restrained and takes 3d10 piercing damage at the start of each of its turns, for 1 minute or until it succeeds on a Strength save at the end of its turn. It holds one creature at a time. If destroyed, it rebuilds itself after a long rest." }
     ]
   },
   {
