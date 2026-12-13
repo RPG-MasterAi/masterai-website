@@ -458,7 +458,7 @@ export const SUBCLASSES: Subclass[] = [
       { level: 1, text: "The Sworn Blade: you summon your sword (form of your choice); medium armor and shields; with it you attack and deal damage with Charisma; you cannot be disarmed and you call it back to your hand with a bonus action. Once per turn a hit deals +1d6 force damage." },
       { level: 6, text: "The Sword Flies: you throw it up to 30 ft, it hits the target and then any other enemy within 30 ft of you, and returns to your hand. You can also climb onto it and fly at 60 ft." },
       { level: 10, text: "The Sword Parries: while you wield it, it moves on its own to defend you: +2 to Armor Class." },
-      { level: 14, text: "Storm of the Six Blades: 1/long rest, action: the sword splits into six blades that spin around you like a tornado: 10d10 slashing damage to every enemy within 20 ft (Dexterity save, half)." }
+      { level: 14, text: "Storm of the Six Blades: 1/long rest, action: the sword splits into six blades that spin around you like a tornado: 6d10 slashing damage to every enemy within 20 ft (Dexterity save, half)." }
     ]
   }
 ]
