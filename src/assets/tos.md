@@ -239,4 +239,4 @@ MasterAi shall not be liable for any failure or delay in the performance of its 
 **Contact:** support@rpgmaster.ai
 **Privacy:** privacy@rpgmaster.ai
 **DSA point of contact (EU):** support@rpgmaster.ai
-**Last updated:** May 2026
+**Last updated:** November 2026
