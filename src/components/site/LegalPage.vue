@@ -1,17 +1,22 @@
 <script setup lang="ts">
 import VueMarkdown from 'vue-markdown-render'
+import type MarkdownIt from 'markdown-it'
 import SiteShell from './SiteShell.vue'
 
 // Frame of the legal pages (privacy, terms, account deletion), 2026-10-15 (Marco: "va aggiornata
 // come questa"). Only the look changes: the text is the same markdown file, word for word, and the
 // address of each page stays the same, because the app and the stores link to it.
 defineProps<{ title: string; description: string; source: string }>()
+
+// Typographer 'replacements' turned every "(c)" into "©" ("Section 4©", 2026-12-15): keep only the
+// smart quotes, so clause letters show as written.
+const noReplacements = (md: MarkdownIt) => { md.disable('replacements') }
 </script>
 
 <template>
   <SiteShell :title="title" :description="description">
     <article class="legal">
-      <VueMarkdown :source="source" :options="{ html: true, linkify: true, typographer: true }" />
+      <VueMarkdown :source="source" :options="{ html: true, linkify: true, typographer: true }" :plugins="[noReplacements]" />
     </article>
   </SiteShell>
 </template>
